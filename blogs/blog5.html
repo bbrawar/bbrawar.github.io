@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Systems in Astronomy and GNSS: Julian Date, MJD and GPS Time (with Calculator) | Bhuvnesh Brawar</title>
+  <meta name="description" content="Understand Julian Date, Modified Julian Date, day of year, Unix time and GPS time — and convert any date instantly with the built-in JD/MJD/GPS week calculator.">
+  <meta name="author" content="Bhuvnesh Brawar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bbrawar.github.io/blogs/blog5.html">
+  <meta name="theme-color" content="#f6f7fb">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bhuvnesh Brawar">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Time Systems in Astronomy and GNSS: Julian Date, MJD and GPS Time (with Calculator) | Bhuvnesh Brawar">
+  <meta property="og:description" content="Understand Julian Date, Modified Julian Date, day of year, Unix time and GPS time — and convert any date instantly with the built-in JD/MJD/GPS week calculator.">
+  <meta property="og:url" content="https://bbrawar.github.io/blogs/blog5.html">
+  <meta property="og:image" content="https://bbrawar.github.io/assets/img/blog-time.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clock face representing astronomical time systems">
+  <meta property="article:published_time" content="2023-12-22">
+  <meta property="article:modified_time" content="2026-12-05">
+  <meta property="article:author" content="https://bbrawar.github.io/about.html">
+  <meta property="article:section" content="Tools">
+  <meta property="article:tag" content="Julian Date">
+  <meta property="article:tag" content="MJD">
+  <meta property="article:tag" content="GPS time">
+  <meta property="article:tag" content="Day of year">
+  <meta property="article:tag" content="Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bbrawar">
+  <meta name="twitter:creator" content="@bbrawar">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Bhuvnesh Brawar — Blog" href="https://bbrawar.github.io/feed.xml">
+
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../css/all.min.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bbrawar.github.io/blogs/blog5.html#article",
+   "mainEntityOfPage": "https://bbrawar.github.io/blogs/blog5.html",
+   "url": "https://bbrawar.github.io/blogs/blog5.html",
+   "headline": "Time Systems in Astronomy and GNSS: Julian Date, MJD and GPS Time (with Calculator)",
+   "description": "Understand Julian Date, Modified Julian Date, day of year, Unix time and GPS time — and convert any date instantly with the built-in JD/MJD/GPS week calculator.",
+   "image": "https://bbrawar.github.io/assets/img/blog-time.jpg",
+   "datePublished": "2023-12-22",
+   "dateModified": "2026-12-05",
+   "author": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "articleSection": "Tools",
+   "keywords": "Julian Date, MJD, GPS time, Day of year, Calculator",
+   "inLanguage": "en",
+   "wordCount": 535,
+   "isPartOf": {
+    "@id": "https://bbrawar.github.io/blog.html#blog"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bbrawar.github.io/#person",
+   "name": "Bhuvnesh Brawar",
+   "url": "https://bbrawar.github.io/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bbrawar.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://bbrawar.github.io/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Time Systems: JD, MJD and GPS Time",
+     "item": "https://bbrawar.github.io/blogs/blog5.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="Bhuvnesh Brawar — home">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-text">Bhuvnesh Brawar<small>Ionosphere · GNSS · Space Weather</small></span>
+      </a>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </header>
+
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article class="post">
+    <header class="article-header">
+      <div class="container"><div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">Time Systems: JD, MJD and GPS Time</li></ol></nav>
+        <span class="chip">Tools</span>
+        <h1 style="margin-top:.8rem">Time Systems in Astronomy and GNSS: Julian Date, MJD and GPS Time (with Calculator)</h1>
+        <p class="standfirst">Astronomers and GNSS analysts count time in days and weeks rather than calendar dates. Here is what JD, MJD, day-of-year and GPS week mean — plus a calculator to convert any date.</p>
+        <div class="article-meta">
+          <span class="author"><picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></picture><span>Bhuvnesh Brawar</span></span>
+          <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2023-12-22">22 December 2023</time> · Updated <time datetime="2026-12-05">5 December 2026</time></span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 2 min read</span>
+        </div>
+      </div></div>
+    </header>
+    <div class="container">
+      <figure class="article-cover"><picture><source srcset="../assets/img/blog-time.webp" type="image/webp"><img src="../assets/img/blog-time.jpg" alt="Clock face representing astronomical time systems" width="1200" height="630" fetchpriority="high"></picture></figure>
+      <div class="prose">
+
+<section class="card tool" aria-labelledby="calc-title" style="margin-bottom:2rem">
+<h2 id="calc-title" style="margin:0;font-size:1.25rem">Date converter</h2>
+<p class="muted" style="margin:0">Enter a UTC date and time to get its day of year, Julian Date, Modified Julian Date and GPS week.</p>
+<div class="grid grid-2" style="gap:.75rem">
+<div><label for="calc-date">Date (UTC)</label><input type="date" id="calc-date"></div>
+<div><label for="calc-time">Time (UTC)</label><input type="time" id="calc-time" value="00:00" step="1"></div>
+</div>
+<div class="btn-row"><button type="button" class="btn btn-primary" id="calc-run"><i class="fas fa-calculator" aria-hidden="true"></i> Convert</button><button type="button" class="btn btn-ghost" id="calc-now">Use current time</button></div>
+<div class="tool-output" id="calc-out" aria-live="polite">
+<div><small>Day of year</small><strong data-k="doy">—</strong></div>
+<div><small>Julian Date</small><strong data-k="jd">—</strong></div>
+<div><small>Modified JD</small><strong data-k="mjd">—</strong></div>
+<div><small>GPS week</small><strong data-k="gpsw">—</strong></div>
+<div><small>GPS day of week</small><strong data-k="gpsd">—</strong></div>
+<div><small>Unix time (s)</small><strong data-k="unix">—</strong></div>
+</div>
+<p class="muted" style="margin:0;font-size:.85rem">GPS week is computed from the GPS epoch (6 Jan 1980) using the calendar date; leap seconds are ignored.</p>
+</section>
+
+<h2>Navigating the cosmos: an exploration of time systems</h2>
+<p>Time has undergone many transformations in the quest for precision and universality. Among the many time-keeping systems used in science, two of the most important are the <strong>Julian Date (JD)</strong> and the <strong>Modified Julian Date (MJD)</strong>.</p>
+
+<h3>Julian Date (JD)</h3>
+<p>The Julian Date is a continuous count of days (and fractions of a day) since noon Universal Time on 1 January 4713 BCE in the proleptic Julian calendar. Because it never resets with months or years, differences between two dates are simple subtractions — which is why it is used throughout astronomy. A common reference epoch is J2000.0:</p>
+<p class="formula">JD = 2451545.0 + (t − J2000.0) / 86400 s&nbsp;&nbsp;&nbsp;(J2000.0 = 1 Jan 2000, 12:00 TT)</p>
+
+<h3>Modified Julian Date (MJD)</h3>
+<p>The MJD shortens these large numbers and shifts the day boundary to midnight, which is more convenient for observations and satellite tracking:</p>
+<p class="formula">MJD = JD − 2400000.5</p>
+<p>MJD 0 corresponds to 17 November 1858, 00:00 UT.</p>
+
+<h3>Day of year (DOY)</h3>
+<p>GNSS data archives — including RINEX files from IGS and CDDIS (see <a href="blog6.html">my list of GNSS data servers</a>) — are organised by year and day of year, from 001 to 365 (366 in leap years).</p>
+
+<h3>Other time systems</h3>
+<ul>
+<li><strong>Unix time</strong> counts seconds since 1 January 1970 00:00 UTC and is the backbone of computing.</li>
+<li><strong>GPS time</strong> started on 6 January 1980 and is counted in weeks and seconds of week. It is not adjusted for leap seconds, so it is currently 18 seconds ahead of UTC.</li>
+<li><strong>International Atomic Time (TAI)</strong> is based on a worldwide ensemble of atomic clocks; GPS time = TAI − 19 s.</li>
+</ul>
+<p>As technology advances, the need for standardised and accurate timekeeping only grows. The precision demanded by navigation and astronomy requires a clear understanding of these time systems.</p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var out = $("calc-out");
+  function set(k, v) { out.querySelector('[data-k="' + k + '"]').textContent = v; }
+  function run() {
+    var d = $("calc-date").value;
+    if (!d) { $("calc-date").focus(); return; }
+    var t = $("calc-time").value || "00:00";
+    if (t.length === 5) t += ":00";
+    var ms = Date.parse(d + "T" + t + "Z");
+    if (isNaN(ms)) return;
+    var jd = ms / 86400000 + 2440587.5;
+    var mjd = jd - 2400000.5;
+    var y = new Date(ms).getUTCFullYear();
+    var doy = Math.floor((ms - Date.UTC(y, 0, 1)) / 86400000) + 1;
+    var gpsDays = (ms - Date.UTC(1980, 0, 6)) / 86400000;
+    set("doy", String(doy).padStart(3, "0"));
+    set("jd", jd.toFixed(5));
+    set("mjd", mjd.toFixed(5));
+    set("gpsw", gpsDays >= 0 ? Math.floor(gpsDays / 7) : "n/a");
+    set("gpsd", gpsDays >= 0 ? Math.floor(gpsDays % 7) + " (" + ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][Math.floor(gpsDays % 7)] + ")" : "n/a");
+    set("unix", Math.floor(ms / 1000));
+  }
+  function now() {
+    var n = new Date().toISOString();
+    $("calc-date").value = n.slice(0, 10);
+    $("calc-time").value = n.slice(11, 19);
+    run();
+  }
+  $("calc-run").addEventListener("click", run);
+  $("calc-now").addEventListener("click", now);
+  now();
+})();
+</script>
+
+      </div>
+      <footer class="article-footer">
+        <ul class="chip-list" aria-label="Tags" style="margin-bottom:1.5rem"><li class="chip chip-plain">Julian Date</li><li class="chip chip-plain">MJD</li><li class="chip chip-plain">GPS time</li><li class="chip chip-plain">Day of year</li><li class="chip chip-plain">Calculator</li></ul>
+        <div class="share"><span>Share:</span><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https://bbrawar.github.io/blogs/blog5.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a><a class="btn btn-ghost btn-sm" href="https://x.com/intent/tweet?url=https://bbrawar.github.io/blogs/blog5.html&amp;text=Time Systems: JD, MJD and GPS Time" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> X</a><a class="btn btn-ghost btn-sm" href="https://www.facebook.com/sharer/sharer.php?u=https://bbrawar.github.io/blogs/blog5.html" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a><button class="btn btn-ghost btn-sm" type="button" data-copy="https://bbrawar.github.io/blogs/blog5.html" data-copy-msg="Link copied"><i class="fas fa-link" aria-hidden="true"></i> Copy link</button></div>
+        <div class="author-box">
+          <picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="Bhuvnesh Brawar" width="480" height="600" loading="lazy" decoding="async"></picture>
+          <div><strong>Bhuvnesh Brawar</strong><p>PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather. <a href="../about.html">More about me</a>.</p></div>
+        </div>
+        <nav class="post-nav" aria-label="More posts"><a class="next" href="blog3.html"><small>Newer →</small>The Ionosphere</a></nav>
+      </footer>
+    </div>
+  </article>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
+          <p style="margin-top:1rem">PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather.</p>
+          <p><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a></p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../resume.html">Resume</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../doi2bib.html">DOI → BibTeX tool</a></li></ul>
+        </div>
+        <div>
+          <h2>Profiles</h2>
+          <ul><li><a href="https://scholar.google.com/citations?user=J9Z6Z8YAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0009-0000-1529-3270" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Bhuvnesh_Brawar" target="_blank" rel="noopener">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/bhuvnesh-brawar" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/bbrawar" target="_blank" rel="noopener">GitHub</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Bhuvnesh Brawar. All rights reserved.</span>
+        <span><a href="../Resume_Bhuvnesh.pdf">Download CV (PDF)</a> · <a href="https://bbrawar.github.io/feed.xml">RSS</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

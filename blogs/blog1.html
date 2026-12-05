@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning | Bhuvnesh Brawar</title>
+  <meta name="description" content="How the Klobuchar, IRI and NeQuick ionospheric models work, how they compare for GNSS corrections, and where machine-learning models fit in.">
+  <meta name="author" content="Bhuvnesh Brawar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bbrawar.github.io/blogs/blog1.html">
+  <meta name="theme-color" content="#f6f7fb">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bhuvnesh Brawar">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning | Bhuvnesh Brawar">
+  <meta property="og:description" content="How the Klobuchar, IRI and NeQuick ionospheric models work, how they compare for GNSS corrections, and where machine-learning models fit in.">
+  <meta property="og:url" content="https://bbrawar.github.io/blogs/blog1.html">
+  <meta property="og:image" content="https://bbrawar.github.io/assets/img/blog-iono-models.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Electron density map produced by the International Reference Ionosphere model">
+  <meta property="article:published_time" content="2025-07-15">
+  <meta property="article:modified_time" content="2025-08-18">
+  <meta property="article:author" content="https://bbrawar.github.io/about.html">
+  <meta property="article:section" content="Ionosphere">
+  <meta property="article:tag" content="Ionospheric models">
+  <meta property="article:tag" content="Klobuchar">
+  <meta property="article:tag" content="IRI">
+  <meta property="article:tag" content="NeQuick">
+  <meta property="article:tag" content="Machine learning">
+  <meta property="article:tag" content="GNSS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bbrawar">
+  <meta name="twitter:creator" content="@bbrawar">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Bhuvnesh Brawar — Blog" href="https://bbrawar.github.io/feed.xml">
+
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../css/all.min.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://bbrawar.github.io/blogs/blog1.html#article",
+   "mainEntityOfPage": "https://bbrawar.github.io/blogs/blog1.html",
+   "url": "https://bbrawar.github.io/blogs/blog1.html",
+   "headline": "A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning",
+   "description": "How the Klobuchar, IRI and NeQuick ionospheric models work, how they compare for GNSS corrections, and where machine-learning models fit in.",
+   "image": "https://bbrawar.github.io/assets/img/blog-iono-models.jpg",
+   "datePublished": "2025-07-15",
+   "dateModified": "2025-08-18",
+   "author": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "articleSection": "Ionosphere",
+   "keywords": "Ionospheric models, Klobuchar, IRI, NeQuick, Machine learning, GNSS",
+   "inLanguage": "en",
+   "wordCount": 789,
+   "isPartOf": {
+    "@id": "https://bbrawar.github.io/blog.html#blog"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bbrawar.github.io/#person",
+   "name": "Bhuvnesh Brawar",
+   "url": "https://bbrawar.github.io/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bbrawar.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://bbrawar.github.io/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "A Brief Overview of Ionospheric Models",
+     "item": "https://bbrawar.github.io/blogs/blog1.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="Bhuvnesh Brawar — home">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-text">Bhuvnesh Brawar<small>Ionosphere · GNSS · Space Weather</small></span>
+      </a>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </header>
+
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article class="post">
+    <header class="article-header">
+      <div class="container"><div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">A Brief Overview of Ionospheric Models</li></ol></nav>
+        <span class="chip">Ionosphere</span>
+        <h1 style="margin-top:.8rem">A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning</h1>
+        <p class="standfirst">Empirical models such as Klobuchar, IRI and NeQuick have powered GNSS corrections and ionospheric research for decades. Machine learning is now changing what’s possible. Here is a compact guide to how they differ.</p>
+        <div class="article-meta">
+          <span class="author"><picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></picture><span>Bhuvnesh Brawar</span></span>
+          <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2025-07-15">15 July 2025</time> · Updated <time datetime="2025-08-18">18 August 2025</time></span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 4 min read</span>
+        </div>
+      </div></div>
+    </header>
+    <div class="container">
+      <figure class="article-cover"><picture><source srcset="../assets/img/blog-iono-models.webp" type="image/webp"><img src="../assets/img/blog-iono-models.jpg" alt="Electron density map produced by the International Reference Ionosphere model" width="1200" height="630" fetchpriority="high"></picture></figure>
+      <div class="prose">
+
+<div class="callout"><i class="fas fa-file-pdf" aria-hidden="true"></i><p>This post summarises my notes prepared at the Space Technology And Radio Cosmology (STARC) Lab. The full version with figures is available as a PDF: <a href="../Overview_of_Ionospheric_Models.pdf">Overview of Ionospheric Models (PDF, 12 pages)</a>.</p></div>
+
+<nav class="toc" aria-label="Table of contents"><strong>Contents</strong><ol>
+<li><a href="#why">Why model the ionosphere?</a></li>
+<li><a href="#klobuchar">Klobuchar model</a></li>
+<li><a href="#iri">International Reference Ionosphere (IRI)</a></li>
+<li><a href="#nequick">NeQuick model</a></li>
+<li><a href="#compare">Comparing the empirical models</a></li>
+<li><a href="#ml">Machine-learning ionospheric models</a></li>
+<li><a href="#empirical-vs-ml">Empirical vs. machine learning</a></li>
+<li><a href="#refs">References</a></li>
+</ol></nav>
+
+<h2 id="why">Why model the ionosphere?</h2>
+<p>Ionospheric models describe the spatial and temporal variations of electron density and related parameters in the ionosphere. They are essential for radio communication, satellite navigation (GNSS/GPS) and space-weather prediction. The most widely used empirical models are <strong>Klobuchar</strong>, the <strong>International Reference Ionosphere (IRI)</strong> and <strong>NeQuick</strong>, each with its own inputs, strengths and accuracy.</p>
+
+<h2 id="klobuchar">Klobuchar model</h2>
+<ul>
+<li><strong>Type:</strong> empirical, single-layer.</li>
+<li><strong>Purpose:</strong> real-time, on-board correction of ionospheric delay in single-frequency GPS receivers.</li>
+<li><strong>Approach:</strong> assumes all free electrons are concentrated in a thin shell at about 350 km altitude; uses a cosine function for the daytime variation with a fixed night-time offset; driven by just 8 coefficients broadcast in the GPS navigation message.</li>
+<li><strong>Performance:</strong> removes roughly 50% of the RMS ionospheric error, but struggles in disturbed conditions and at equatorial latitudes.</li>
+<li><strong>Advantages:</strong> simple, computationally cheap, minimal input.</li>
+<li><strong>Limitations:</strong> lower accuracy during high ionospheric activity or outside mid-latitudes; night-time accuracy can vary considerably.</li>
+</ul>
+
+<h2 id="iri">International Reference Ionosphere (IRI)</h2>
+<ul>
+<li><strong>Type:</strong> data-driven empirical standard model (global).</li>
+<li><strong>Purpose:</strong> a comprehensive, climatological description of the ionosphere for research and operations.</li>
+<li><strong>Approach:</strong> built from decades of ionosonde, satellite, rocket and radar data. It outputs monthly averages of electron density, electron and ion temperature, ion composition and total electron content (TEC) as functions of location, altitude, time and solar/magnetic activity, and is regularly updated by an international working group.</li>
+<li><strong>Performance:</strong> the standard benchmark for upper-atmosphere studies.</li>
+<li><strong>Advantages:</strong> high accuracy where data coverage is dense; models many parameters and phenomena (F2 layer, equatorial anomaly, ion drift, …).</li>
+<li><strong>Limitations:</strong> cannot capture short-term or rapid variations — best for average conditions, not real-time corrections.</li>
+</ul>
+
+<h2 id="nequick">NeQuick model</h2>
+<ul>
+<li><strong>Type:</strong> empirical, quick-run “profiler” model with global coverage.</li>
+<li><strong>Purpose:</strong> fast computation of electron density and TEC for trans-ionospheric applications; adopted by the Galileo system for single-frequency corrections.</li>
+<li><strong>Approach:</strong> sums semi-Epstein layers anchored to the E, F1 and F2 peaks; profiles depend on position, time and solar flux, and cover both the bottomside and topside ionosphere.</li>
+<li><strong>Performance:</strong> mitigates up to ~70% of the ionospheric delay and outperforms Klobuchar in both quiet and disturbed conditions.</li>
+<li><strong>Advantages:</strong> fast; provides vertical and slant TEC; suitable for single- and multi-frequency GNSS.</li>
+<li><strong>Limitations:</strong> somewhat more complex than Klobuchar and, being empirical, limited by the quality of its input data.</li>
+</ul>
+
+<h2 id="compare">Comparing the empirical models</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Main use</th><th>Inputs</th><th>Outputs</th><th>Typical accuracy</th><th>Advantages</th><th>Limitations</th></tr></thead>
+<tbody>
+<tr><td><strong>Klobuchar</strong></td><td>GPS single-frequency</td><td>8 broadcast coefficients</td><td>Ionospheric delay</td><td>~50% RMS error correction</td><td>Simple, fast, broadcast in GPS</td><td>Lower accuracy; fixed at night</td></tr>
+<tr><td><strong>IRI</strong></td><td>Research, specification</td><td>Solar/geomagnetic indices, time, location</td><td>Electron density, temperatures, TEC</td><td>High (climatological)</td><td>Comprehensive benchmark</td><td>Monthly averages; not real-time</td></tr>
+<tr><td><strong>NeQuick</strong></td><td>GNSS (Galileo), research</td><td>Solar flux, time, location</td><td>Electron density, TEC</td><td>55–74% error mitigation</td><td>Fast; better than Klobuchar</td><td>More complex; input-dependent</td></tr>
+</tbody></table></div>
+<p><strong>In short:</strong> Klobuchar prioritises computational simplicity for GPS, IRI prioritises a complete climatological picture, and NeQuick balances speed with improved accuracy for navigation.</p>
+
+<h2 id="ml">Machine-learning ionospheric models</h2>
+<p>Machine-learning (ML) models are increasingly used to predict TEC, foF2, hmF2 and other ionospheric parameters. They learn complex temporal and spatial patterns from historical, multi-source data and often outperform empirical approaches — especially during atypical or disturbed conditions.</p>
+<ul>
+<li><strong>Neural networks (MLP, LSTM, CNN):</strong> capture temporal dependencies; effective for TEC forecasting during geomagnetic storms.</li>
+<li><strong>Ensembles (Random Forest, Gradient Boosting):</strong> robust multi-parameter prediction and gap-filling of missing data.</li>
+<li><strong>Transformers:</strong> multi-parameter forecasting with good spatial/temporal generalisation and uncertainty estimates.</li>
+<li><strong>Hybrid models:</strong> combine empirical or physics-based outputs (IRI, SAMI3) with ML for better forecasts in both quiet and storm-time conditions.</li>
+</ul>
+<p>Typical inputs include historical TEC or foF2, solar and geomagnetic indices (F10.7, Kp, Ap, Dst), time and location, and GNSS measurements. The trade-offs are the need for large, high-quality training sets, the risk of poor extrapolation outside the training domain, and reduced interpretability. (For one example from our group, see our <a href="../publications.html">CODEC 2023 paper on ensemble ML for low-latitude TEC prediction</a>.)</p>
+
+<h2 id="empirical-vs-ml">Empirical vs. machine learning</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Aspect</th><th>Empirical models</th><th>Machine-learning models</th></tr></thead>
+<tbody>
+<tr><td>Basis</td><td>Physics/statistics, established equations</td><td>Data-driven; learns from data</td></tr>
+<tr><td>Inputs</td><td>Limited, predefined</td><td>Wide, diverse, multi-source</td></tr>
+<tr><td>Outputs</td><td>Average parameters</td><td>Fine-scale, dynamic predictions</td></tr>
+<tr><td>Adaptability</td><td>Low during unusual events</td><td>High; adapts to new data</td></tr>
+<tr><td>Interpretability</td><td>High (transparent)</td><td>Lower (black-box)</td></tr>
+<tr><td>Data needs</td><td>Modest</td><td>Large, high-quality datasets</td></tr>
+<tr><td>Use cases</td><td>Standard navigation, climatology</td><td>Real-time forecasting, anomaly detection</td></tr>
+</tbody></table></div>
+<p>Empirical models remain the right choice where simplicity and minimal computation matter; ML models shine when accuracy and adaptability to disturbed conditions are critical. In practice, hybrid approaches increasingly get the best of both.</p>
+
+<h2 id="refs">References</h2>
+<ol class="refs">
+<li><a href="https://www.mdpi.com/1424-8220/23/10/4773" rel="noopener">Sensors 23(10), 4773 (MDPI)</a></li>
+<li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022RG000792" rel="noopener">Bilitza et al., Reviews of Geophysics (2022) — IRI</a></li>
+<li><a href="https://irimodel.org" rel="noopener">International Reference Ionosphere — irimodel.org</a></li>
+<li><a href="https://t-ict4d.ictp.it/nequick2" rel="noopener">NeQuick 2 — ICTP</a></li>
+<li><a href="https://www.unoosa.org/documents/pdf/icg/2021/ICG15/22.pdf" rel="noopener">ICG-15 presentation on NeQuick (UNOOSA)</a></li>
+<li><a href="https://www.nature.com/articles/s41598-024-69738-0" rel="noopener">Scientific Reports (2024) — ML for TEC forecasting</a></li>
+<li><a href="https://arxiv.org/html/2502.15093" rel="noopener">arXiv:2502.15093 — Transformer-based ionospheric forecasting</a></li>
+<li><a href="https://doi.org/10.1016/j.asr.2025.06.082" rel="noopener">Advances in Space Research (2025), doi:10.1016/j.asr.2025.06.082</a></li>
+<li>Full reference list: see the <a href="../Overview_of_Ionospheric_Models.pdf">PDF version</a>.</li>
+</ol>
+
+      </div>
+      <footer class="article-footer">
+        <ul class="chip-list" aria-label="Tags" style="margin-bottom:1.5rem"><li class="chip chip-plain">Ionospheric models</li><li class="chip chip-plain">Klobuchar</li><li class="chip chip-plain">IRI</li><li class="chip chip-plain">NeQuick</li><li class="chip chip-plain">Machine learning</li><li class="chip chip-plain">GNSS</li></ul>
+        <div class="share"><span>Share:</span><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https://bbrawar.github.io/blogs/blog1.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a><a class="btn btn-ghost btn-sm" href="https://x.com/intent/tweet?url=https://bbrawar.github.io/blogs/blog1.html&amp;text=A Brief Overview of Ionospheric Models" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> X</a><a class="btn btn-ghost btn-sm" href="https://www.facebook.com/sharer/sharer.php?u=https://bbrawar.github.io/blogs/blog1.html" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a><button class="btn btn-ghost btn-sm" type="button" data-copy="https://bbrawar.github.io/blogs/blog1.html" data-copy-msg="Link copied"><i class="fas fa-link" aria-hidden="true"></i> Copy link</button></div>
+        <div class="author-box">
+          <picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="Bhuvnesh Brawar" width="480" height="600" loading="lazy" decoding="async"></picture>
+          <div><strong>Bhuvnesh Brawar</strong><p>PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather. <a href="../about.html">More about me</a>.</p></div>
+        </div>
+        <nav class="post-nav" aria-label="More posts"><a class="prev" href="blog6.html"><small>← Older</small>GNSS Data Download Sources</a></nav>
+      </footer>
+    </div>
+  </article>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
+          <p style="margin-top:1rem">PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather.</p>
+          <p><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a></p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../resume.html">Resume</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../doi2bib.html">DOI → BibTeX tool</a></li></ul>
+        </div>
+        <div>
+          <h2>Profiles</h2>
+          <ul><li><a href="https://scholar.google.com/citations?user=J9Z6Z8YAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0009-0000-1529-3270" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Bhuvnesh_Brawar" target="_blank" rel="noopener">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/bhuvnesh-brawar" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/bbrawar" target="_blank" rel="noopener">GitHub</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Bhuvnesh Brawar. All rights reserved.</span>
+        <span><a href="../Resume_Bhuvnesh.pdf">Download CV (PDF)</a> · <a href="https://bbrawar.github.io/feed.xml">RSS</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Bhuvnesh Brawar — Blog</title>
+  <link>https://bbrawar.github.io/blog.html</link>
+  <atom:link href="https://bbrawar.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Notes on the ionosphere, GNSS and space weather.</description>
+  <language>en</language>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning</title>
+    <link>https://bbrawar.github.io/blogs/blog1.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog1.html</guid>
+    <pubDate>Tue, 15 Jul 2025 09:00:00 +0000</pubDate>
+    <category>Ionosphere</category>
+    <description>How the Klobuchar, IRI and NeQuick ionospheric models work, how they compare for GNSS corrections, and where machine-learning models fit in.</description>
+  </item>
+  <item>
+    <title>Where to Download GNSS Receiver Data: A Curated List of Data Centres</title>
+    <link>https://bbrawar.github.io/blogs/blog6.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog6.html</guid>
+    <pubDate>Thu, 20 Jun 2024 09:00:00 +0000</pubDate>
+    <category>GNSS</category>
+    <description>A curated list of free GNSS data sources — IGS, NASA CDDIS, SOPAC, NOAA NGS, EarthScope (UNAVCO), Geoscience Australia and ESA — for RINEX observations, orbits and ionospheric products.</description>
+  </item>
+  <item>
+    <title>GNSS Explained: Constellations, Signals and Frequencies</title>
+    <link>https://bbrawar.github.io/blogs/blog2.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog2.html</guid>
+    <pubDate>Wed, 27 Mar 2024 09:00:00 +0000</pubDate>
+    <category>GNSS</category>
+    <description>A practical guide to GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC: their signals and frequencies, and how signal design affects positioning accuracy and receiver design.</description>
+  </item>
+  <item>
+    <title>The Sun and Solar Phenomena That Drive Space Weather</title>
+    <link>https://bbrawar.github.io/blogs/blog4.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog4.html</guid>
+    <pubDate>Mon, 25 Dec 2023 09:00:00 +0000</pubDate>
+    <category>Space Weather</category>
+    <description>An introduction to the Sun’s structure and the solar phenomena — solar wind, sunspots, coronal holes, CMEs, CIRs and flares — that drive space weather on Earth.</description>
+  </item>
+  <item>
+    <title>The Ionosphere: Earth’s Electrified Upper Atmosphere</title>
+    <link>https://bbrawar.github.io/blogs/blog3.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog3.html</guid>
+    <pubDate>Fri, 22 Dec 2023 09:00:00 +0000</pubDate>
+    <category>Ionosphere</category>
+    <description>What the ionosphere is, how its D, E and F layers form, and why it matters for radio communication, GNSS navigation and space weather.</description>
+  </item>
+  <item>
+    <title>Time Systems in Astronomy and GNSS: Julian Date, MJD and GPS Time (with Calculator)</title>
+    <link>https://bbrawar.github.io/blogs/blog5.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog5.html</guid>
+    <pubDate>Fri, 22 Dec 2023 09:00:00 +0000</pubDate>
+    <category>Tools</category>
+    <description>Understand Julian Date, Modified Julian Date, day of year, Unix time and GPS time — and convert any date instantly with the built-in JD/MJD/GPS week calculator.</description>
+  </item>
+</channel>
+</rss>
