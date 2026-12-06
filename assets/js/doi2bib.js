@@ -81,6 +81,7 @@
                "pages", "articleno", "publisher", "address", "edition", "issn", "isbn", "doi", "url", "eprint",
                "archiveprefix", "primaryclass", "keywords", "note", "copyright"];
   var DROP = { copyright: 1, language: 1, abstract: 1 };
+  var DISPLAY = { archiveprefix: "archivePrefix", primaryclass: "primaryClass" };
 
   function stripAccents(s) {
     return (s.normalize ? s.normalize("NFD") : s).replace(/[̀-ͯ]/g, "")
@@ -108,6 +109,7 @@
     var map = {};
     e.fields.forEach(function (f) { if (!DROP[f[0]] && f[1].trim() !== "") map[f[0]] = cleanValue(f[0], f[1]); });
     if (!map.doi) map.doi = doi;
+    addArxivFields(map, doi);
     if (!map.url) map.url = "https://doi.org/" + map.doi;
     var key = makeKey({ fields: Object.keys(map).map(function (k) { return [k, map[k]]; }) }, doi);
     usedKeys = usedKeys || {};
@@ -120,8 +122,33 @@
     var width = Math.max.apply(null, names.map(function (n) { return n.length; }));
     return "@" + e.type + "{" + key + ",\n" + names.map(function (n) {
       var bare = n === "month" && /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)$/i.test(map[n]);
-      return "  " + n + new Array(width - n.length + 2).join(" ") + "= " + (bare ? map[n].toLowerCase() : "{" + map[n] + "}");
+      return "  " + (DISPLAY[n] || n) + new Array(width - n.length + 2).join(" ") + "= " + (bare ? map[n].toLowerCase() : "{" + map[n] + "}");
     }).join(",\n") + "\n}";
+  }
+
+  /* ---------- arXiv ---------- */
+
+  // arXiv DOIs look like 10.48550/arXiv.2607.01045 (new IDs) or 10.48550/arXiv.hep-th/9901001 (old IDs).
+  function arxivId(doi) {
+    var m = /^10\.48550\/arxiv\.(.+)$/i.exec(doi || "");
+    return m ? m[1].replace(/v\d+$/i, "").toLowerCase() : null;   // arXiv IDs are lowercase
+  }
+
+  // Add the fields biblatex/natbib use to cite preprints: eprint, archivePrefix, primaryClass.
+  function addArxivFields(map, doi) {
+    var id = arxivId(map.doi) || arxivId(doi);
+    if (!id) return;
+    map.eprint = id;
+    map.archiveprefix = "arXiv";
+    if (!map.primaryclass) {
+      // DataCite lists categories in keywords, e.g. "Instrumentation and Methods for Astrophysics (astro-ph.IM)".
+      var cat = /\(([a-z-]+(?:\.[A-Za-z-]+)?)\)/.exec(map.keywords || "");
+      if (!cat && /^[a-z-]+\/\d{7}$/.test(id)) cat = [null, id.split("/")[0]];   // old-style IDs carry the archive
+      if (cat) map.primaryclass = cat[1];
+    }
+    map.url = "https://arxiv.org/abs/" + id;
+    map.doi = "10.48550/arXiv." + id;
+    if (map.publisher === "arXiv") delete map.publisher;   // redundant with archivePrefix
   }
 
   /* ---------- Fetching ---------- */
@@ -144,7 +171,7 @@
       });
   }
 
-  var api = { extractDois: extractDois, parseEntry: parseEntry, normalize: normalize, makeKey: makeKey, fetchBibtex: fetchBibtex };
+  var api = { arxivId: arxivId, extractDois: extractDois, parseEntry: parseEntry, normalize: normalize, makeKey: makeKey, fetchBibtex: fetchBibtex };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.doi2bib = api;
 
