@@ -236,17 +236,10 @@ p { margin: 0 0 1em; }
   opacity: .85; filter: blur(.5px);
 }
 .hero-photo img { border-radius: 24px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border: 6px solid var(--surface); box-shadow: var(--shadow-lg); }
-.hero-photo .affil {
-  position: absolute; left: -18px; bottom: 22px; display: flex; align-items: center; gap: .6rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: .55rem .85rem; box-shadow: var(--shadow-lg); font-size: .85rem; line-height: 1.25;
-}
-.hero-photo .affil i { color: var(--accent); font-size: 1.2rem; }
 
 @media (max-width: 880px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-photo { order: -1; width: min(260px, 70vw); }
-  .hero-photo .affil { left: 50%; transform: translateX(-50%); bottom: -18px; white-space: nowrap; }
 }
 
 .social { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
@@ -319,6 +312,28 @@ p { margin: 0 0 1em; }
 .pub-venue em { color: var(--text); }
 .pub-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pub[hidden], .pub-group[hidden] { display: none; }
+
+/* ---------- Research ---------- */
+.theme-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease; }
+.theme-card:hover { color: inherit; transform: translateY(-3px); border-color: var(--accent); }
+.theme-card p { margin-bottom: 1rem; }
+.theme-count { margin-top: auto; font-size: .82rem; font-weight: 600; color: var(--accent); }
+.highlight h3 { font-size: 1.1rem; line-height: 1.4; margin: .75rem 0 .5rem; }
+.highlight h3 a { color: var(--text); text-decoration: none; }
+.highlight h3 a:hover { color: var(--accent); }
+.highlight { border-top: 4px solid var(--accent); }
+.theme { scroll-margin-top: 80px; margin-bottom: 2.75rem; }
+.theme-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.1rem; }
+.theme-head .feature-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 1.15rem; }
+.theme-head h2 { font-size: 1.4rem; margin-bottom: .3rem; }
+.theme-head p { color: var(--muted); margin: 0; max-width: 75ch; }
+.output-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.output h4 { font-size: 1.02rem; line-height: 1.4; margin: .6rem 0 .45rem; }
+.output h4 a { color: var(--text); text-decoration: none; }
+.output h4 a:hover { color: var(--accent); }
+.output p { font-size: .95rem; margin-bottom: .6rem; }
+.output .pub-authors { font-size: .85rem; margin: 0; }
+.output-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: .8rem; color: var(--muted); }
 
 /* ---------- Blog cards ---------- */
 .post-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }

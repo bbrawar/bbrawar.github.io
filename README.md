@@ -9,8 +9,9 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 
 | Path | What it is |
 |------|------------|
-| `index.html` | Home (hero, research focus, recent publications, latest posts) |
-| `about.html`, `resume.html`, `publications.html`, `contact.html` | Main pages |
+| `index.html` | Home with the About section (bio, info, research highlights, recent publications, latest posts) |
+| `research.html` | Research highlights: themes, first-author work, a short summary of every publication |
+| `resume.html`, `publications.html`, `contact.html` | Main pages |
 | `blog.html` | Blog index |
 | `blogs/blog1.html` … `blogs/blog6.html` | Blog posts |
 | `doi2bib.html` | DOI → BibTeX tool (accepts `?doi=` in the URL) |
@@ -20,7 +21,7 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 | `assets/img/` | Optimised images (WebP + JPEG) |
 | `css/all.min.css`, `fonts/` | Font Awesome icons |
 | `sitemap.xml`, `robots.txt`, `feed.xml` | SEO / RSS |
-| `home.html`, `gnss.html`, `ionosphere.html`, … | Redirects from old URLs to their new pages |
+| `home.html`, `about.html`, `gnss.html`, `ionosphere.html`, … | Redirects from old URLs to their new pages |
 
 ## Adding a blog post
 
@@ -34,4 +35,4 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 
 Copy one `<li class="card pub" …>` block in `publications.html`, put it under the right year, and set
 `data-type` to `journal`, `book` or `conference` so the filter buttons pick it up. Also add it to
-the JSON-LD `ItemList` at the top of the page.
+the JSON-LD `ItemList` at the top of the page. Add a summary card for it under the matching theme in `research.html`.
