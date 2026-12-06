@@ -420,6 +420,7 @@ p { margin: 0 0 1em; }
 .tool-output div { background: var(--surface-2); border-radius: var(--radius-sm); padding: .75rem .9rem; }
 .tool-output small { display: block; color: var(--muted); font-size: .8rem; }
 .tool-output strong { font-family: var(--font-mono); font-size: 1.05rem; }
+kbd { font-family: var(--font-mono); font-size: .8em; padding: .1em .4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); }
 pre.bibtex { white-space: pre-wrap; word-break: break-word; min-height: 4rem; margin: 0; }
 
 /* ---------- Contact ---------- */

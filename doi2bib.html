@@ -114,15 +114,17 @@
 
   <section class="section">
     <div class="container" style="max-width:820px">
-      <form class="card tool" id="doi-form">
+      <form class="card tool" id="doi-form" novalidate>
         <label for="doi">DOI(s)</label>
-        <textarea id="doi" rows="3" placeholder="10.1016/j.asr.2025.07.059, 10.3390/atmos16020161" required></textarea>
-        <p class="muted" style="margin:0;font-size:.9rem">Separate multiple DOIs with commas, spaces or new lines. Full <code>https://doi.org/…</code> links work too.</p>
+        <textarea id="doi" rows="4" placeholder="10.1016/j.asr.2025.07.059&#10;https://doi.org/10.3390/atmos16020161&#10;10.48550/arXiv.2607.01045" spellcheck="false" autocomplete="off" aria-describedby="doi-help"></textarea>
+        <p class="muted" id="doi-help" style="margin:0;font-size:.9rem">Paste one or more DOIs, <code>doi:</code> references or <code>https://doi.org/…</code> links, separated however you like. Journal, book and arXiv DOIs are supported. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to convert.</p>
         <div class="btn-row">
           <button class="btn btn-primary" type="submit"><i class="fas fa-quote-right" aria-hidden="true"></i> Get BibTeX</button>
           <button class="btn btn-ghost" type="button" id="copy-bib" disabled><i class="far fa-copy" aria-hidden="true"></i> Copy</button>
+          <button class="btn btn-ghost" type="button" id="download-bib" disabled><i class="fas fa-download" aria-hidden="true"></i> Download .bib</button>
         </div>
-        <pre class="bibtex card" id="bibtex" aria-live="polite" style="box-shadow:none;background:var(--surface-2)"></pre>
+        <p id="doi-status" class="muted" role="status" style="margin:0;font-size:.9rem"></p>
+        <pre class="bibtex card" id="bibtex" style="box-shadow:none;background:var(--surface-2)"></pre>
       </form>
     </div>
   </section>
@@ -152,35 +154,6 @@
     </div>
   </footer>
   <script src="assets/js/site.js" defer></script>
-  <script>
-  (function () {
-    var form = document.getElementById("doi-form"), input = document.getElementById("doi"),
-        out = document.getElementById("bibtex"), copyBtn = document.getElementById("copy-bib");
-    function clean(d) { return d.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:/i, ""); }
-    function fetchOne(doi) {
-      return fetch("https://doi.org/" + doi, { headers: { Accept: "application/x-bibtex" } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .catch(function () {
-          return fetch("https://api.crossref.org/works/" + encodeURIComponent(doi) + "/transform/application/x-bibtex")
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
-        })
-        .then(function (t) { return t.trim().replace(/, (?=[a-z]+=\{)/g, ",\n  ").replace(/\}\s*\}$/, "}\n}"); })
-        .catch(function () { return "% Could not find BibTeX for DOI: " + doi; });
-    }
-    function run() {
-      var dois = input.value.split(/[\s,;]+/).map(clean).filter(Boolean);
-      if (!dois.length) { input.focus(); return; }
-      out.textContent = "Fetching " + dois.length + " entr" + (dois.length > 1 ? "ies" : "y") + "…";
-      Promise.all(dois.map(fetchOne)).then(function (res) {
-        out.textContent = res.join("\n\n");
-        copyBtn.disabled = false;
-      });
-    }
-    form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
-    copyBtn.addEventListener("click", function () { window.siteCopy(out.textContent, "BibTeX copied"); });
-    var q = new URLSearchParams(location.search).get("doi");
-    if (q) { input.value = q; run(); }
-  })();
-  </script>
+  <script src="assets/js/doi2bib.js" defer></script>
 </body>
 </html>
