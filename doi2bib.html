@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DOI to BibTeX Converter — Free Online Tool | Bhuvnesh Brawar</title>
-  <meta name="description" content="Free online tool to convert one or more DOIs into BibTeX citations instantly, using Crossref metadata. Copy-ready for LaTeX, Overleaf and reference managers.">
+  <meta name="description" content="Free online tool to convert one or more DOIs into BibTeX citations instantly, using Crossref and DataCite metadata. Copy-ready for LaTeX, Overleaf and reference managers.">
   <meta name="author" content="Bhuvnesh Brawar">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://bbrawar.github.io/doi2bib.html">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Bhuvnesh Brawar">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="DOI to BibTeX Converter — Free Online Tool | Bhuvnesh Brawar">
-  <meta property="og:description" content="Free online tool to convert one or more DOIs into BibTeX citations instantly, using Crossref metadata. Copy-ready for LaTeX, Overleaf and reference managers.">
+  <meta property="og:description" content="Free online tool to convert one or more DOIs into BibTeX citations instantly, using Crossref and DataCite metadata. Copy-ready for LaTeX, Overleaf and reference managers.">
   <meta property="og:url" content="https://bbrawar.github.io/doi2bib.html">
   <meta property="og:image" content="https://bbrawar.github.io/assets/img/og-profile.jpg">
   <meta property="og:image:width" content="1200">
@@ -108,7 +108,7 @@
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">DOI → BibTeX</li></ol></nav>
       <h1>DOI → BibTeX</h1>
-      <p>Paste one or more DOIs and get ready-to-use BibTeX entries, fetched live from Crossref.</p>
+      <p>Paste one or more DOIs and get ready-to-use BibTeX entries, fetched live from the DOI registry (Crossref, DataCite and arXiv DOIs supported).</p>
     </div>
   </section>
 
@@ -158,8 +158,12 @@
         out = document.getElementById("bibtex"), copyBtn = document.getElementById("copy-bib");
     function clean(d) { return d.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:/i, ""); }
     function fetchOne(doi) {
-      return fetch("https://api.crossref.org/works/" + encodeURIComponent(doi) + "/transform/application/x-bibtex")
+      return fetch("https://doi.org/" + doi, { headers: { Accept: "application/x-bibtex" } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .catch(function () {
+          return fetch("https://api.crossref.org/works/" + encodeURIComponent(doi) + "/transform/application/x-bibtex")
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+        })
         .then(function (t) { return t.trim().replace(/, (?=[a-z]+=\{)/g, ",\n  ").replace(/\}\s*\}$/, "}\n}"); })
         .catch(function () { return "% Could not find BibTeX for DOI: " + doi; });
     }
