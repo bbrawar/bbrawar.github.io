@@ -6,7 +6,15 @@
   <atom:link href="https://bbrawar.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on the ionosphere, GNSS and space weather.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Ionospheric Observation Techniques and Instruments: From Ionosondes to Satellites</title>
+    <link>https://bbrawar.github.io/blogs/blog7.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog7.html</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Ionosphere</category>
+    <description>A guide to how the ionosphere is observed: active and passive, ground- and space-based, remote-sensing and in-situ instruments — ionosondes, radars, GNSS TEC, magnetometers, airglow imagers, radio occultation and Langmuir probes.</description>
+  </item>
   <item>
     <title>A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning</title>
     <link>https://bbrawar.github.io/blogs/blog1.html</link>

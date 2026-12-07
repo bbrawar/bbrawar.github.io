@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://bbrawar.github.io/blog.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://bbrawar.github.io/blogs/blog1.html</loc>
-    <lastmod>2025-08-18</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -63,6 +63,11 @@
   <url>
     <loc>https://bbrawar.github.io/blogs/blog5.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bbrawar.github.io/blogs/blog7.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

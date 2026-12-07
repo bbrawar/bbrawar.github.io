@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 | `research.html` | Research highlights: themes, first-author work, a short summary of every publication |
 | `resume.html`, `publications.html`, `contact.html` | Main pages |
 | `blog.html` | Blog index |
-| `blogs/blog1.html` … `blogs/blog6.html` | Blog posts |
+| `blogs/blog1.html` … `blogs/blog7.html` | Blog posts |
 | `doi2bib.html`, `assets/js/doi2bib.js` | DOI → BibTeX tool (accepts `?doi=` in the URL) |
 | `404.html` | Custom “page not found” page |
 | `assets/css/style.css` | The only stylesheet (light and dark themes) |
