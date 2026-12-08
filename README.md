@@ -23,6 +23,10 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 | `sitemap.xml`, `robots.txt`, `feed.xml` | SEO / RSS |
 | `home.html`, `about.html`, `gnss.html`, `ionosphere.html`, … | Redirects from old URLs to their new pages |
 
+## Links
+
+Every link opens in a new tab: give each `<a href="…">` you add `target="_blank" rel="noopener"`. In-page anchors (`href="#…"`) are the exception.
+
 ## Adding a blog post
 
 1. Copy an existing post, e.g. `blogs/blog6.html` → `blogs/blog7.html`.

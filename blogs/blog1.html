@@ -115,17 +115,17 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="../index.html" aria-label="Bhuvnesh Brawar — home">
+      <a class="brand" href="../index.html" aria-label="Bhuvnesh Brawar — home" rel="noopener" target="_blank">
         <span class="brand-mark" aria-hidden="true">BB</span>
         <span class="brand-text">Bhuvnesh Brawar<small>Ionosphere · GNSS · Space Weather</small></span>
       </a>
       <ul class="nav-links" id="primary-menu">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../research.html">Research</a></li>
-        <li><a href="../publications.html">Publications</a></li>
-        <li><a href="../resume.html">Resume</a></li>
-        <li><a href="../blog.html" aria-current="page">Blog</a></li>
-        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../index.html" rel="noopener" target="_blank">Home</a></li>
+        <li><a href="../research.html" rel="noopener" target="_blank">Research</a></li>
+        <li><a href="../publications.html" rel="noopener" target="_blank">Publications</a></li>
+        <li><a href="../resume.html" rel="noopener" target="_blank">Resume</a></li>
+        <li><a href="../blog.html" aria-current="page" rel="noopener" target="_blank">Blog</a></li>
+        <li><a href="../contact.html" rel="noopener" target="_blank">Contact</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
@@ -139,7 +139,7 @@
   <article class="post">
     <header class="article-header">
       <div class="container"><div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">A Brief Overview of Ionospheric Models</li></ol></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html" rel="noopener" target="_blank">Home</a></li><li><a href="../blog.html" rel="noopener" target="_blank">Blog</a></li><li aria-current="page">A Brief Overview of Ionospheric Models</li></ol></nav>
         <span class="chip">Ionosphere</span>
         <h1 style="margin-top:.8rem">A Brief Overview of Ionospheric Models: Klobuchar, IRI, NeQuick and Machine Learning</h1>
         <p class="standfirst">Empirical models such as Klobuchar, IRI and NeQuick have powered GNSS corrections and ionospheric research for decades. Machine learning is now changing what’s possible. Here is a compact guide to how they differ.</p>
@@ -154,7 +154,7 @@
       <figure class="article-cover"><picture><source srcset="../assets/img/blog-iono-models.webp" type="image/webp"><img src="../assets/img/blog-iono-models.jpg" alt="Electron density map produced by the International Reference Ionosphere model" width="1200" height="630" fetchpriority="high"></picture></figure>
       <div class="prose">
 
-<div class="callout"><i class="fas fa-file-pdf" aria-hidden="true"></i><p>This post summarises my notes prepared at the Space Technology And Radio Cosmology (STARC) Lab. The full version with figures is available as a PDF: <a href="../Overview_of_Ionospheric_Models.pdf">Overview of Ionospheric Models (PDF, 12 pages)</a>.</p></div>
+<div class="callout"><i class="fas fa-file-pdf" aria-hidden="true"></i><p>This post summarises my notes prepared at the Space Technology And Radio Cosmology (STARC) Lab. The full version with figures is available as a PDF: <a href="../Overview_of_Ionospheric_Models.pdf" rel="noopener" target="_blank">Overview of Ionospheric Models (PDF, 12 pages)</a>.</p></div>
 
 <nav class="toc" aria-label="Table of contents"><strong>Contents</strong><ol>
 <li><a href="#why">Why model the ionosphere?</a></li>
@@ -218,7 +218,7 @@
 <li><strong>Transformers:</strong> multi-parameter forecasting with good spatial/temporal generalisation and uncertainty estimates.</li>
 <li><strong>Hybrid models:</strong> combine empirical or physics-based outputs (IRI, SAMI3) with ML for better forecasts in both quiet and storm-time conditions.</li>
 </ul>
-<p>Typical inputs include historical TEC or foF2, solar and geomagnetic indices (F10.7, Kp, Ap, Dst), time and location, and GNSS measurements. The trade-offs are the need for large, high-quality training sets, the risk of poor extrapolation outside the training domain, and reduced interpretability. (For one example from our group, see our <a href="../publications.html">CODEC 2023 paper on ensemble ML for low-latitude TEC prediction</a>.)</p>
+<p>Typical inputs include historical TEC or foF2, solar and geomagnetic indices (F10.7, Kp, Ap, Dst), time and location, and GNSS measurements. The trade-offs are the need for large, high-quality training sets, the risk of poor extrapolation outside the training domain, and reduced interpretability. (For one example from our group, see our <a href="../publications.html" rel="noopener" target="_blank">CODEC 2023 paper on ensemble ML for low-latitude TEC prediction</a>.)</p>
 
 <h2 id="empirical-vs-ml">Empirical vs. machine learning</h2>
 <div class="table-wrap"><table>
@@ -236,15 +236,15 @@
 
 <h2 id="refs">References</h2>
 <ol class="refs">
-<li><a href="https://www.mdpi.com/1424-8220/23/10/4773" rel="noopener">Sensors 23(10), 4773 (MDPI)</a></li>
-<li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022RG000792" rel="noopener">Bilitza et al., Reviews of Geophysics (2022) — IRI</a></li>
-<li><a href="https://irimodel.org" rel="noopener">International Reference Ionosphere — irimodel.org</a></li>
-<li><a href="https://t-ict4d.ictp.it/nequick2" rel="noopener">NeQuick 2 — ICTP</a></li>
-<li><a href="https://www.unoosa.org/documents/pdf/icg/2021/ICG15/22.pdf" rel="noopener">ICG-15 presentation on NeQuick (UNOOSA)</a></li>
-<li><a href="https://www.nature.com/articles/s41598-024-69738-0" rel="noopener">Scientific Reports (2024) — ML for TEC forecasting</a></li>
-<li><a href="https://arxiv.org/html/2502.15093" rel="noopener">arXiv:2502.15093 — Transformer-based ionospheric forecasting</a></li>
-<li><a href="https://doi.org/10.1016/j.asr.2025.06.082" rel="noopener">Advances in Space Research (2025), doi:10.1016/j.asr.2025.06.082</a></li>
-<li>Full reference list: see the <a href="../Overview_of_Ionospheric_Models.pdf">PDF version</a>.</li>
+<li><a href="https://www.mdpi.com/1424-8220/23/10/4773" rel="noopener" target="_blank">Sensors 23(10), 4773 (MDPI)</a></li>
+<li><a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022RG000792" rel="noopener" target="_blank">Bilitza et al., Reviews of Geophysics (2022) — IRI</a></li>
+<li><a href="https://irimodel.org" rel="noopener" target="_blank">International Reference Ionosphere — irimodel.org</a></li>
+<li><a href="https://t-ict4d.ictp.it/nequick2" rel="noopener" target="_blank">NeQuick 2 — ICTP</a></li>
+<li><a href="https://www.unoosa.org/documents/pdf/icg/2021/ICG15/22.pdf" rel="noopener" target="_blank">ICG-15 presentation on NeQuick (UNOOSA)</a></li>
+<li><a href="https://www.nature.com/articles/s41598-024-69738-0" rel="noopener" target="_blank">Scientific Reports (2024) — ML for TEC forecasting</a></li>
+<li><a href="https://arxiv.org/html/2502.15093" rel="noopener" target="_blank">arXiv:2502.15093 — Transformer-based ionospheric forecasting</a></li>
+<li><a href="https://doi.org/10.1016/j.asr.2025.06.082" rel="noopener" target="_blank">Advances in Space Research (2025), doi:10.1016/j.asr.2025.06.082</a></li>
+<li>Full reference list: see the <a href="../Overview_of_Ionospheric_Models.pdf" rel="noopener" target="_blank">PDF version</a>.</li>
 </ol>
 
       </div>
@@ -253,9 +253,9 @@
         <div class="share"><span>Share:</span><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https://bbrawar.github.io/blogs/blog1.html" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a><a class="btn btn-ghost btn-sm" href="https://x.com/intent/tweet?url=https://bbrawar.github.io/blogs/blog1.html&amp;text=A Brief Overview of Ionospheric Models" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> X</a><a class="btn btn-ghost btn-sm" href="https://www.facebook.com/sharer/sharer.php?u=https://bbrawar.github.io/blogs/blog1.html" target="_blank" rel="noopener"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a><button class="btn btn-ghost btn-sm" type="button" data-copy="https://bbrawar.github.io/blogs/blog1.html" data-copy-msg="Link copied"><i class="fas fa-link" aria-hidden="true"></i> Copy link</button></div>
         <div class="author-box">
           <picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="Bhuvnesh Brawar" width="480" height="600" loading="lazy" decoding="async"></picture>
-          <div><strong>Bhuvnesh Brawar</strong><p>PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather. <a href="../index.html#about">More about me</a>.</p></div>
+          <div><strong>Bhuvnesh Brawar</strong><p>PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather. <a href="../index.html#about" rel="noopener" target="_blank">More about me</a>.</p></div>
         </div>
-        <nav class="post-nav" aria-label="More posts"><a class="prev" href="blog6.html"><small>← Older</small>GNSS Data Download Sources</a><a class="next" href="blog7.html"><small>Newer →</small>Ionospheric Observation Techniques and Instruments</a></nav>
+        <nav class="post-nav" aria-label="More posts"><a class="prev" href="blog6.html" rel="noopener" target="_blank"><small>← Older</small>GNSS Data Download Sources</a><a class="next" href="blog7.html" rel="noopener" target="_blank"><small>Newer →</small>Ionospheric Observation Techniques and Instruments</a></nav>
       </footer>
     </div>
   </article>
@@ -265,13 +265,13 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
+          <a class="brand" href="../index.html" rel="noopener" target="_blank"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
           <p style="margin-top:1rem">PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather.</p>
-          <p><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a></p>
+          <p><a href="mailto:bbrawar@gmail.com" rel="noopener" target="_blank">bbrawar@gmail.com</a></p>
         </div>
         <div>
           <h2>Site</h2>
-          <ul><li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../resume.html">Resume</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../doi2bib.html">DOI → BibTeX tool</a></li></ul>
+          <ul><li><a href="../index.html" rel="noopener" target="_blank">Home</a></li><li><a href="../research.html" rel="noopener" target="_blank">Research</a></li><li><a href="../publications.html" rel="noopener" target="_blank">Publications</a></li><li><a href="../resume.html" rel="noopener" target="_blank">Resume</a></li><li><a href="../blog.html" rel="noopener" target="_blank">Blog</a></li><li><a href="../contact.html" rel="noopener" target="_blank">Contact</a></li><li><a href="../doi2bib.html" rel="noopener" target="_blank">DOI → BibTeX tool</a></li></ul>
         </div>
         <div>
           <h2>Profiles</h2>
@@ -280,7 +280,7 @@
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Bhuvnesh Brawar. All rights reserved.</span>
-        <span><a href="../Resume_Bhuvnesh.pdf">Download CV (PDF)</a> · <a href="https://bbrawar.github.io/feed.xml">RSS</a></span>
+        <span><a href="../Resume_Bhuvnesh.pdf" rel="noopener" target="_blank">Download CV (PDF)</a> · <a href="https://bbrawar.github.io/feed.xml" rel="noopener" target="_blank">RSS</a></span>
       </div>
     </div>
   </footer>
