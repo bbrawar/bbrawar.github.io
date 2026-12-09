@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 
 ## Links
 
-Every link opens in a new tab: give each `<a href="…">` you add `target="_blank" rel="noopener"`. In-page anchors (`href="#…"`) are the exception.
+Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Internal pages, files on this site (CV, PDFs), `mailto:` and `tel:` links open normally, with no `target`.
 
 ## Adding a blog post
 
