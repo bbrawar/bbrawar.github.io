@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 
 ## Links
 
-Links to other websites open in a new tab: give them `target="_blank" rel="noopener"`. Internal pages, files on this site (CV, PDFs), `mailto:` and `tel:` links open normally, with no `target`.
+Links to other websites and to documents (PDF, Word, PowerPoint, Excel), including your own CV, open in a new tab: give them `target="_blank" rel="noopener"`. Internal pages, `mailto:` and `tel:` links open normally, with no `target`.
 
 ## Adding a blog post
 
