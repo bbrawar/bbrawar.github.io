@@ -23,6 +23,10 @@ Plain HTML, CSS and JavaScript: no build step and no dependencies. GitHub Pages 
 | `sitemap.xml`, `robots.txt`, `feed.xml` | SEO / RSS |
 | `home.html`, `about.html`, `gnss.html`, `ionosphere.html`, … | Redirects from old URLs to their new pages |
 
+## Analytics
+
+Visitor statistics (visits, page views, countries, referrers) come from Cloudflare Web Analytics, which sets no cookies. The beacon script sits just before `</body>` on every page; copy it into any new page. View the stats in the Cloudflare dashboard under Analytics & Logs → Web Analytics.
+
 ## Links
 
 Links to other websites and to documents (PDF, Word, PowerPoint, Excel), including your own CV, open in a new tab: give them `target="_blank" rel="noopener"`. Internal pages, `mailto:` and `tel:` links open normally, with no `target`.
