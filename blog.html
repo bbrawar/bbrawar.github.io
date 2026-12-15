@@ -124,6 +124,32 @@
      "item": "https://bbrawar.github.io/blog.html"
     }
    ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "ionex_reader",
+   "codeRepository": "https://github.com/bbrawar/ionex_reader",
+   "url": "https://github.com/bbrawar/ionex_reader",
+   "description": "Read, process and visualise IONEX ionospheric TEC maps as xarray Datasets.",
+   "programmingLanguage": "Python",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "keywords": "IONEX, TEC, ionosphere, GNSS, xarray"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "rinexTEC",
+   "codeRepository": "https://github.com/bbrawar/rinexTEC",
+   "url": "https://github.com/bbrawar/rinexTEC",
+   "description": "End-to-end GNSS TEC and scintillation (S4, sigma-phi) processor for RINEX 2.x/3.x/4.x.",
+   "programmingLanguage": "Python",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "keywords": "RINEX, GNSS, TEC, ROTI, scintillation"
   }
  ]
 }
@@ -157,7 +183,7 @@
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Blog</li></ol></nav>
       <h1>Blog</h1>
-      <p>Notes and explainers on the ionosphere, GNSS, space weather and the tools I use in research.</p>
+      <p>Notes and explainers on the ionosphere, GNSS and space weather, plus the <a href="#code">open-source tools</a> I build for research.</p>
     </div>
   </section>
 
@@ -226,6 +252,34 @@
     <p>Understand Julian Date, Modified Julian Date, day of year, Unix time and GPS time — and convert any date instantly with the built-in JD/MJD/GPS week calculator.</p>
     <span class="chip tag">Tools</span>
   </div>
+</article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="code" style="padding-top:0;scroll-margin-top:80px">
+    <div class="container">
+      <div class="section-head"><div><h2>Open-source code</h2><p>Python tools I develop for ionospheric and GNSS research, free to use.</p></div>
+        <a class="link-arrow" href="https://github.com/bbrawar" rel="noopener" target="_blank">All repositories <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="grid grid-2">
+<article class="card repo-card reveal">
+  <div class="repo-head">
+    <span class="repo-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+    <div><h3><a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank">ionex_reader</a></h3><p class="repo-tagline">Python package · on PyPI</p></div>
+  </div>
+  <p>Read, process and visualise IONEX global ionospheric TEC maps as <code>xarray</code> Datasets in a single call, with publication-ready maps and time-series plots.</p>
+  <ul class="repo-features"><li>Works with maps from any IGS analysis centre (IGS, CODE, JPL, ESA, UPC, CAS, WHU…)</li><li>Global VTEC and RMS maps with optional solar terminator and geomagnetic-latitude lines</li><li>TEC time series at any location; reads <code>.gz</code> files directly</li></ul>
+  <ul class="chip-list" aria-label="Technologies"><li class="chip chip-plain">Python</li><li class="chip chip-plain">xarray</li><li class="chip chip-plain">Cartopy</li><li class="chip chip-plain">IONEX</li><li class="chip chip-plain">MIT licence</li></ul>
+  <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a><a class="btn btn-ghost btn-sm" href="https://pypi.org/project/ionex_reader/" rel="noopener" target="_blank"><i class="fab fa-python" aria-hidden="true"></i> PyPI</a><a class="btn btn-ghost btn-sm" href="https://github.com/bbrawar/ionex_reader/blob/main/examples/ionex_reader_examples.ipynb" rel="noopener" target="_blank"><i class="fas fa-book-open" aria-hidden="true"></i> Example notebook</a></div>
+</article>
+<article class="card repo-card reveal">
+  <div class="repo-head">
+    <span class="repo-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+    <div><h3><a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a></h3><p class="repo-tagline">End-to-end GNSS TEC &amp; scintillation processor</p></div>
+  </div>
+  <p>Turns RINEX 2.x, 3.x and 4.x observations into absolute slant and vertical TEC, receiver and satellite biases, ROTI and, from 1&nbsp;Hz data, S4 and σφ scintillation indices.</p>
+  <ul class="repo-features"><li>Downloads orbits, biases and ionosphere maps automatically from IGS and other services</li><li>Multi-constellation: GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC</li><li>Tutorial and output-analysis notebooks with a full day of sample results</li></ul>
+  <ul class="chip-list" aria-label="Technologies"><li class="chip chip-plain">Python</li><li class="chip chip-plain">RINEX</li><li class="chip chip-plain">TEC</li><li class="chip chip-plain">ROTI</li><li class="chip chip-plain">S4 / σφ</li><li class="chip chip-plain">MIT licence</li></ul>
+  <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank"><i class="fab fa-github" aria-hidden="true"></i> View on GitHub</a><a class="btn btn-ghost btn-sm" href="https://github.com/bbrawar/rinexTEC/blob/main/examples/rinextec_tutorial.ipynb" rel="noopener" target="_blank"><i class="fas fa-book-open" aria-hidden="true"></i> Tutorial notebook</a></div>
 </article>
       </div>
     </div>

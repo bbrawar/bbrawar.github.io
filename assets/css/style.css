@@ -335,6 +335,19 @@ p { margin: 0 0 1em; }
 .output .pub-authors { font-size: .85rem; margin: 0; }
 .output-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: .8rem; color: var(--muted); }
 
+/* ---------- Repository cards ---------- */
+.repo-card { display: flex; flex-direction: column; gap: .9rem; border-top: 4px solid var(--accent); }
+.repo-card > p { margin: 0; color: var(--muted); }
+.repo-head { display: flex; gap: .85rem; align-items: center; }
+.repo-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 1.4rem; }
+.repo-head h3 { margin: 0; font-size: 1.2rem; font-family: var(--font-mono); }
+.repo-head h3 a { color: var(--text); text-decoration: none; }
+.repo-head h3 a:hover { color: var(--accent); }
+.repo-tagline { margin: .1rem 0 0; font-size: .88rem; color: var(--accent); font-weight: 600; }
+.repo-features { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+.repo-features li { margin-bottom: .3rem; }
+.repo-card .btn-row { margin-top: auto; }
+
 /* ---------- Blog cards ---------- */
 .post-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
 .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
