@@ -467,6 +467,42 @@ pre.bibtex { white-space: pre-wrap; word-break: break-word; min-height: 4rem; ma
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.25rem; color: var(--muted); font-size: .85rem; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
 
+/* ---------- Technical articles (equations, pipelines, file anatomy) ---------- */
+.badge-mandatory { background: #fde8e8; color: #b42318; }
+.badge-recommended { background: var(--accent-soft); color: var(--accent-strong); }
+.badge-optional { background: var(--surface-2); color: var(--muted); }
+[data-theme="dark"] .badge-mandatory { background: #3d1a1a; color: #ff9b8f; }
+[data-theme="dark"] .badge-recommended { color: var(--accent); }
+.prose .badge { white-space: nowrap; }
+.prose math { font-size: 1.05em; }
+.prose :not(pre) > code { overflow-wrap: anywhere; }
+.prose p > math, .prose li > math { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.prose .equation { overflow-x: auto; overflow-y: hidden; margin: 1.1em 0 1.3em; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); }
+.prose .equation math { font-size: 1.12em; }
+.prose ul.where { list-style: none; padding-left: 0; font-size: .97rem; color: var(--muted); }
+.prose ul.where li { margin-bottom: .3em; }
+.prose ol.steps > li { margin-bottom: .75em; }
+.prose pre code.language-python, .prose pre code.language-bash { white-space: pre; }
+.prose pre { position: relative; line-height: 1.5; border: 1px solid var(--border); }
+.prose pre.filename { background: var(--accent-soft); border-color: transparent; }
+.code-copy { position: absolute; top: .5rem; right: .5rem; font: inherit; font-size: .75rem; padding: .2rem .55rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; opacity: 0; transition: opacity .15s ease; }
+.prose pre:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+.prose figure.diagram svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+.fn-anatomy { display: flex; flex-wrap: wrap; gap: .3rem; align-items: flex-start; margin: 1rem 0 1.25rem; font-family: var(--font-mono); }
+.fn-anatomy > span { display: flex; flex-direction: column; align-items: center; padding: .35rem .5rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); text-align: center; max-width: 10.5rem; }
+.fn-anatomy > span b { font-size: .98rem; color: var(--accent); }
+.fn-anatomy > span small { font-family: var(--font); font-size: .7rem; color: var(--muted); line-height: 1.25; margin-top: .2rem; }
+.fn-anatomy > span.sep { background: none; border: 0; padding: .35rem 0; color: var(--muted); }
+.pipeline { list-style: none; padding: 0; margin: 1.5rem 0; counter-reset: stage; }
+.pipeline > li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: center; padding: .85rem 1rem .85rem 3.2rem; margin-bottom: 1.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); counter-increment: stage; }
+.pipeline > li::before { content: counter(stage); position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; }
+[data-theme="dark"] .pipeline > li::before { color: #06141d; }
+.pipeline > li:not(:last-child)::after { content: "↓"; position: absolute; left: 1.15rem; bottom: -1.45rem; color: var(--muted); font-weight: 700; }
+.pipeline .stage strong { display: block; }
+.pipeline .stage span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.pipeline .inputs { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; }
+@media (max-width: 640px) { .pipeline > li { grid-template-columns: 1fr; } .pipeline .inputs { justify-content: flex-start; } }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;

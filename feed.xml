@@ -6,7 +6,15 @@
   <atom:link href="https://bbrawar.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on the ionosphere, GNSS and space weather.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>RINEX to TEC: A Complete Guide to RINEX Formats, GNSS Products and Total Electron Content Calculation</title>
+    <link>https://bbrawar.github.io/blogs/blog8.html</link>
+    <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog8.html</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+    <category>GNSS</category>
+    <description>A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.</description>
+  </item>
   <item>
     <title>Ionospheric Observation Techniques and Instruments: From Ionosondes to Satellites</title>
     <link>https://bbrawar.github.io/blogs/blog7.html</link>

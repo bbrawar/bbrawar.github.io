@@ -130,6 +130,15 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* ---------- Copy buttons on code blocks ---------- */
+  document.querySelectorAll(".prose pre > code").forEach(function (code) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "code-copy"; btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy code");
+    btn.addEventListener("click", function () { copy(code.textContent, "Code copied"); });
+    code.parentNode.appendChild(btn);
+  });
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

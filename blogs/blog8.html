@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RINEX to TEC: RINEX Formats, GNSS Products &amp; TEC Calculation Guide | Bhuvnesh Brawar</title>
+  <meta name="description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.">
+  <meta name="author" content="Bhuvnesh Brawar">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bbrawar.github.io/blogs/blog8.html">
+  <meta name="theme-color" content="#f6f7fb">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bhuvnesh Brawar">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="RINEX to TEC: RINEX Formats, GNSS Products &amp; TEC Calculation Guide">
+  <meta property="og:description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.">
+  <meta property="og:url" content="https://bbrawar.github.io/blogs/blog8.html">
+  <meta property="og:image" content="https://bbrawar.github.io/assets/img/blog-rinex.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RINEX header excerpt beside a glowing vertical TEC curve, titled RINEX to TEC">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:author" content="https://bbrawar.github.io/">
+  <meta property="article:section" content="GNSS">
+  <meta property="article:tag" content="RINEX">
+  <meta property="article:tag" content="GNSS TEC">
+  <meta property="article:tag" content="Differential code bias">
+  <meta property="article:tag" content="SP3">
+  <meta property="article:tag" content="IONEX">
+  <meta property="article:tag" content="Cycle slips">
+  <meta property="article:tag" content="Python">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bbrawar">
+  <meta name="twitter:creator" content="@bbrawar">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Bhuvnesh Brawar — Blog" href="https://bbrawar.github.io/feed.xml">
+
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../css/all.min.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "BlogPosting",
+    "TechArticle"
+   ],
+   "@id": "https://bbrawar.github.io/blogs/blog8.html#article",
+   "mainEntityOfPage": "https://bbrawar.github.io/blogs/blog8.html",
+   "url": "https://bbrawar.github.io/blogs/blog8.html",
+   "headline": "RINEX to TEC: A Complete Guide to RINEX Formats, GNSS Products and Total Electron Content Calculation",
+   "description": "A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.",
+   "image": "https://bbrawar.github.io/assets/img/blog-rinex.jpg",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "publisher": {
+    "@id": "https://bbrawar.github.io/#person"
+   },
+   "articleSection": "GNSS",
+   "keywords": "RINEX, GNSS TEC, Differential code bias, SP3, IONEX, Cycle slips, Python, RINEX 4, VTEC, STEC, Bias-SINEX, single-layer model",
+   "proficiencyLevel": "Beginner to Expert",
+   "inLanguage": "en",
+   "wordCount": 7044,
+   "isPartOf": {
+    "@id": "https://bbrawar.github.io/blog.html#blog"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "RINEX"
+    },
+    {
+     "@type": "Thing",
+     "name": "Total electron content"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bbrawar.github.io/#person",
+   "name": "Bhuvnesh Brawar",
+   "url": "https://bbrawar.github.io/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://bbrawar.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://bbrawar.github.io/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "RINEX Formats and GNSS TEC Calculation",
+     "item": "https://bbrawar.github.io/blogs/blog8.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="../index.html" aria-label="Bhuvnesh Brawar — home">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-text">Bhuvnesh Brawar<small>Ionosphere · GNSS · Space Weather</small></span>
+      </a>
+      <ul class="nav-links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../publications.html">Publications</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </header>
+
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article class="post">
+    <header class="article-header">
+      <div class="container"><div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">RINEX Formats and GNSS TEC Calculation</li></ol></nav>
+        <span class="chip">GNSS</span>
+        <h1 style="margin-top:.8rem">RINEX to TEC: A Complete Guide to RINEX Formats, GNSS Products and Total Electron Content Calculation</h1>
+        <p class="standfirst">Everything between a raw RINEX file and a calibrated vertical TEC map: how the RINEX format evolved from version 1 to 4, which supporting products you really need, the equations behind code-carrier levelling and DCB calibration, and Python code that implements the whole pipeline.</p>
+        <div class="article-meta">
+          <span class="author"><picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></picture><span>Bhuvnesh Brawar</span></span>
+          <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-16">16 December 2026</time></span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 32 min read</span>
+        </div>
+      </div></div>
+    </header>
+    <div class="container">
+      <figure class="article-cover"><picture><source srcset="../assets/img/blog-rinex.webp" type="image/webp"><img src="../assets/img/blog-rinex.jpg" alt="RINEX header excerpt beside a glowing vertical TEC curve, titled RINEX to TEC" width="1200" height="630" fetchpriority="high"></picture></figure>
+      <div class="prose">
+<div class="callout"><i class="fas fa-route" aria-hidden="true"></i><p><strong>Who this is for:</strong> students starting with GNSS data, researchers who need calibrated TEC, and developers writing their own processing code. Everything here is tied to the official IGS/RINEX documentation (see <a href="#references">References</a>). The Python code in <a href="#practice">Section 7</a> was run end to end on a test data set with known TEC and known biases, and recovers both.</p></div>
+
+<nav class="toc" aria-label="Table of contents"><strong>Contents</strong><ol>
+<li><a href="#intro">Introduction to RINEX datasets</a></li>
+<li><a href="#versions">RINEX versions 1.x – 4.x and their differences</a></li>
+<li><a href="#workflow">GNSS-based TEC calculation: the ten steps</a></li>
+<li><a href="#algorithms">TEC algorithms and mathematical formulation</a></li>
+<li><a href="#products">Supporting files: DCB, SP3, CLK, IONEX, NAV, ANTEX, ERP, SINEX</a></li>
+<li><a href="#pipeline">The complete processing workflow</a></li>
+<li><a href="#practice">Practical implementation in Python</a></li>
+<li><a href="#references">References and data sources</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ol></nav>
+
+<h2 id="intro">1. Introduction to RINEX datasets</h2>
+
+<h3>1.1 What is RINEX?</h3>
+<p><strong>RINEX</strong> (Receiver Independent Exchange Format) is the standard ASCII format for exchanging raw GNSS measurements. Each receiver manufacturer stores data in its own binary format (Septentrio SBF, Trimble T02/T04, Leica MDB, u-blox UBX, Javad JPS…). RINEX defines one <em>receiver-independent</em> layout for the same physical quantities: pseudoranges, carrier phases, Doppler and signal strength, plus the broadcast navigation messages and optional meteorological data.</p>
+<p>The format was developed at the Astronomical Institute of the University of Bern (Werner Gurtner) for the European GPS campaign EUREF 89, which involved more than 60 GPS receivers from four manufacturers. It was presented at the 5th International Geodetic Symposium on Satellite Positioning in Las Cruces in 1989. It is now maintained by the <strong>RINEX Working Group</strong> of the International GNSS Service (IGS) together with RTCM-SC104. Every IGS station, most national CORS networks and practically every GNSS processing package read and write it.</p>
+
+<h3>1.2 Why RINEX matters in GNSS processing</h3>
+<ul>
+<li><strong>Interoperability.</strong> One parser works for data from thousands of stations and dozens of receiver brands.</li>
+<li><strong>Archiving.</strong> Global archives (CDDIS, IGN, BKG, ESA, WHU…) store decades of observations in RINEX, which makes long-term ionospheric climatology possible.</li>
+<li><strong>Traceability.</strong> The header records the receiver, antenna, firmware, approximate position, sampling interval and the exact signals tracked. All of these matter when you interpret biases and noise.</li>
+<li><strong>Science input.</strong> Positioning (SPP, PPP, RTK), geodesy, troposphere and ionosphere studies (TEC, scintillation, ROTI) all start from RINEX observation files.</li>
+</ul>
+
+<h3>1.3 Types of RINEX files</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>File type</th><th>Type code</th><th>Contents</th><th>Role in TEC work</th></tr></thead>
+<tbody>
+<tr><td><strong>Observation</strong></td><td><code>O</code></td><td>Pseudorange (m), carrier phase (cycles), Doppler (Hz) and signal strength (dB-Hz) per satellite and epoch, with loss-of-lock indicators</td><td><span class="badge badge-mandatory">Mandatory</span> The measurements TEC is computed from</td></tr>
+<tr><td><strong>Navigation</strong></td><td><code>N</code> (RINEX 3/4); <code>n g h l p</code> in RINEX 2 short names</td><td>Broadcast ephemerides, satellite clock polynomials, group delays (T<sub>GD</sub>, BGD), ionosphere model coefficients, GLONASS frequency channels</td><td><span class="badge badge-mandatory">Mandatory*</span> Satellite positions for elevation/IPP (*or SP3 instead)</td></tr>
+<tr><td><strong>Meteorological</strong></td><td><code>M</code></td><td>Pressure, temperature, humidity at the station</td><td><span class="badge badge-optional">Optional</span> Troposphere work; not needed for TEC</td></tr>
+<tr><td><strong>Hatanaka-compressed obs</strong></td><td><code>.crx</code> / <code>.YYd</code></td><td>Lossless compressed observation file (CRX format)</td><td>Decompress with <code>CRX2RNX</code>, or read directly with libraries that support it</td></tr>
+<tr><td><strong>RINEX clock</strong></td><td><code>C</code> (separate spec)</td><td>Precise satellite/receiver clock offsets (see §5)</td><td><span class="badge badge-optional">Optional</span></td></tr>
+</tbody></table></div>
+
+<h3>1.4 GNSS constellations and RINEX system identifiers</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>ID</th><th>Coverage</th><th>Frequencies (MHz) and RINEX band numbers</th><th>Supported since</th></tr></thead>
+<tbody>
+<tr><td>GPS (USA)</td><td><code>G</code></td><td>Global</td><td>L1 1575.42 (1), L2 1227.60 (2), L5 1176.45 (5)</td><td>RINEX 1</td></tr>
+<tr><td>GLONASS (Russia)</td><td><code>R</code></td><td>Global</td><td>G1 1602 + k·0.5625 (1), G2 1246 + k·0.4375 (2), G3 1202.025 (3); FDMA channel k = −7…+6</td><td>RINEX 2</td></tr>
+<tr><td>Galileo (EU)</td><td><code>E</code></td><td>Global</td><td>E1 1575.42 (1), E5a 1176.45 (5), E5b 1207.14 (7), E5 AltBOC 1191.795 (8), E6 1278.75 (6)</td><td>RINEX 2.11 / 3</td></tr>
+<tr><td>BeiDou (China)</td><td><code>C</code></td><td>Global</td><td>B1I 1561.098 (2), B1C 1575.42 (1), B2a 1176.45 (5), B2I/B2b 1207.14 (7), B3I 1268.52 (6)</td><td>RINEX 3.01 (B1 as <code>C2x</code>; 3.02 files use <code>C1x</code>)</td></tr>
+<tr><td>QZSS (Japan)</td><td><code>J</code></td><td>Asia-Oceania</td><td>L1 1575.42 (1), L2 1227.60 (2), L5 1176.45 (5), L6 1278.75 (6)</td><td>RINEX 3.02</td></tr>
+<tr><td>NavIC / IRNSS (India)</td><td><code>I</code></td><td>India + ~1,500 km</td><td>L5 1176.45 (5), S 2492.028 (9)</td><td>RINEX 3.03</td></tr>
+<tr><td>SBAS (WAAS, EGNOS, GAGAN, MSAS…)</td><td><code>S</code></td><td>Regional (GEO)</td><td>L1 1575.42 (1), L5 1176.45 (5)</td><td>RINEX 2</td></tr>
+</tbody></table></div>
+<p>A file that mixes several systems has the system character <code>M</code> (mixed) in its first header line.</p>
+
+<h2 id="versions">2. RINEX versions and their differences</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Version</th><th>Released</th><th>Main change</th></tr></thead>
+<tbody>
+<tr><td><strong>1.x</strong></td><td>1989 (Las Cruces)</td><td>First receiver-independent GPS exchange format (EUREF 89 campaign)</td></tr>
+<tr><td><strong>2.x</strong> (2 → 2.10 → 2.11)</td><td>1990 (Ottawa) → 2.10 (2002) → 2.11 (Dec 2007, revised June 2012)</td><td>Fixed 80-column layout; GLONASS and SBAS, Galileo (2.11); 2-character observation codes; short 8.3 filenames</td></tr>
+<tr><td><strong>3.x</strong> (3.00 → 3.05)</td><td>2007 → 1 Dec 2020</td><td>3-character observation codes that identify the exact signal; one block per system; all modern constellations; long filenames (3.02)</td></tr>
+<tr><td><strong>4.x</strong> (4.00 and later 4.0x)</td><td>1 Dec 2021 →</td><td>Completely new navigation file structure for all modern navigation messages, plus system-time offsets, EOP and ionosphere-model records; observation files essentially as 3.05</td></tr>
+</tbody></table></div>
+
+<h3>2.1 RINEX 1.x</h3>
+<p><strong>Key features.</strong> GPS-only observation and navigation files with the basic observables (L1, L2 phase; C1, P1, P2 code; D1, D2 Doppler). It introduced the idea that has survived ever since: a self-describing <em>header</em> (labels in columns 61–80) followed by epoch-by-epoch data records.</p>
+<p><strong>Limitations.</strong> GPS only, no GLONASS or SBAS, limited metadata. It exists today only in very old archives; modern software converts it as RINEX 2.</p>
+
+<h3>2.2 RINEX 2.x (2.10, 2.11)</h3>
+<p><strong>Key features.</strong> RINEX 2, presented in Ottawa in 1990, added data from other satellite systems (GLONASS and SBAS) and became the workhorse format of the 1990s and 2000s. Version 2.10 (2002) allowed non-integer sampling intervals and added raw signal-strength observables. 2.11 (2007), the last official version 2, defined Galileo and the codes for modernised GPS signals (L2C, L5). Observation types are <strong>two characters</strong>: a type (<code>C</code>/<code>P</code> code, <code>L</code> phase, <code>D</code> Doppler, <code>S</code> signal strength) and a frequency band (<code>1</code>, <code>2</code>, <code>5</code>…).</p>
+<p><strong>Filename convention (short "8.3" names).</strong> <code>ssssdddf.yyt</code>: 4-character station, day of year, session (<code>0</code> = daily, <code>a</code>–<code>x</code> = hourly), 2-digit year, and file type. Common types are <code>o</code> (observation), <code>d</code> (Hatanaka-compressed observation), <code>n</code> (GPS navigation), <code>g</code> (GLONASS navigation), <code>h</code> (SBAS navigation), <code>l</code> (Galileo navigation) and <code>m</code> (meteorological), usually followed by <code>.Z</code> or <code>.gz</code>.</p>
+<pre class="filename"><code>algo3350.24o      observation file, station ALGO, day 335 of 2024, daily
+algo3350.24d.Z    the same file, Hatanaka + UNIX compressed
+brdc3350.24n.Z    merged GPS broadcast navigation for the day
+brdc3350.24g.Z    merged GLONASS broadcast navigation</code></pre>
+<p><strong>Observation file structure.</strong> The list of observation types is global for the file, and each record line is limited to 80 columns. The epoch line lists up to 12 satellite numbers (continuation lines for more), and each satellite's observations wrap over lines of five values:</p>
+<pre><code>     2.11           OBSERVATION DATA    M (MIXED)           RINEX VERSION / TYPE
+ALGO                                                        MARKER NAME
+  918129.0000 -4346071.0000  4561977.0000                  APPROX POSITION XYZ
+     7    C1    P1    P2    L1    L2    S1    S2            # / TYPES OF OBSERV
+    30.0000                                                 INTERVAL
+  2024    11    30     0     0    0.0000000     GPS         TIME OF FIRST OBS
+                                                            END OF HEADER
+ 24 11 30  0  0  0.0000000  0  9G05G13G15G18G20G23G24G29R01
+  22548193.012  22548193.418  22548197.845 118491538.576 6  92330970.21944
+        45.000        38.000
+  ...</code></pre>
+<p><strong>Navigation files.</strong> One file per system (GPS <code>n</code>, GLONASS <code>g</code>, …), each holding broadcast Keplerian or state-vector ephemerides in 4-column D19.12 notation.</p>
+<p><strong>Limitations.</strong> Two-character codes cannot say <em>which</em> signal was tracked. <code>C2</code> may be L2C, and <code>P2</code> may be a true P(Y) code or a semi-codeless reconstruction, which matters for bias calibration (§4.7). There is no official BeiDou, QZSS or NavIC support, and short filenames cannot carry the country code, sampling rate or data source. RINEX 2.11 is still common for legacy stations, but new work should use RINEX 3/4.</p>
+
+<h3>2.3 RINEX 3.x (3.00 – 3.05)</h3>
+<p><strong>Key features.</strong> RINEX 3 is a redesign built around <strong>three-character observation codes</strong> <code>tna</code>:</p>
+<ul>
+<li><code>t</code>: type: <code>C</code> code/pseudorange (m), <code>L</code> phase (cycles), <code>D</code> Doppler (Hz), <code>S</code> signal strength (dB-Hz)</li>
+<li><code>n</code>: band: <code>1 2 5 6 7 8 9</code> (see the table in §1.4)</li>
+<li><code>a</code>: attribute (tracking mode/channel): e.g. <code>C</code> C/A, <code>W</code> Z-tracking/semi-codeless P(Y), <code>P</code> P-code, <code>L</code>/<code>S</code>/<code>X</code> L2C (L) / (M) / (M+L), <code>I</code>/<code>Q</code>/<code>X</code> data/pilot/combined, <code>A</code> NavIC SPS</li>
+</ul>
+<p>So <code>C1C</code> is the GPS L1 C/A pseudorange, <code>L2W</code> the semi-codeless L2 P(Y) phase, <code>C5Q</code> the L5/E5a pilot pseudorange, and <code>C9A</code> the NavIC S-band SPS pseudorange. Every system has its own list in <code>SYS / # / OBS TYPES</code>, epochs start with <code>&gt;</code>, and each satellite is written on <strong>one line</strong> (no 80-column limit).</p>
+<p><strong>Evolution</strong> (from the version history in the RINEX 3.05 document):</p>
+<ul>
+<li><strong>3.00 (2007):</strong> full multi-GNSS observation storage.</li>
+<li><strong>3.01 (2009):</strong> phase observations from different tracking modes must be aligned (¼-cycle shifts applied before writing).</li>
+<li><strong>3.02 (2013):</strong> QZSS, the BeiDou ICD details and GLONASS code-phase biases; also introduced <strong>long filenames</strong>.</li>
+<li><strong>3.03 (2015):</strong> added NavIC/IRNSS and returned BeiDou B1 to the <code>C2x</code> codes (3.02 had used <code>C1x</code>).</li>
+<li><strong>3.04 (2018):</strong> clarified the GLONASS, QZSS and BeiDou signal tables.</li>
+<li><strong>3.05 (1 December 2020):</strong> restructured the document and completed the BDS-2/BDS-3 signal codes.</li>
+</ul>
+<pre><code>     3.04           OBSERVATION DATA    M                   RINEX VERSION / TYPE
+STAT00IND                                                   MARKER NAME
+SEPT POLARX5          SEPT POLARX5          5.5.0           REC # / TYPE / VERS
+G    8 C1C L1C D1C S1C C2W L2W D2W S2W                      SYS / # / OBS TYPES
+E    8 C1C L1C D1C S1C C5Q L5Q D5Q S5Q                      SYS / # / OBS TYPES
+C    8 C2I L2I D2I S2I C6I L6I D6I S6I                      SYS / # / OBS TYPES
+I    4 C5A L5A C9A L9A                                      SYS / # / OBS TYPES
+    30.000                                                  INTERVAL
+ 22 R01  1 R02 -4 R03  5 ...                                GLONASS SLOT / FRQ #
+                                                            END OF HEADER
+&gt; 2024 11 30 00 00  0.0000000  0 24
+G05  22548193.012   118491538.576 6     -1234.567          45.000  22548197.845    92330970.219 5  ...
+I02  36281944.517   188643091.826 7   ...</code></pre>
+<p class="muted" style="font-size:.95rem">Illustrative excerpt; values are not from a real file.</p>
+
+<h4>Long filename convention (RINEX 3.02 and later)</h4>
+<div class="fn-anatomy" role="img" aria-label="Anatomy of the RINEX long filename IISC00IND_R_20243350000_01D_30S_MO.crx.gz">
+  <span><b>IISC</b><small>station</small></span><span><b>0</b><small>monument</small></span><span><b>0</b><small>receiver</small></span><span><b>IND</b><small>ISO country</small></span><span class="sep">_</span><span><b>R</b><small>source: R receiver, S stream, U unknown</small></span><span class="sep">_</span><span><b>2024 335 0000</b><small>start: year, day of year, hhmm</small></span><span class="sep">_</span><span><b>01D</b><small>period (15M, 01H, 01D)</small></span><span class="sep">_</span><span><b>30S</b><small>sampling (01S, 30S)</small></span><span class="sep">_</span><span><b>MO</b><small>M mixed / G GPS… + O obs, N nav, M met</small></span><span><b>.crx</b><small>.rnx or Hatanaka .crx</small></span><span><b>.gz</b><small>compression</small></span>
+</div>
+<pre class="filename"><code>IISC00IND_R_20243350000_01D_30S_MO.crx.gz   daily 30-s mixed observation file, Hatanaka + gzip
+BRDC00IGS_R_20243350000_01D_MN.rnx.gz       IGS merged multi-GNSS broadcast navigation for day 335
+IISC00IND_R_20243350000_01H_01S_MO.crx.gz   hourly 1-Hz file (scintillation work)</code></pre>
+<p><strong>Applications and limitations.</strong> RINEX 3 is the IGS standard for multi-GNSS (MGEX) observation data and the format you will meet most often. Its navigation files still follow the legacy one-message-per-satellite layout, which cannot hold the newer message types (GPS CNAV/CNAV-2, BeiDou-3 B-CNAV…). That gap is why RINEX 4 was created.</p>
+
+<h3>2.4 RINEX 4.x</h3>
+<p><strong>Key features.</strong> RINEX 4.00 (1 December 2021) redefined the <strong>navigation file</strong>. Every record starts with a line that names its type and message:</p>
+<ul>
+<li><code>&gt; EPH</code>: ephemeris of one satellite, labelled with the message (GPS <code>LNAV</code>/<code>CNAV</code>/<code>CNV2</code>, Galileo <code>INAV</code>/<code>FNAV</code>, BeiDou <code>D1</code>/<code>D2</code>/<code>CNV1</code>/<code>CNV2</code>/<code>CNV3</code>, GLONASS <code>FDMA</code>, …)</li>
+<li><code>&gt; STO</code>: system time offsets (e.g. GPS–UTC, GPS–Galileo)</li>
+<li><code>&gt; EOP</code>: broadcast Earth orientation parameters</li>
+<li><code>&gt; ION</code>: broadcast ionosphere-model parameters (Klobuchar, NeQuick-G for Galileo, BDGIM for BeiDou-3)</li>
+</ul>
+<pre><code>&gt; EPH G04 LNAV
+G04 2019 03 14 04 00 00 1.330170780420e-04 7.275957614183e-12 0.000000000000e+00
+     9.800000000000e+01-1.718750000000e+00 4.639836124941e-09 2.148941747752e+00
+     …6 more broadcast orbit lines…
+&gt; ION G14 CNVX
+    2021 07 05 23 30 42 7.450580596924e-09 2.235174179077e-08-5.960464477539e-08
+    -1.192092895508e-07 9.216000000000e+04 1.310720000000e+05-6.553600000000e+04
+    -5.242880000000e+05
+&gt; ION E13 IFNV
+    2021 07 05 00 11 04 5.450000000000e+01 3.593750000000e-01 1.358032226562e-02
+     0.000000000000e+00</code></pre>
+<p class="muted" style="font-size:.95rem">Excerpt from the examples in the RINEX 4.00 specification: a GPS LNAV ephemeris, Klobuchar coefficients from GPS CNAV, and NeQuick-G coefficients from Galileo I/NAV.</p>
+<p>The navigation header lost its <code>IONOSPHERIC CORR</code> and <code>TIME SYSTEM CORR</code> lines (now data records), and <code>LEAP SECONDS</code> became mandatory. The specification states plainly that navigation files are no longer backwards compatible. <strong>Observation files</strong> keep the RINEX 3.05 structure and codes. The <code>SYS / PHASE SHIFT</code> and <code>GLONASS COD/PHS/BIS</code> header lines and the signal-strength indicator are now strongly deprecated, so a RINEX 3 observation reader needs only small updates. <strong>Filenames</strong> follow the same long convention (<code>…_MN.rnx</code> for mixed navigation).</p>
+<p><strong>Applications and limitations.</strong> RINEX 4 navigation is required to use modernised messages and broadcast time offsets, and IGS and MGEX archives increasingly distribute it. Older tools that only understand RINEX 2/3 navigation fail on it. For TEC you can always fall back to SP3 orbits (§5), which are version-independent.</p>
+
+<h3>2.5 Version comparison and compatibility</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>RINEX 1.x</th><th>RINEX 2.x</th><th>RINEX 3.x</th><th>RINEX 4.x</th></tr></thead>
+<tbody>
+<tr><td>Constellations</td><td>GPS</td><td>GPS, GLONASS, SBAS, Galileo (2.11)</td><td>+ BeiDou, QZSS, NavIC</td><td>All, including modern messages</td></tr>
+<tr><td>Obs code</td><td>2 chars</td><td>2 chars (<code>C1 P2 L1</code>)</td><td>3 chars (<code>C1C C2W L1C</code>)</td><td>3 chars (as 3.05)</td></tr>
+<tr><td>Obs types defined</td><td>per file</td><td>per file</td><td>per system</td><td>per system</td></tr>
+<tr><td>Line length</td><td>80</td><td>80 (wrapped records)</td><td>unlimited (one line per satellite)</td><td>unlimited</td></tr>
+<tr><td>Filenames</td><td>short</td><td>short <code>ssssdddf.yyt</code></td><td>long (3.02+)</td><td>long</td></tr>
+<tr><td>Navigation</td><td>GPS</td><td>one file per system</td><td>mixed file, legacy messages</td><td>typed records: EPH/STO/EOP/ION, all messages</td></tr>
+<tr><td>Use today</td><td>historical</td><td>legacy archives</td><td>standard for observations</td><td>standard for navigation</td></tr>
+</tbody></table></div>
+<p><strong>Compatibility.</strong> The versions are not forward-compatible: a RINEX 2 reader cannot read RINEX 3. Converting 2 → 3 needs a code mapping, and the usual (receiver-dependent) mapping is <code>C1→C1C</code>, <code>P1→C1W</code>, <code>P2→C2W</code>, <code>L1→L1C</code>, <code>L2→L2W</code>, <code>C2→C2L</code> (or <code>C2X</code>), <code>C5→C5X</code>. Converting 3 → 2 loses the attribute. Tools such as <strong>gfzrnx</strong> (GFZ) and RTKLIB's <strong>convbin</strong> do these conversions and quality-check the result.</p>
+<h2 id="workflow">3. GNSS-based TEC calculation: the ten steps</h2>
+<p>The ionosphere is <em>dispersive</em>: it delays GNSS code and advances carrier phase by an amount that depends on frequency. A receiver that tracks one satellite on two frequencies therefore measures the ionosphere directly. Everything that does not depend on frequency (geometry, clocks, troposphere) cancels in the difference. Here is what each step does and why; the maths is in <a href="#algorithms">Section 4</a> and the code in <a href="#practice">Section 7</a>.</p>
+<ol class="steps">
+<li><strong>Read and parse the RINEX observation file.</strong> Decompress (<code>.gz</code>/<code>.Z</code>, then Hatanaka <code>.crx</code>→<code>.rnx</code>) and read the header: version, approximate receiver position (needed for elevation), interval, time system and the list of observation codes per system. Then read every epoch into a time × satellite table.</li>
+<li><strong>Identify satellites and dual-frequency measurements.</strong> For each system choose one code pair and the matching phase pair, e.g. GPS <code>C1C/C2W</code> + <code>L1C/L2W</code>, Galileo <code>C1C/C5Q</code>, BeiDou <code>C2I/C6I</code>, NavIC <code>C5A/C9A</code>. Use the same pair as your DCB product (step 6). For GLONASS, read each satellite's frequency channel <em>k</em>.</li>
+<li><strong>Extract pseudorange and carrier phase.</strong> Keep epochs where all four observables exist. Convert phase from cycles to metres (multiply by λ = c/f), and note the loss-of-lock indicators (LLI): they flag possible cycle slips.</li>
+<li><strong>Form geometry-free combinations.</strong> <span>P<sub>2</sub> − P<sub>1</sub></span> and <span>L<sub>1</sub> − L<sub>2</sub></span> remove range, clocks and troposphere, and leave the ionosphere plus biases (and, for phase, an unknown constant per arc).</li>
+<li><strong>Estimate slant TEC (STEC).</strong> Scale both combinations by the frequency factor <em>K</em> (9.52 TECU per metre for GPS L1/L2). Detect cycle slips to split the phase into continuous arcs, then <em>level</em> each phase arc to the code to get a precise, unambiguous STEC.</li>
+<li><strong>Apply DCB corrections.</strong> Remove the satellite and receiver differential code biases. 1 ns of DCB is 2.85 TECU for GPS L1/L2, and uncorrected DCBs are often 10–50 TECU, so this is the most important calibration.</li>
+<li><strong>Compute satellite elevation and azimuth.</strong> Get each satellite's position from broadcast navigation or SP3, interpolate it to the observation epochs, and rotate the receiver–satellite vector into the local East-North-Up frame.</li>
+<li><strong>Map STEC to vertical TEC (VTEC).</strong> With a single-layer (thin-shell) model at height H, compute the ionospheric pierce point (IPP) and the mapping function M(e), then VTEC = STEC / M. Apply an elevation mask (typically 15–30°) because mapping errors grow quickly at low elevation.</li>
+<li><strong>Generate time series and maps.</strong> Plot VTEC per satellite against time (diurnal variation, storm effects), compute station averages, and place IPP values on a map or grid for regional maps.</li>
+<li><strong>Validate and visualise.</strong> Compare against a global ionosphere map (IONEX) at the same IPPs, against nearby stations and between satellites at the same time. Check that night-time TEC is not negative and that satellites agree with each other. Then make the final figures.</li>
+</ol>
+
+<h2 id="algorithms">4. TEC algorithms and mathematical formulation</h2>
+
+<h3>4.1 Observation equations</h3>
+<p>For receiver <em>r</em>, satellite <em>s</em> and frequency <em>i</em>, pseudorange <em>P</em> and carrier phase <em>L</em> (both in metres) are:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P_{r,i}^{s} = \rho_r^s + c\left(dt_r - dt^s\right) + T_r^s + I_{r,i}^s + c\left(d_{r,i} + d_i^s\right) + m_{r,i}^s + \varepsilon_{P}" display="block"><mrow><msubsup><mi>P</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mrow><mi>s</mi></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>&#x003C1;</mi><mi>r</mi><mi>s</mi></msubsup><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>d</mi><msub><mi>t</mi><mi>r</mi></msub><mo>&#x02212;</mo><mi>d</mi><msup><mi>t</mi><mi>s</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><msubsup><mi>T</mi><mi>r</mi><mi>s</mi></msubsup><mo>&#x0002B;</mo><msubsup><mi>I</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>d</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002B;</mo><msubsup><mi>d</mi><mi>i</mi><mi>s</mi></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><msubsup><mi>m</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mi>P</mi></mrow></msub></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="L_{r,i}^{s} = \lambda_i \Phi_{r,i}^s = \rho_r^s + c\left(dt_r - dt^s\right) + T_r^s - I_{r,i}^s + \lambda_i N_{r,i}^s + c\left(\delta_{r,i} + \delta_i^s\right) + \mu_{r,i}^s + \varepsilon_{L}" display="block"><mrow><msubsup><mi>L</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mrow><mi>s</mi></mrow></msubsup><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mi>i</mi></msub><msubsup><mi>&#x003A6;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0003D;</mo><msubsup><mi>&#x003C1;</mi><mi>r</mi><mi>s</mi></msubsup><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>d</mi><msub><mi>t</mi><mi>r</mi></msub><mo>&#x02212;</mo><mi>d</mi><msup><mi>t</mi><mi>s</mi></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><msubsup><mi>T</mi><mi>r</mi><mi>s</mi></msubsup><mo>&#x02212;</mo><msubsup><mi>I</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mi>i</mi></msub><msubsup><mi>N</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>&#x003B4;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002B;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mi>s</mi></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><msubsup><mi>&#x003BC;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><msub><mi>&#x003B5;</mi><mrow><mi>L</mi></mrow></msub></mrow></math></div>
+<ul class="where">
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\rho_r^s" display="inline"><mrow><msubsup><mi>&#x003C1;</mi><mi>r</mi><mi>s</mi></msubsup></mrow></math>: geometric range (m); <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="dt_r, dt^s" display="inline"><mrow><mi>d</mi><msub><mi>t</mi><mi>r</mi></msub><mo>&#x0002C;</mo><mi>d</mi><msup><mi>t</mi><mi>s</mi></msup></mrow></math>: receiver and satellite clock errors (s); <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="c" display="inline"><mrow><mi>c</mi></mrow></math>: speed of light</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="T_r^s" display="inline"><mrow><msubsup><mi>T</mi><mi>r</mi><mi>s</mi></msubsup></mrow></math>: tropospheric delay, identical on all frequencies (non-dispersive)</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="I_{r,i}^s" display="inline"><mrow><msubsup><mi>I</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow><mi>s</mi></msubsup></mrow></math>: ionospheric delay on frequency <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="f_i" display="inline"><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow></math>, a <em>delay</em> on code and an equal <em>advance</em> on phase (hence the opposite sign)</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="d_{r,i}, d_i^s" display="inline"><mrow><msub><mi>d</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><msubsup><mi>d</mi><mi>i</mi><mi>s</mi></msubsup></mrow></math>: receiver and satellite hardware code delays; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\delta_{r,i}, \delta_i^s" display="inline"><mrow><msub><mi>&#x003B4;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><msubsup><mi>&#x003B4;</mi><mi>i</mi><mi>s</mi></msubsup></mrow></math>: their phase counterparts</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\Phi" display="inline"><mrow><mi>&#x003A6;</mi></mrow></math>: phase in cycles as stored in RINEX; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\lambda_i = c/f_i" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mo>&#x0002F;</mo><msub><mi>f</mi><mi>i</mi></msub></mrow></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N" display="inline"><mrow><mi>N</mi></mrow></math>: integer ambiguity</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="m, \mu" display="inline"><mrow><mi>m</mi><mo>&#x0002C;</mo><mi>&#x003BC;</mi></mrow></math>: code and phase multipath; <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\varepsilon" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math>: noise (≈ 0.3–1 m code, ≈ 1–3 mm phase)</li>
+</ul>
+
+<h3>4.2 Ionospheric delay and TEC</h3>
+<p>To first order (higher-order terms are below 0.1% of the total), the ionospheric delay is inversely proportional to the frequency squared:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="I_i = \frac{40.3}{f_i^2}\,\mathrm{STEC},\qquad \mathrm{STEC} = \int_{r}^{s} N_e\,ds" display="block"><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>40.3</mn></mrow><mrow><msubsup><mi>f</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mspace width="0.167em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><mi>r</mi></mrow><mrow><mi>s</mi></mrow></msubsup><msub><mi>N</mi><mi>e</mi></msub><mspace width="0.167em" /><mi>d</mi><mi>s</mi></mrow></math></div>
+<p>where <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N_e" display="inline"><mrow><msub><mi>N</mi><mi>e</mi></msub></mrow></math> is the electron density (electrons/m³), the integral runs along the signal path, and 40.3 m³ s⁻² is <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="e^2/(8\pi^2\varepsilon_0 m_e)" display="inline"><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>8</mn><msup><mi>&#x003C0;</mi><mn>2</mn></msup><msub><mi>&#x003B5;</mi><mn>0</mn></msub><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. TEC is expressed in <strong>TEC units</strong>: 1 TECU = 10<sup>16</sup> electrons/m². One TECU delays GPS L1 by 0.162 m, L2 by 0.267 m, L5 by 0.291 m and NavIC S-band by only 0.065 m.</p>
+
+<h3>4.3 Geometry-free combinations</h3>
+<p>Subtracting the two frequencies removes everything that is frequency-independent (range, clocks, troposphere):</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P_{GF} = P_2 - P_1 = 40.3\left(\frac{1}{f_2^2} - \frac{1}{f_1^2}\right)\mathrm{STEC} + c\left(d_{r,2} - d_{r,1}\right) + c\left(d_2^s - d_1^s\right) + \Delta m + \varepsilon" display="block"><mrow><msub><mi>P</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>40.3</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>f</mi><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>f</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>d</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>2</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>d</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mi>d</mi><mn>2</mn><mi>s</mi></msubsup><mo>&#x02212;</mo><msubsup><mi>d</mi><mn>1</mn><mi>s</mi></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>m</mi><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math></div>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="L_{GF} = L_1 - L_2 = 40.3\left(\frac{1}{f_2^2} - \frac{1}{f_1^2}\right)\mathrm{STEC} + \lambda_1 N_1 - \lambda_2 N_2 + c\left(\delta_{r,1}-\delta_{r,2}+\delta^s_1-\delta^s_2\right) + \varepsilon" display="block"><mrow><msub><mi>L</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>40.3</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>f</mi><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msubsup><mi>f</mi><mn>1</mn><mn>2</mn></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><msub><mi>N</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><msub><mi>N</mi><mn>2</mn></msub><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>&#x003B4;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>1</mn></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x003B4;</mi><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><msubsup><mi>&#x003B4;</mi><mn>1</mn><mi>s</mi></msubsup><mo>&#x02212;</mo><msubsup><mi>&#x003B4;</mi><mn>2</mn><mi>s</mi></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mi>&#x003B5;</mi></mrow></math></div>
+<p>Solving for STEC gives the frequency factor <em>K</em>:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K = \frac{f_1^2 f_2^2}{40.3\left(f_1^2 - f_2^2\right)},\qquad \mathrm{STEC}_P = K\left(P_2 - P_1\right),\qquad \mathrm{STEC}_L = K\left(L_1 - L_2\right)" display="block"><mrow><mi>K</mi><mo>&#x0003D;</mo><mfrac><mrow><msubsup><mi>f</mi><mn>1</mn><mn>2</mn></msubsup><msubsup><mi>f</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>40.3</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mi>f</mi><mn>1</mn><mn>2</mn></msubsup><mo>&#x02212;</mo><msubsup><mi>f</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mi>P</mi></msub><mo>&#x0003D;</mo><mi>K</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mi>L</mi></msub><mo>&#x0003D;</mo><mi>K</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Signal pair</th><th>K (TECU per metre)</th><th>1 ns of DCB in TECU</th><th>Wide-lane λ<sub>WL</sub></th></tr></thead>
+<tbody>
+<tr><td>GPS L1/L2, QZSS L1/L2</td><td>9.52</td><td>2.85</td><td>86.2 cm</td></tr>
+<tr><td>GPS L1/L5, Galileo E1/E5a</td><td>7.76</td><td>2.33</td><td>75.1 cm</td></tr>
+<tr><td>Galileo E1/E5b</td><td>8.76</td><td>2.63</td><td>81.4 cm</td></tr>
+<tr><td>BeiDou B1I/B3I</td><td>11.75</td><td>3.52</td><td>102.5 cm</td></tr>
+<tr><td>BeiDou B1I/B2I</td><td>8.99</td><td>2.70</td><td>84.7 cm</td></tr>
+<tr><td>GLONASS G1/G2 (k = 0)</td><td>9.75</td><td>2.92</td><td>84.2 cm</td></tr>
+<tr><td>NavIC L5/S</td><td>4.42</td><td>1.33</td><td>22.8 cm</td></tr>
+</tbody></table></div>
+<p>For GLONASS, compute <em>K</em> per satellite from its channel number <em>k</em>. For NavIC the S-band frequency is <em>higher</em> than L5, so keep the signs consistent: the formula above works for either frequency order as long as <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="f_1" display="inline"><mrow><msub><mi>f</mi><mn>1</mn></msub></mrow></math> always belongs to <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P_1, L_1" display="inline"><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>L</mi><mn>1</mn></msub></mrow></math>.</p>
+
+<h3>4.4 Code-based, phase-based and levelled TEC</h3>
+<p><strong>Code-based TEC</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K(P_2-P_1)" display="inline"><mrow><mi>K</mi><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math> is absolute (no ambiguity) but noisy, typically 2–5 TECU per epoch for geodetic receivers and worse at low elevation, because code noise and multipath are amplified by <em>K</em>. It also contains the DCBs.</p>
+<p><strong>Phase-based TEC</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K(L_1-L_2)" display="inline"><mrow><mi>K</mi><mo stretchy="false">&#x00028;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math> is about 100 times more precise (≈ 0.01–0.05 TECU) and ideal for gradients, ROT and scintillation. But it carries an unknown constant per continuous arc (<math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\lambda_1N_1-\lambda_2N_2" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><msub><mi>N</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mrow></math> plus phase biases), so its absolute level is unknown.</p>
+<p><strong>Code-carrier levelling</strong> combines the two. For each arc without cycle slips, the phase STEC is shifted onto the code STEC by the (elevation-weighted) mean difference:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{STEC}_{\mathrm{lev}}(t) = \mathrm{STEC}_L(t) + \frac{\sum_k w_k\left(\mathrm{STEC}_{P,k} - \mathrm{STEC}_{L,k}\right)}{\sum_k w_k},\qquad w_k = \sin^2 e_k" display="block"><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mi>L</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>P</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><msub><mi>w</mi><mi>k</mi></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msup><mi>sin</mi><mn>2</mn></msup><msub><mi>e</mi><mi>k</mi></msub></mrow></math></div>
+<p>The result has the precision of phase and the absolute level of code. It still contains the code DCBs (removed in §4.7) and a residual <em>levelling error</em> from multipath that does not average out over the arc. That error is typically 1–3 TECU and larger for short or low-elevation arcs (Ciraolo et al., 2007). Good practice: use only arcs longer than ~10–20 minutes, use an elevation cut-off (10–20°) when computing the offset, and weight by elevation.</p>
+<p>A related technique is <strong>carrier smoothing</strong> (Hatch filter) of the geometry-free code, which approaches the levelled solution recursively and is convenient in real time:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\widehat{\mathrm{STEC}}_k = \frac{1}{N}\,\mathrm{STEC}_{P,k} + \frac{N-1}{N}\left(\widehat{\mathrm{STEC}}_{k-1} + \mathrm{STEC}_{L,k} - \mathrm{STEC}_{L,k-1}\right)" display="block"><mrow><msub><mover><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mspace width="0.167em" /><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>P</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mover><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p>where <em>N</em> grows to a maximum window (e.g. 100 epochs) and the filter is reset at every cycle slip.</p>
+<figure>
+<picture><source srcset="../assets/img/blog-rinex-levelling.webp" type="image/webp"><img src="../assets/img/blog-rinex-levelling.png" alt="Simulated satellite pass showing noisy biased code STEC, smooth phase STEC with a jump at a cycle slip, levelled STEC, and DCB-corrected STEC matching the true STEC" width="1575" height="780" loading="lazy" decoding="async"></picture>
+<figcaption>How the steps combine, on a <strong>simulated</strong> satellite pass with known truth. Code STEC is noisy and biased; phase STEC is smooth but offset and jumps at a cycle slip. Levelling each arc puts the phase on the code level, and removing the DCBs recovers the true STEC. Made with the code in Section 7.</figcaption>
+</figure>
+
+<h3>4.5 Cycle-slip detection and correction</h3>
+<p>A cycle slip is an integer jump in the phase ambiguity <em>N</em> when the receiver briefly loses lock (obstruction, low elevation, strong scintillation). One L1 cycle is a 1.8 TECU step in GPS phase STEC. Undetected slips make levelling meaningless, so every arc must be slip-free. The standard dual-frequency detectors are:</p>
+<p><strong>Melbourne–Wübbena (MW) combination:</strong> the wide-lane phase minus the narrow-lane code. It removes geometry, clocks, troposphere and the ionosphere, leaving the wide-lane ambiguity:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="MW = \frac{f_1 L_1 - f_2 L_2}{f_1 - f_2} - \frac{f_1 P_1 + f_2 P_2}{f_1 + f_2} = \lambda_{WL} N_{WL} + b_{WL} + \varepsilon,\qquad \lambda_{WL} = \frac{c}{f_1 - f_2}" display="block"><mrow><mi>M</mi><mi>W</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>L</mi><mn>2</mn></msub></mrow><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub><msub><mi>P</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mn>2</mn></msub><msub><mi>P</mi><mn>2</mn></msub></mrow><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub><msub><mi>N</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub><mo>&#x0002B;</mo><mi>&#x003B5;</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003BB;</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>c</mi></mrow><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac></mrow></math></div>
+<p>For GPS λ<sub>WL</sub> = 86.2 cm. Track the running mean and standard deviation of <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="MW/\lambda_{WL}" display="inline"><mrow><mi>M</mi><mi>W</mi><mo>&#x0002F;</mo><msub><mi>&#x003BB;</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub></mrow></math>, and flag a slip when a new value departs by more than about 4σ (and at least one cycle). MW is very good at slips on one frequency, but code noise limits its sensitivity.</p>
+<p><strong>Geometry-free phase <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="L_{GF} = L_1 - L_2" display="inline"><mrow><msub><mi>L</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>2</mn></msub></mrow></math>:</strong> it changes only slowly with the ionosphere. A jump between epochs larger than a threshold (e.g. 0.05–0.15 m at 30 s; fit a low-order polynomial for better sensitivity) indicates a slip. It catches small slips that MW misses, but it is blind to the special combination <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\lambda_1\Delta N_1 = \lambda_2\Delta N_2" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mi>&#x00394;</mi><msub><mi>N</mi><mn>2</mn></msub></mrow></math> (rare) and can raise false alarms during strong scintillation or very high ROT.</p>
+<p>Using both, as in TurboEdit (Blewitt, 1990), is robust. To <strong>correct</strong> rather than just split the arc, solve the two jumps for the integer slips:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\Delta N_{WL} = \Delta N_1 - \Delta N_2,\qquad \Delta L_{GF} = \lambda_1\Delta N_1 - \lambda_2\Delta N_2 \;\;\Rightarrow\;\; \Delta N_1 = \frac{\Delta L_{GF} - \lambda_2\,\Delta N_{WL}}{\lambda_1-\lambda_2},\quad \Delta N_2 = \Delta N_1 - \Delta N_{WL}" display="block"><mrow><mi>&#x00394;</mi><msub><mi>N</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub><mo>&#x0003D;</mo><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub><mo>&#x02212;</mo><mi>&#x00394;</mi><msub><mi>N</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x00394;</mi><msub><mi>L</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mi>&#x00394;</mi><msub><mi>N</mi><mn>2</mn></msub><mspace width="0.278em" /><mspace width="0.278em" /><mo>&#x021D2;</mo><mspace width="0.278em" /><mspace width="0.278em" /><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x00394;</mi><msub><mi>L</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mspace width="0.167em" /><mi>&#x00394;</mi><msub><mi>N</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub></mrow><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>&#x00394;</mi><msub><mi>N</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub><mo>&#x02212;</mo><mi>&#x00394;</mi><msub><mi>N</mi><mrow><mi>W</mi><mi>L</mi></mrow></msub></mrow></math></div>
+<p>Because <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\lambda_1-\lambda_2 = -5.4" display="inline"><mrow><msub><mi>&#x003BB;</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003BB;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>5.4</mn></mrow></math> cm for GPS, <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\Delta N_1" display="inline"><mrow><mi>&#x00394;</mi><msub><mi>N</mi><mn>1</mn></msub></mrow></math> is very sensitive to noise in <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\Delta L_{GF}" display="inline"><mrow><mi>&#x00394;</mi><msub><mi>L</mi><mrow><mi>G</mi><mi>F</mi></mrow></msub></mrow></math>. For TEC work it is usually safer to <strong>start a new arc</strong> at each detected slip and level it separately. Also start a new arc after data gaps longer than a few epochs, and consider the RINEX LLI flag (bit 0 = possible slip) as an extra hint.</p>
+
+<h3>4.6 Multipath mitigation</h3>
+<p>Multipath (signals reflected off the ground and nearby structures) affects code far more than phase and is the main source of levelling error. Its size can be monitored with the code-minus-carrier combinations, which remove everything except multipath and noise (plus a constant per arc):</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="MP_1 = P_1 - \left(1 + \frac{2}{\alpha - 1}\right)L_1 + \frac{2}{\alpha - 1}L_2,\qquad MP_2 = P_2 - \frac{2\alpha}{\alpha - 1}L_1 + \left(\frac{2\alpha}{\alpha - 1} - 1\right)L_2,\qquad \alpha = \left(\frac{f_1}{f_2}\right)^2" display="block"><mrow><mi>M</mi><msub><mi>P</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>P</mi><mn>1</mn></msub><mo>&#x02212;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msub><mi>L</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>M</mi><msub><mi>P</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><mfrac><mrow><mn>2</mn><mi>&#x003B1;</mi></mrow><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>2</mn><mi>&#x003B1;</mi></mrow><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msub><mi>L</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003B1;</mi><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub></mrow><mrow><msub><mi>f</mi><mn>2</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<p>For GPS L1/L2, α = 1.647. Mitigation in TEC processing:</p>
+<ul>
+<li><strong>Elevation mask</strong> (15–30°) and <strong>elevation weighting</strong> (sin²e) when levelling.</li>
+<li><strong>Long arcs:</strong> multipath is quasi-periodic and averages down over long arcs.</li>
+<li><strong>Carrier smoothing / levelling</strong> instead of raw code TEC.</li>
+<li><strong>Sidereal filtering</strong> for static stations: GPS geometry repeats every ~23 h 56 min, so multipath repeats and can be estimated from previous days.</li>
+<li><strong>Good antennas and sites:</strong> choke-ring antennas and open sky; check the station's MP1/MP2 RMS (e.g. from Anubis or teqc-style QC).</li>
+</ul>
+
+<h3>4.7 Differential code biases (DCBs)</h3>
+<p>The hardware delays <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="d" display="inline"><mrow><mi>d</mi></mrow></math> of §4.1 do not cancel in <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P_2 - P_1" display="inline"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub></mrow></math>. Defining the differential code bias between the two codes as <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{DCB}_{12} = d_1 - d_2" display="inline"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>d</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>d</mi><mn>2</mn></msub></mrow></math> (in ns, the convention used by CODE "P1−P2" products and by Bias-SINEX <em>DSB</em> records OBS1−OBS2):</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K\left(P_2 - P_1\right) = \mathrm{STEC} - K\,c\left(\mathrm{DCB}^s_{12} + \mathrm{DCB}_{r,12}\right)\;\;\Rightarrow\;\; \mathrm{STEC} = K\left[\left(P_2 - P_1\right) + c\left(\mathrm{DCB}^s_{12} + \mathrm{DCB}_{r,12}\right)\right]" display="block"><mrow><mi>K</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x02212;</mo><mi>K</mi><mspace width="0.167em" /><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mn>12</mn></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>12</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mspace width="0.278em" /><mspace width="0.278em" /><mo>&#x021D2;</mo><mspace width="0.278em" /><mspace width="0.278em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mi>K</mi><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002B;</mo><mi>c</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mn>12</mn></mrow><mi>s</mi></msubsup><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>r</mi><mo>&#x0002C;</mo><mn>12</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo stretchy="true" fence="true" form="postfix">]</mo></mrow></mrow></math></div>
+<p>Levelled STEC carries exactly the same bias as code STEC, so the same correction applies to <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{STEC}_{\mathrm{lev}}" display="inline"><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub></mrow></math>. Typical sizes: GPS satellite P1−P2 DCBs are within about ±10 ns and stable over months; receiver DCBs can be tens of ns, vary between receivers, and drift with temperature and firmware changes.</p>
+<ul>
+<li><strong>Match the signals.</strong> A DCB is defined for a specific pair of signals. If you use <code>C1C/C2W</code> but the product gives <code>C1W−C2W</code> (P1−P2), add the <code>C1C−C1W</code> bias: <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{DSB}_{C1C,C2W} = \mathrm{DSB}_{C1C,C1W} + \mathrm{DSB}_{C1W,C2W}" display="inline"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>C</mi><mn>1</mn><mi>C</mi><mo>&#x0002C;</mo><mi>C</mi><mn>2</mn><mi>W</mi></mrow></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>C</mi><mn>1</mn><mi>C</mi><mo>&#x0002C;</mo><mi>C</mi><mn>1</mn><mi>W</mi></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>C</mi><mn>1</mn><mi>W</mi><mo>&#x0002C;</mo><mi>C</mi><mn>2</mn><mi>W</mi></mrow></msub></mrow></math>. CODE publishes this as a "P1−C1" file. Mind the sign: P1−C1 is <code>C1W−C1C</code>, so <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{DSB}_{C1C,C2W} = (P1{-}P2) - (P1{-}C1)" display="inline"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>C</mi><mn>1</mn><mi>C</mi><mo>&#x0002C;</mo><mi>C</mi><mn>2</mn><mi>W</mi></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>P</mi><mn>1</mn><mrow><mo>&#x02212;</mo></mrow><mi>P</mi><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>P</mi><mn>1</mn><mrow><mo>&#x02212;</mo></mrow><mi>C</mi><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Ignoring it causes errors of up to several TECU.</li>
+<li><strong>DSB vs OSB.</strong> Newer products give <em>observable-specific signal biases</em> (OSB), one value per signal. The DSB is the difference of two OSBs: <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{DSB}_{12} = \mathrm{OSB}_1 - \mathrm{OSB}_2" display="inline"><mrow><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mrow><mn>12</mn></mrow></msub><mo>&#x0003D;</mo><msub><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mn>1</mn></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow><mn>2</mn></msub></mrow></math>.</li>
+<li><strong>Broadcast group delays as fallback.</strong> GPS broadcasts <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="T_{GD}" display="inline"><mrow><msub><mi>T</mi><mrow><mi>G</mi><mi>D</mi></mrow></msub></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathrm{DCB}^s_{P1P2} = (1-\gamma)\,T_{GD}" display="inline"><mrow><msubsup><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mrow><mi>P</mi><mn>1</mn><mi>P</mi><mn>2</mn></mrow><mi>s</mi></msubsup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>T</mi><mrow><mi>G</mi><mi>D</mi></mrow></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\gamma = (f_1/f_2)^2" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mn>1</mn></msub><mo>&#x0002F;</mo><msub><mi>f</mi><mn>2</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math>. Galileo (BGD) and BeiDou (TGD1/TGD2) have equivalents. They are less accurate than post-processed products but available in real time.</li>
+</ul>
+<p><strong>Estimating the receiver DCB.</strong> Satellite DCBs come from analysis centres (CODE, CAS, DLR…), and receiver DCBs are published only for IGS/MGEX stations. For any other receiver you estimate it yourself:</p>
+<ol>
+<li><strong>Local ionosphere model + least squares</strong> (Sardon et al., 1994): model VTEC over the station as a low-order polynomial (or spherical harmonics) in IPP latitude and local time, and estimate it together with the receiver DCB from all satellites:
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K\left(P_2 - P_1\right)_{\mathrm{lev}} + K\,c\,\mathrm{DCB}^s = M(e)\,\mathrm{VTEC}\left(\varphi_{IPP}, \lambda_{IPP}, t\right) - K\,c\,\mathrm{DCB}_r" display="block"><mrow><mi>K</mi><msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mi>K</mi><mspace width="0.167em" /><mi>c</mi><mspace width="0.167em" /><msup><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mi>s</mi></msup><mo>&#x0003D;</mo><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mi>&#x003C6;</mi><mrow><mi>I</mi><mi>P</mi><mi>P</mi></mrow></msub><mo>&#x0002C;</mo><msub><mi>&#x003BB;</mi><mrow><mi>I</mi><mi>P</mi><mi>P</mi></mrow></msub><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x02212;</mo><mi>K</mi><mspace width="0.167em" /><mi>c</mi><mspace width="0.167em" /><msub><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">B</mi></mrow><mi>r</mi></msub></mrow></math></div></li>
+<li><strong>Minimum standard deviation (MSD)</strong> (Ma &amp; Maruyama, 2003): try receiver-bias values and choose the one that minimises the spread of VTEC between satellites at the same epoch. This works well at night, when the ionosphere is smooth.</li>
+<li><strong>GIM referencing:</strong> compare your satellite-corrected STEC with <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="M\cdot\mathrm{VTEC}_{\mathrm{GIM}}" display="inline"><mrow><mi>M</mi><mo>&#x000B7;</mo><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub></mrow></math> at the same IPPs (high elevations, quiet times) and take the median difference. This is simple and robust, but it inherits the GIM's errors.</li>
+</ol>
+<p>Never let a receiver DCB absorb real ionospheric signal: estimate it over a full day (or several), check it for stability, and look for negative TEC, which is a strong sign of a wrong DCB.</p>
+
+<h3>4.8 Satellite elevation and azimuth</h3>
+<p>With receiver ECEF position <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathbf{r}_r" display="inline"><mrow><msub><mi>&#x1D42B;</mi><mi>r</mi></msub></mrow></math> (geodetic latitude <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\varphi" display="inline"><mrow><mi>&#x003C6;</mi></mrow></math>, longitude <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\lambda" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math>) and satellite position <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\mathbf{r}^s" display="inline"><mrow><msup><mi>&#x1D42B;</mi><mi>s</mi></msup></mrow></math>, rotate the line-of-sight vector into East-North-Up:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\begin{bmatrix} E \\ N \\ U \end{bmatrix} = \begin{bmatrix} -\sin\lambda &amp; \cos\lambda &amp; 0 \\ -\sin\varphi\cos\lambda &amp; -\sin\varphi\sin\lambda &amp; \cos\varphi \\ \cos\varphi\cos\lambda &amp; \cos\varphi\sin\lambda &amp; \sin\varphi \end{bmatrix}\left(\mathbf{r}^s - \mathbf{r}_r\right),\qquad e = \arctan\frac{U}{\sqrt{E^2+N^2}},\quad A = \mathrm{atan2}\left(E, N\right)" display="block"><mrow><mo>&#x0005B;</mo><mtable><mtr><mtd><mi>E</mi></mtd></mtr><mtr><mtd><mi>N</mi></mtd></mtr><mtr><mtd><mi>U</mi></mtd></mtr></mtable><mo>&#x0005D;</mo><mo>&#x0003D;</mo><mo>&#x0005B;</mo><mtable><mtr><mtd><mo>&#x02212;</mo><mi>sin</mi><mi>&#x003BB;</mi></mtd><mtd><mi>cos</mi><mi>&#x003BB;</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>&#x02212;</mo><mi>sin</mi><mi>&#x003C6;</mi><mi>cos</mi><mi>&#x003BB;</mi></mtd><mtd><mo>&#x02212;</mo><mi>sin</mi><mi>&#x003C6;</mi><mi>sin</mi><mi>&#x003BB;</mi></mtd><mtd><mi>cos</mi><mi>&#x003C6;</mi></mtd></mtr><mtr><mtd><mi>cos</mi><mi>&#x003C6;</mi><mi>cos</mi><mi>&#x003BB;</mi></mtd><mtd><mi>cos</mi><mi>&#x003C6;</mi><mi>sin</mi><mi>&#x003BB;</mi></mtd><mtd><mi>sin</mi><mi>&#x003C6;</mi></mtd></mtr></mtable><mo>&#x0005D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>&#x1D42B;</mi><mi>s</mi></msup><mo>&#x02212;</mo><msub><mi>&#x1D42B;</mi><mi>r</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mi>e</mi><mo>&#x0003D;</mo><mi>arctan</mi><mfrac><mrow><mi>U</mi></mrow><mrow><msqrt><mrow><msup><mi>E</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>N</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><mi>A</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mn>2</mn></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>E</mi><mo>&#x0002C;</mo><mi>N</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p>Elevation errors from broadcast orbits (~1 m) or an approximate receiver position (even ~100 m) are negligible for TEC mapping. Satellite positions must be at <strong>signal transmission time</strong> for precise positioning, but for TEC mapping the reception-time position is accurate enough (the ~70 ms travel time moves the satellite by ~0.3 km, about 0.001°).</p>
+
+<h3>4.9 Single-layer mapping (STEC → VTEC)</h3>
+<p>The single-layer model (SLM) concentrates all electrons in a thin shell at height <em>H</em> (IGS IONEX maps use 450 km; 350–400 km is also common). The ray pierces the shell at the <strong>ionospheric pierce point</strong> (IPP) with zenith angle <em>z′</em>:</p>
+<figure class="diagram">
+<svg viewBox="0 0 540 440" role="img" aria-labelledby="slm-title slm-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="slm-title">Single-layer ionosphere model geometry</title>
+<desc id="slm-desc">A receiver on the Earth's surface sees a satellite at elevation e. The ray crosses a thin ionospheric shell at height H at the ionospheric pierce point (IPP), where the angle between the ray and the local vertical is z prime. Slant TEC is measured along the ray; vertical TEC is defined along the local vertical at the IPP.</desc>
+<defs><marker id="slm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M 20 420 A 300 300 0 0 1 500 420" opacity=".6"/>
+<path d="M -10 318.6 A 390 390 0 0 1 530 318.6" stroke="var(--sun)" stroke-width="2.2" stroke-dasharray="7 5"/>
+<line x1="150" y1="300" x2="370" y2="300" opacity=".35"/>
+<line x1="260" y1="300" x2="260" y2="225" stroke-dasharray="3 4" opacity=".75"/>
+<line x1="200.2" y1="214.6" x2="187.9" y2="135.6" stroke-dasharray="3 4" opacity=".9"/>
+<line x1="260" y1="300" x2="76" y2="38" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#slm-arr)"/>
+<path d="M 225 300 A 35 35 0 0 1 239.9 271.3"/>
+</g>
+<circle cx="260" cy="300" r="5.5" fill="var(--accent)"/>
+<circle cx="200.2" cy="214.6" r="5.5" fill="var(--sun)"/>
+<circle cx="70.7" cy="29.7" r="8" fill="currentColor"/>
+<g fill="currentColor" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+<text x="270" y="320">receiver</text>
+<text x="86" y="26">satellite</text>
+<text x="210" y="232">IPP</text>
+<text x="178" y="128">VTEC</text>
+<text x="196" y="178" font-style="italic">z′</text>
+<text x="264" y="246" font-style="italic">z</text>
+<text x="196" y="292" font-style="italic">e</text>
+<text x="18" y="132" fill="var(--accent)">STEC (slant path)</text>
+<text x="388" y="236" fill="var(--sun)">shell at height H</text>
+<text x="388" y="372" opacity=".8">Earth (radius R)</text>
+</g>
+</svg>
+<figcaption>Single-layer model: VTEC at the IPP is STEC multiplied by cos z′ (schematic, not to scale).</figcaption>
+</figure>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\sin z&#x27; = \frac{R_E}{R_E + H}\,\sin z,\qquad z = 90^\circ - e,\qquad M(e) = \frac{1}{\cos z&#x27;},\qquad \mathrm{VTEC} = \frac{\mathrm{STEC}}{M(e)}" display="block"><mrow><mi>sin</mi><msup><mi>z</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub><mo>&#x0002B;</mo><mi>H</mi></mrow></mfrac><mspace width="0.167em" /><mi>sin</mi><mi>z</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>z</mi><mo>&#x0003D;</mo><msup><mn>90</mn><mo>&#x02218;</mo></msup><mo>&#x02212;</mo><mi>e</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>cos</mi><msup><mi>z</mi><mi>&#x02032;</mi></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></mrow><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>With H = 450 km, M = 1.13 at 60°, 1.70 at 30°, 2.09 at 20° and 2.55 at 10° elevation. CODE uses a <strong>modified SLM</strong> (MSLM) that better matches extended-profile ray tracing: <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\sin z&#x27; = \frac{R_E}{R_E+H}\sin(\alpha z)" display="inline"><mrow><mi>sin</mi><msup><mi>z</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mi>E</mi></msub></mrow><mrow><msub><mi>R</mi><mi>E</mi></msub><mo>&#x0002B;</mo><mi>H</mi></mrow></mfrac><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\alpha = 0.9782" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>0.9782</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="H = 506.7" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>506.7</mn></mrow></math> km.</p>
+<p>The IPP position follows from spherical trigonometry with the Earth-central angle <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\psi" display="inline"><mrow><mi>&#x003C8;</mi></mrow></math> between receiver and IPP:</p>
+<div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\psi = \frac{\pi}{2} - e - z&#x27;,\qquad \varphi_{IPP} = \arcsin\left(\sin\varphi_r\cos\psi + \cos\varphi_r\sin\psi\cos A\right),\qquad \lambda_{IPP} = \lambda_r + \arcsin\left(\frac{\sin\psi\,\sin A}{\cos\varphi_{IPP}}\right)" display="block"><mrow><mi>&#x003C8;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x02212;</mo><mi>e</mi><mo>&#x02212;</mo><msup><mi>z</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003C6;</mi><mrow><mi>I</mi><mi>P</mi><mi>P</mi></mrow></msub><mo>&#x0003D;</mo><mi>arcsin</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>sin</mi><msub><mi>&#x003C6;</mi><mi>r</mi></msub><mi>cos</mi><mi>&#x003C8;</mi><mo>&#x0002B;</mo><mi>cos</mi><msub><mi>&#x003C6;</mi><mi>r</mi></msub><mi>sin</mi><mi>&#x003C8;</mi><mi>cos</mi><mi>A</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003BB;</mi><mrow><mi>I</mi><mi>P</mi><mi>P</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003BB;</mi><mi>r</mi></msub><mo>&#x0002B;</mo><mi>arcsin</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>sin</mi><mi>&#x003C8;</mi><mspace width="0.167em" /><mi>sin</mi><mi>A</mi></mrow><mrow><mi>cos</mi><msub><mi>&#x003C6;</mi><mrow><mi>I</mi><mi>P</mi><mi>P</mi></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p><strong>Limitations.</strong> The SLM ignores horizontal gradients and the vertical extent of the ionosphere. Near the equatorial ionization anomaly (EIA) crests, and during storms, VTEC derived from low-elevation rays can be wrong by several TECU. Use a 20–30° elevation mask for maps, and compare results with different shell heights if accuracy matters.</p>
+<h2 id="products">5. Supporting GNSS files required for TEC processing</h2>
+<p>RINEX observations are only the start. Several products from the IGS and its analysis centres (CODE, JPL, ESA, GFZ, CAS, WHU, UPC…) supply satellite positions, biases and reference ionosphere maps. The table below says which are needed for TEC; each one is explained after it.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Contains</th><th>Used in step</th><th>For TEC</th><th>Typical name</th></tr></thead>
+<tbody>
+<tr><td><strong>RINEX observation</strong></td><td>Code, phase, Doppler, SNR</td><td>1–5</td><td><span class="badge badge-mandatory">Mandatory</span></td><td><code>SSSS00CCC_R_YYYYDDD0000_01D_30S_MO.crx.gz</code></td></tr>
+<tr><td><strong>Navigation (broadcast)</strong></td><td>Ephemerides, clocks, T<sub>GD</sub>, Klobuchar, GLONASS channels</td><td>7 (and 2 for GLONASS k)</td><td><span class="badge badge-mandatory">Mandatory*</span> *or SP3</td><td><code>BRDC00IGS_R_YYYYDDD0000_01D_MN.rnx.gz</code></td></tr>
+<tr><td><strong>SP3</strong></td><td>Precise satellite positions (and clocks)</td><td>7</td><td><span class="badge badge-recommended">Recommended</span> replaces NAV for positions</td><td><code>IGS0OPSFIN_YYYYDDD0000_01D_15M_ORB.SP3.gz</code></td></tr>
+<tr><td><strong>DCB / Bias-SINEX</strong></td><td>Satellite (and station) code biases</td><td>6</td><td><span class="badge badge-mandatory">Mandatory</span> for absolute TEC</td><td><code>CAS0OPSRAP_YYYYDDD0000_01D_01D_DCB.BIA.gz</code>, <code>P1P2YYMM.DCB</code></td></tr>
+<tr><td><strong>IONEX (GIM)</strong></td><td>Global VTEC + RMS maps, sometimes DCBs</td><td>6 (receiver DCB), 10 (validation)</td><td><span class="badge badge-recommended">Recommended</span></td><td><code>COD0OPSFIN_YYYYDDD0000_01D_01H_GIM.INX.gz</code></td></tr>
+<tr><td><strong>CLK</strong></td><td>Precise satellite/receiver clocks</td><td>—</td><td><span class="badge badge-optional">Optional</span> clocks cancel in TEC</td><td><code>IGS0OPSFIN_YYYYDDD0000_01D_30S_CLK.CLK.gz</code></td></tr>
+<tr><td><strong>ANTEX</strong></td><td>Antenna phase-centre offsets/variations</td><td>4 (small correction)</td><td><span class="badge badge-optional">Optional</span></td><td><code>igs20.atx</code></td></tr>
+<tr><td><strong>ERP</strong></td><td>Polar motion, UT1−UTC, LOD</td><td>—</td><td><span class="badge badge-optional">Optional</span> not needed with ECEF SP3</td><td><code>IGS0OPSFIN_YYYYDDD0000_07D_01D_ERP.ERP.gz</code></td></tr>
+<tr><td><strong>SINEX</strong></td><td>Precise station coordinates</td><td>7–8</td><td><span class="badge badge-optional">Optional</span> header position is enough</td><td><code>IGS0OPSSNX_YYYYDDD0000_07D_07D_SOL.SNX.gz</code></td></tr>
+</tbody></table></div>
+
+<h3>5.1 Broadcast vs precise products</h3>
+<p><strong>Broadcast</strong> products are transmitted by the satellites themselves in the navigation message and archived as RINEX navigation files. They are available in real time and are good enough for positioning to a few metres. <strong>Precise</strong> products are computed after the fact by IGS analysis centres from a global station network. They are far more accurate but come with a delay. Approximate figures from the IGS:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Orbit accuracy</th><th>Satellite clock</th><th>Latency</th></tr></thead>
+<tbody>
+<tr><td>Broadcast</td><td>~1 m</td><td>~5 ns</td><td>real time</td></tr>
+<tr><td>IGS Ultra-rapid (predicted half)</td><td>~5 cm</td><td>~3 ns</td><td>real time</td></tr>
+<tr><td>IGS Ultra-rapid (observed half)</td><td>~3 cm</td><td>~150 ps</td><td>3–9 hours</td></tr>
+<tr><td>IGS Rapid</td><td>~2.5 cm</td><td>~75 ps</td><td>17–41 hours</td></tr>
+<tr><td>IGS Final</td><td>~2.5 cm</td><td>~75 ps</td><td>12–18 days</td></tr>
+</tbody></table></div>
+<p><strong>What this means for TEC:</strong> because the geometry-free combination removes orbits and clocks, TEC needs satellite positions only for elevation, azimuth and IPPs, where even a 1 m broadcast error is negligible. Precise products matter for TEC in other ways: SP3 is simpler to use (one format for all systems, no broadcast-orbit algorithm), and the <em>bias</em> products and <em>GIMs</em> exist only as post-processed products. The same split applies to biases: broadcast T<sub>GD</sub>/BGD values work for real-time work, and analysis-centre DCBs for science.</p>
+
+<h3>5.2 DCB files (Differential Code Biases)</h3>
+<p><strong>Contents.</strong> Satellite (and, for IGS/MGEX stations, receiver) biases between pairs of signals in nanoseconds, with uncertainties and a validity interval.</p>
+<p><strong>Why needed.</strong> Without them, absolute TEC is wrong by tens of TECU (§4.7).</p>
+<p><strong>Formats and names.</strong></p>
+<ul>
+<li><strong>CODE legacy monthly files</strong>: <code>P1P2YYMM.DCB</code> (P1−P2) and <code>P1C1YYMM.DCB</code> (P1−C1), simple text with one line per satellite and per station (<code>G01  −4.958  0.009</code>).</li>
+<li><strong>Bias-SINEX</strong> (IGS standard since 2016): <code>DSB</code> records (differential, OBS1−OBS2) or <code>OSB</code> records (observable-specific) inside a <code>+BIAS/SOLUTION</code> block. Each record has the fields <code>BIAS SVN PRN STATION OBS1 OBS2 BIAS_START BIAS_END UNIT VALUE STD_DEV</code>, and the station is blank for satellite biases, e.g. <code> DSB G063 G01            C1W C1C 2016:271:00000 2016:272:00000 ns   1.4295  0.0183</code>. Examples: <code>CAS0OPSRAP_20243350000_01D_01D_DCB.BIA.gz</code> (CAS daily multi-GNSS DSBs), <code>COD0OPSFIN_20243350000_01D_01D_OSB.BIA.gz</code> (CODE OSBs), and MGEX products with the <code>.BSX</code> extension.</li>
+<li><strong>IONEX auxiliary block</strong>: GIM files contain a <code>DIFFERENTIAL CODE BIASES</code> section with the satellite (and station) DCBs estimated together with the map.</li>
+</ul>
+<p><strong>Where to download.</strong> CDDIS <code>/archive/gnss/products/bias/YYYY/</code>, CODE (<code>ftp.aiub.unibe.ch/CODE/</code>), and the IONEX files themselves.</p>
+
+<h3>5.3 SP3 files (precise orbits)</h3>
+<p><strong>Contents.</strong> SP3-c/d is a text format with an epoch line (<code>*  2024 11 30  0  0  0.00000000</code>) followed by one <code>P</code> line per satellite: X, Y, Z in <strong>km</strong> (ITRF/IGS20, Earth-fixed) and clock in µs, at 5- or 15-minute intervals.</p>
+<pre><code>*  2024 11 30  0  0  0.00000000
+PG01  13567.123456 -21345.987654   8765.432109    123.456789
+PG02 -15234.567890  -8456.123456  19876.543210   -345.678901
+PE11  …</code></pre>
+<p><strong>Why needed.</strong> Satellite positions for elevation, azimuth and IPP, consistent across GPS, GLONASS, Galileo, BeiDou and QZSS (MGEX products). Interpolate to your epochs with a 9th–11th-order Lagrange polynomial; never use linear interpolation of 15-minute orbits.</p>
+<p><strong>Names.</strong> <code>IGS0OPSFIN_20243350000_01D_15M_ORB.SP3.gz</code> (IGS final), <code>COD0MGXFIN_20243350000_01D_05M_ORB.SP3.gz</code> (CODE MGEX), and older short names such as <code>igs23426.sp3.Z</code> (GPS week 2342, day 6). The IGS switched to long names from GPS week 2238 (27 November 2022).</p>
+<p><strong>Download.</strong> CDDIS <code>/archive/gnss/products/WWWW/</code> (week directories) and <code>/archive/gnss/products/mgex/WWWW/</code>; IGN, BKG, ESA and WHU mirrors.</p>
+
+<h3>5.4 CLK files (precise clocks)</h3>
+<p><strong>Contents.</strong> RINEX clock format: satellite (<code>AS</code>) and receiver (<code>AR</code>) clock offsets every 30 s or 5 s.</p>
+<p><strong>Why (not) needed.</strong> Clocks cancel in <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="P_2-P_1" display="inline"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>P</mi><mn>1</mn></msub></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="L_1-L_2" display="inline"><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>L</mi><mn>2</mn></msub></mrow></math>, so CLK files are <em>not</em> needed for TEC. They are needed for precise point positioning (PPP) and PPP-based ionosphere estimation. Name: <code>IGS0OPSFIN_20243350000_01D_30S_CLK.CLK.gz</code>.</p>
+
+<h3>5.5 IONEX files (global ionosphere maps)</h3>
+<p><strong>Contents.</strong> IONEX (IONosphere map EXchange) stores VTEC grids, by default 2.5° latitude × 5° longitude, at a fixed shell height (450 km for IGS). Maps come every 2 h (IGS final), 1 h (CODE) or 15 min (e.g. UPC), with RMS maps and an auxiliary DCB block. Values are integers scaled by the <code>EXPONENT</code> record (usually −1, i.e. 0.1 TECU). Typical accuracy is 2–8 TECU, worse over oceans and in the equatorial anomaly.</p>
+<p><strong>Why needed.</strong> Validation of your VTEC at the same IPPs and times, estimation of receiver DCBs (§4.7), filling gaps, and global context (my <a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank"><code>ionex_reader</code></a> package reads them into xarray in one call).</p>
+<p><strong>Names.</strong> <code>IGS0OPSFIN_20243350000_01D_02H_GIM.INX.gz</code>, <code>COD0OPSFIN_20243350000_01D_01H_GIM.INX.gz</code>, legacy <code>igsg3350.24i.Z</code> / <code>codg3350.24i.Z</code>. Download: CDDIS <code>/archive/gnss/products/ionex/YYYY/DDD/</code> and CODE.</p>
+
+<h3>5.6 Navigation files (broadcast ephemeris)</h3>
+<p><strong>Contents.</strong> Keplerian elements plus perturbation terms (GPS, Galileo, BeiDou, QZSS, NavIC) or position/velocity/acceleration state vectors (GLONASS, SBAS), satellite clock polynomials, health, group delays, the broadcast ionosphere model and, for GLONASS, the <strong>frequency channel number</strong> needed for <em>K</em>.</p>
+<p><strong>Why needed.</strong> Satellite positions if you do not use SP3, GLONASS channels, T<sub>GD</sub>/BGD as fallback biases, and Klobuchar/NeQuick coefficients to compare against your TEC. Daily merged files: <code>BRDC00IGS_R_20243350000_01D_MN.rnx.gz</code> (IGS, RINEX 3), <code>BRDM00DLR_S_…_MN.rnx.gz</code> and <code>BRD400DLR_S_…_MN.rnx.gz</code> (DLR MGEX, the latter in RINEX 4), and legacy <code>brdc3350.24n.Z</code>. Download: CDDIS <code>/archive/gnss/data/daily/YYYY/DDD/YYp/</code> (mixed) and <code>YYn/</code> (GPS).</p>
+
+<h3>5.7 ANTEX files (antenna phase centres)</h3>
+<p><strong>Contents.</strong> Phase-centre offsets (PCO) and elevation/azimuth-dependent variations (PCV) per frequency for satellite antennas (by SVN) and receiver antenna/radome types. The current IGS model is <code>igs20.atx</code> (with the IGS20 frame; <code>igs14.atx</code> before November 2022).</p>
+<p><strong>Why (mostly) optional.</strong> In the geometry-free combination only the <em>difference</em> between the L1 and L2 phase centres remains, typically a few mm to a few cm. 1 cm is ≈ 0.1 TECU for GPS L1/L2, and its constant part is absorbed by levelling. Apply ANTEX for the highest accuracy and always for positioning.</p>
+
+<h3>5.8 ERP files (Earth rotation parameters)</h3>
+<p><strong>Contents.</strong> Daily polar motion (x<sub>p</sub>, y<sub>p</sub>), UT1−UTC and length of day. <strong>Why (not) needed:</strong> required to transform between Earth-fixed and inertial frames (orbit determination, some PPP software). SP3 orbits are already Earth-fixed, so TEC processing does not need ERP. Name: <code>IGS0OPSFIN_20243300000_07D_01D_ERP.ERP.gz</code>.</p>
+
+<h3>5.9 SINEX files (station coordinates)</h3>
+<p><strong>Contents.</strong> Solution INdependent EXchange format: station coordinates, velocities and full covariance from combined geodetic solutions (weekly IGS <code>IGS0OPSSNX_…_07D_07D_SOL.SNX.gz</code>). <strong>Why optional:</strong> the <code>APPROX POSITION XYZ</code> in the RINEX header (usually good to metres) is more than enough for elevation and IPP computation. Use SINEX (or the IGS site log) when the header position is missing or clearly wrong. Note that Bias-SINEX (§5.2) is a <em>different</em> format that borrows the SINEX block structure.</p>
+
+<h3>5.10 Other useful auxiliary data</h3>
+<ul>
+<li><strong>GLONASS frequency channels</strong>: from navigation files, the <code>GLONASS SLOT / FRQ #</code> header record, or the IGS satellite metadata SINEX.</li>
+<li><strong>IGS satellite metadata</strong> (<code>igs_satellite_metadata.snx</code>): PRN ↔ SVN mapping over time, needed to apply satellite-specific biases and antenna models correctly after satellite replacements.</li>
+<li><strong>Time systems and leap seconds</strong>: GPS time is ahead of UTC by 18 s (since 2017). Galileo and QZSS time are aligned with GPS time, and BeiDou time is 14 s behind GPS time. GLONASS system time is UTC(SU) + 3 h, but RINEX reports GLONASS epochs in UTC hours (time system <code>GLO</code>). Epochs are in the time system given in <code>TIME OF FIRST OBS</code>.</li>
+<li><strong>Space-weather indices</strong> (Kp, Dst, F10.7, AE) from GFZ, WDC Kyoto and NOAA SWPC, and <strong>magnetic coordinates</strong> (IGRF) to interpret TEC variations and storms.</li>
+<li><strong>Station metadata</strong> (IGS site logs): receiver/antenna changes that can cause jumps in receiver DCBs.</li>
+</ul>
+
+<div class="callout"><i class="fas fa-clipboard-check" aria-hidden="true"></i><p><strong>Minimum kit for calibrated VTEC:</strong> RINEX observation file + satellite positions (broadcast NAV <em>or</em> SP3) + satellite DCBs + receiver DCB (from a product, or estimated). <strong>Recommended:</strong> a GIM (IONEX) for validation and receiver-DCB estimation. <strong>Not needed for TEC:</strong> CLK and ERP. <strong>Optional refinements:</strong> ANTEX, SINEX coordinates.</p></div>
+
+<h2 id="pipeline">6. The complete TEC processing workflow</h2>
+<p>Everything above as one pipeline. The left column is the processing chain; the tags show which input enters at each stage (<span class="badge badge-mandatory">mandatory</span>, <span class="badge badge-recommended">recommended</span>, <span class="badge badge-optional">optional</span>).</p>
+<ol class="pipeline">
+<li><div class="stage"><strong>RINEX observation data</strong><span>decompress → parse header → time × satellite table</span></div><div class="inputs"><span class="badge badge-mandatory">OBS (.rnx/.crx)</span></div></li>
+<li><div class="stage"><strong>RINEX navigation data</strong><span>ephemerides, GLONASS channel numbers, T<sub>GD</sub>/BGD, broadcast iono model</span></div><div class="inputs"><span class="badge badge-mandatory">NAV</span><span class="badge badge-recommended">or SP3</span></div></li>
+<li><div class="stage"><strong>Satellite position calculation</strong><span>broadcast orbit or SP3 Lagrange interpolation → elevation, azimuth</span></div><div class="inputs"><span class="badge badge-recommended">SP3</span><span class="badge badge-optional">SINEX coords</span></div></li>
+<li><div class="stage"><strong>Dual-frequency TEC estimation</strong><span>geometry-free code &amp; phase → cycle-slip detection → arcs → levelling</span></div><div class="inputs"><span class="badge badge-optional">ANTEX</span></div></li>
+<li><div class="stage"><strong>DCB correction</strong><span>satellite + receiver biases (product, or estimated with a GIM)</span></div><div class="inputs"><span class="badge badge-mandatory">DCB / Bias-SINEX</span><span class="badge badge-recommended">IONEX</span></div></li>
+<li><div class="stage"><strong>Elevation-based mapping</strong><span>elevation mask, IPP position, single-layer mapping function</span></div><div class="inputs"><span class="badge badge-optional">shell height H</span></div></li>
+<li><div class="stage"><strong>VTEC generation</strong><span>VTEC = STEC / M(e) per satellite and epoch; station averages; grids</span></div><div class="inputs"></div></li>
+<li><div class="stage"><strong>TEC visualisation &amp; validation</strong><span>time series, IPP maps, comparison with the GIM and neighbouring stations</span></div><div class="inputs"><span class="badge badge-recommended">IONEX</span><span class="badge badge-optional">Kp / Dst</span></div></li>
+</ol>
+<p><strong>Not in the chain:</strong> CLK and ERP. Clocks cancel in the geometry-free combination, and SP3 orbits are already Earth-fixed.</p>
+<h2 id="practice">7. Practical implementation</h2>
+<p>The code below is a compact, readable implementation of the whole pipeline in Python, built on <strong>georinex</strong> (RINEX reading), <strong>numpy</strong>, <strong>pandas</strong> and <strong>matplotlib</strong>. It was tested end to end on RINEX 3.04 and 2.11 test files with a known ionosphere, known biases and an inserted cycle slip. The recovered VTEC matched the truth to within 0.1 TECU on average (0.2 TECU RMS), the cycle slip was detected, and the receiver DCB was recovered from a reference map to within 0.1 ns. For production work see the tools in §7.8.</p>
+<pre><code class="language-bash">pip install georinex numpy pandas scipy matplotlib ionex_reader</code></pre>
+
+<h3>7.1 Identify and inspect RINEX files</h3>
+<p>First decode the filename (§2.3), then decompress and look at the header. Hatanaka-compressed files must be expanded with <code>CRX2RNX</code> (GSI) unless your reader handles <code>.crx</code> directly:</p>
+<pre><code class="language-bash">gunzip IISC00IND_R_20243350000_01D_30S_MO.crx.gz
+CRX2RNX IISC00IND_R_20243350000_01D_30S_MO.crx      # → IISC00IND_R_20243350000_01D_30S_MO.rnx
+head -n 40 IISC00IND_R_20243350000_01D_30S_MO.rnx
+grep "OBS TYPES" IISC00IND_R_20243350000_01D_30S_MO.rnx  # which signals were tracked?</code></pre>
+<p>The same check in Python, which works for RINEX 2, 3 and 4 observation files (plain or <code>.gz</code>):</p>
+<pre><code class="language-python">def read_rinex_header(path):
+    &quot;&quot;&quot;Return the key header records of a RINEX 2/3/4 observation file as a dict.&quot;&quot;&quot;
+    import gzip
+    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
+    hdr = {&quot;obs_types&quot;: {}}
+    sys_code = None
+    with opener(path, &quot;rt&quot;, errors=&quot;replace&quot;) as f:
+        for line in f:
+            label = line[60:80].strip()
+            if label == &quot;RINEX VERSION / TYPE&quot;:
+                hdr[&quot;version&quot;] = float(line[:9])
+                hdr[&quot;file_type&quot;] = line[20]          # O = observation, N = navigation, M = meteo
+                hdr[&quot;system&quot;] = line[40]             # G, R, E, C, J, I, S or M (mixed)
+            elif label == &quot;MARKER NAME&quot;:
+                hdr[&quot;marker&quot;] = line[:60].strip()
+            elif label == &quot;REC # / TYPE / VERS&quot;:
+                hdr[&quot;receiver&quot;] = line[20:40].strip()
+            elif label == &quot;ANT # / TYPE&quot;:
+                hdr[&quot;antenna&quot;] = line[20:40].strip()
+            elif label == &quot;APPROX POSITION XYZ&quot;:
+                hdr[&quot;xyz&quot;] = [float(v) for v in line[:42].split()]
+            elif label == &quot;INTERVAL&quot;:
+                hdr[&quot;interval&quot;] = float(line[:10])
+            elif label == &quot;TIME OF FIRST OBS&quot;:
+                hdr[&quot;first_obs&quot;] = line[:43].split() + [line[48:51].strip()]
+            elif label == &quot;SYS / # / OBS TYPES&quot;:           # RINEX 3.x / 4.x
+                if line[0] != &quot; &quot;:
+                    sys_code = line[0]
+                    hdr[&quot;obs_types&quot;][sys_code] = []
+                hdr[&quot;obs_types&quot;][sys_code] += line[7:60].split()
+            elif label == &quot;# / TYPES OF OBSERV&quot;:           # RINEX 2.x
+                hdr[&quot;obs_types&quot;].setdefault(&quot;all&quot;, []).extend(line[6:60].split())
+            elif label == &quot;END OF HEADER&quot;:
+                break
+    return hdr</code></pre>
+<p>Checklist: is the version what your reader supports? Does every system you need have two frequencies (e.g. GPS <code>C1C</code> + <code>C2W</code>, not only <code>C1C</code>)? Is <code>APPROX POSITION XYZ</code> non-zero? What is the interval (30 s is fine for TEC; 1 s is needed for scintillation)?</p>
+
+<h3>7.2 Extract dual-frequency observations</h3>
+<p>Constants, frequencies and the preferred signal pairs per constellation, then a loader that picks the first pair available in the file:</p>
+<pre><code class="language-python">import numpy as np
+
+C = 299_792_458.0          # speed of light (m/s)
+K_ION = 40.3               # ionospheric constant (m^3 s^-2)
+TECU = 1e16                # 1 TECU = 1e16 electrons / m^2
+
+# Carrier frequency (Hz) by constellation and RINEX 3/4 band number
+FREQ = {
+    &quot;G&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1227.60e6, &quot;5&quot;: 1176.45e6},                     # GPS
+    &quot;E&quot;: {&quot;1&quot;: 1575.42e6, &quot;5&quot;: 1176.45e6, &quot;7&quot;: 1207.14e6, &quot;8&quot;: 1191.795e6,
+          &quot;6&quot;: 1278.75e6},                                                     # Galileo
+    &quot;C&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1561.098e6, &quot;5&quot;: 1176.45e6, &quot;7&quot;: 1207.14e6,
+          &quot;6&quot;: 1268.52e6},                                                     # BeiDou
+    &quot;J&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1227.60e6, &quot;5&quot;: 1176.45e6, &quot;6&quot;: 1278.75e6},     # QZSS
+    &quot;I&quot;: {&quot;5&quot;: 1176.45e6, &quot;9&quot;: 2492.028e6},                                    # NavIC
+}
+
+def glonass_freq(band, k):
+    &quot;&quot;&quot;GLONASS FDMA frequency for channel number k (-7 … +6).&quot;&quot;&quot;
+    return {&quot;1&quot;: 1602.0e6 + k * 0.5625e6, &quot;2&quot;: 1246.0e6 + k * 0.4375e6}[band]
+
+# Preferred code pairs (first frequency, second frequency) for TEC, best first
+PAIRS = {
+    &quot;G&quot;: [(&quot;C1C&quot;, &quot;C2W&quot;), (&quot;C1W&quot;, &quot;C2W&quot;), (&quot;C1C&quot;, &quot;C2L&quot;), (&quot;C1C&quot;, &quot;C5Q&quot;),
+          (&quot;P1&quot;, &quot;P2&quot;), (&quot;C1&quot;, &quot;P2&quot;)],                                  # last two: RINEX 2 codes
+    &quot;R&quot;: [(&quot;C1C&quot;, &quot;C2P&quot;), (&quot;C1C&quot;, &quot;C2C&quot;), (&quot;C1P&quot;, &quot;C2P&quot;), (&quot;P1&quot;, &quot;P2&quot;), (&quot;C1&quot;, &quot;P2&quot;)],
+    &quot;E&quot;: [(&quot;C1C&quot;, &quot;C5Q&quot;), (&quot;C1X&quot;, &quot;C5X&quot;), (&quot;C1C&quot;, &quot;C7Q&quot;), (&quot;C1&quot;, &quot;C5&quot;)],
+    &quot;C&quot;: [(&quot;C2I&quot;, &quot;C6I&quot;), (&quot;C2I&quot;, &quot;C7I&quot;), (&quot;C1P&quot;, &quot;C5P&quot;)],
+    &quot;J&quot;: [(&quot;C1C&quot;, &quot;C2L&quot;), (&quot;C1C&quot;, &quot;C5Q&quot;), (&quot;C1X&quot;, &quot;C2X&quot;)],
+    &quot;I&quot;: [(&quot;C5A&quot;, &quot;C9A&quot;)],
+}
+
+def tecu_per_metre(f1, f2):
+    &quot;&quot;&quot;K = f1² f2² / (40.3 (f1² − f2²)), converted to TECU per metre of P2 − P1.&quot;&quot;&quot;
+    return f1**2 * f2**2 / (K_ION * (f1**2 - f2**2)) / TECU</code></pre>
+<pre><code class="language-python">import georinex as gr
+
+def load_pair(obs_file, system=&quot;G&quot;):
+    &quot;&quot;&quot;Load the best available dual-frequency code + phase pair for one constellation.&quot;&quot;&quot;
+    hdr = gr.rinexheader(obs_file)
+    available = set(hdr[&quot;fields&quot;][system]) if isinstance(hdr[&quot;fields&quot;], dict) else set(hdr[&quot;fields&quot;])
+    for c1, c2 in PAIRS[system]:
+        need = [c1, c2, &quot;L&quot; + c1[1:], &quot;L&quot; + c2[1:]]
+        if set(need) &lt;= available:
+            obs = gr.load(obs_file, use=system, meas=need)
+            return obs, (c1, c2)
+    raise ValueError(f&quot;No dual-frequency code/phase pair for system {system}: {sorted(available)}&quot;)</code></pre>
+
+<h3>7.3 Compute STEC, detect cycle slips and level</h3>
+<pre><code class="language-python">def raw_stec(obs, pair, sv, glo_k=None):
+    &quot;&quot;&quot;Code (P2−P1) and phase (L1−L2) STEC for one satellite, in TECU.&quot;&quot;&quot;
+    c1, c2 = pair
+    sys, b1, b2 = sv[0], c1[1], c2[1]
+    if sys == &quot;R&quot;:
+        f1, f2 = glonass_freq(b1, glo_k), glonass_freq(b2, glo_k)
+    else:
+        f1, f2 = FREQ[sys][b1], FREQ[sys][b2]
+    k = tecu_per_metre(f1, f2)
+    s = obs.sel(sv=sv)
+    P1, P2 = s[c1].values, s[c2].values                       # metres
+    L1 = s[&quot;L&quot; + c1[1:]].values * C / f1                       # cycles → metres
+    L2 = s[&quot;L&quot; + c2[1:]].values * C / f2
+    ok = np.isfinite(P1) &amp; np.isfinite(P2) &amp; np.isfinite(L1) &amp; np.isfinite(L2)
+    t = s.time.values[ok]
+    return t, k * (P2 - P1)[ok], k * (L1 - L2)[ok], (f1, f2, P1[ok], P2[ok], L1[ok], L2[ok])</code></pre>
+<pre><code class="language-python">def find_arcs(t, f1, f2, P1, P2, L1, L2, max_gap_s=90.0, gf_jump_m=0.15):
+    &quot;&quot;&quot;Split a satellite pass into continuous arcs using data gaps, the
+    Melbourne–Wübbena (MW) and the geometry-free (GF) phase combinations.&quot;&quot;&quot;
+    lam_wl = C / (f1 - f2)                                       # wide-lane wavelength
+    mw = ((f1 * L1 - f2 * L2) / (f1 - f2) - (f1 * P1 + f2 * P2) / (f1 + f2)) / lam_wl  # cycles
+    gf = L1 - L2                                                  # metres
+    tsec = (t - t[0]) / np.timedelta64(1, &quot;s&quot;)
+    arc = np.zeros(len(t), dtype=int)
+    a, n, mean, m2 = 0, 1, mw[0], 0.0
+    for i in range(1, len(t)):
+        sigma = np.sqrt(m2 / n) if n &gt; 1 else 0.5
+        slip = (tsec[i] - tsec[i - 1] &gt; max_gap_s
+                or abs(mw[i] - mean) &gt; max(4 * sigma, 1.0)      # MW jump (≥ 1 wide-lane cycle)
+                or abs(gf[i] - gf[i - 1]) &gt; gf_jump_m)          # GF jump
+        if slip:
+            a, n, mean, m2 = a + 1, 1, mw[i], 0.0
+        else:                                                   # Welford running mean / variance
+            n += 1
+            d = mw[i] - mean
+            mean += d / n
+            m2 += d * (mw[i] - mean)
+        arc[i] = a
+    return arc</code></pre>
+<pre><code class="language-python">def level_arcs(stec_code, stec_phase, arc, elev_deg, min_elev=15.0, min_points=20):
+    &quot;&quot;&quot;Code-carrier levelling: shift each phase arc onto the code by an
+    elevation-weighted mean offset. Returns NaN for arcs that are too short.&quot;&quot;&quot;
+    out = np.full_like(stec_phase, np.nan)
+    for a in np.unique(arc):
+        m = (arc == a) &amp; (elev_deg &gt;= min_elev)
+        if m.sum() &lt; min_points:
+            continue
+        w = np.sin(np.radians(elev_deg[m])) ** 2
+        offset = np.sum(w * (stec_code[m] - stec_phase[m])) / np.sum(w)
+        sel = arc == a
+        out[sel] = stec_phase[sel] + offset
+    return out</code></pre>
+
+<h3>7.4 Use SP3 orbits: satellite position, elevation, azimuth and IPP</h3>
+<pre><code class="language-python">import gzip
+from datetime import datetime
+
+def read_sp3(path):
+    &quot;&quot;&quot;Minimal SP3-c/d reader → (epochs as datetime64[s], {sat: array (n, 3) in metres}).&quot;&quot;&quot;
+    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
+    epochs, pos = [], {}
+    with opener(path, &quot;rt&quot;) as f:
+        for line in f:
+            if line.startswith(&quot;*  &quot;):
+                y, mo, d, h, mi = map(int, line[3:31].split()[:5])
+                s = float(line[3:31].split()[5])
+                epochs.append(np.datetime64(datetime(y, mo, d, h, mi, int(s))))
+            elif line.startswith(&quot;P&quot;):
+                sat = line[1:4].replace(&quot; &quot;, &quot;0&quot;)
+                xyz = [float(line[4:18]), float(line[18:32]), float(line[32:46])]
+                if abs(xyz[0]) &lt; 1e-9 and abs(xyz[1]) &lt; 1e-9:            # 0.000000 = missing
+                    xyz = [np.nan] * 3
+                pos.setdefault(sat, []).append(np.array(xyz) * 1000.0)        # km → m
+    return np.array(epochs), {k: np.vstack(v) for k, v in pos.items()}
+
+def interp_sp3(epochs, xyz, t, order=10):
+    &quot;&quot;&quot;Lagrange interpolation of SP3 positions at times t (datetime64).&quot;&quot;&quot;
+    te = (epochs - epochs[0]) / np.timedelta64(1, &quot;s&quot;)
+    tq = (np.atleast_1d(t) - epochs[0]) / np.timedelta64(1, &quot;s&quot;)
+    out = np.full((len(tq), 3), np.nan)
+    half = (order + 1) // 2
+    for i, x in enumerate(tq):
+        j = np.searchsorted(te, x)
+        lo = min(max(j - half, 0), len(te) - (order + 1))
+        idx = np.arange(lo, lo + order + 1)
+        tn = te[idx]
+        L = np.ones(len(idx))
+        for a in range(len(idx)):
+            for b in range(len(idx)):
+                if a != b:
+                    L[a] *= (x - tn[b]) / (tn[a] - tn[b])
+        out[i] = L @ xyz[idx]
+    return out</code></pre>
+<pre><code class="language-python">WGS84_A, WGS84_F = 6378137.0, 1 / 298.257223563
+R_EARTH, H_SHELL = 6371e3, 450e3          # mean Earth radius, IGS shell height (m)
+
+def ecef_to_geodetic(x, y, z):
+    &quot;&quot;&quot;ECEF (m) → geodetic latitude, longitude (rad) and height (m).&quot;&quot;&quot;
+    e2 = WGS84_F * (2 - WGS84_F)
+    lon = np.arctan2(y, x)
+    p = np.hypot(x, y)
+    lat = np.arctan2(z, p * (1 - e2))
+    for _ in range(5):
+        N = WGS84_A / np.sqrt(1 - e2 * np.sin(lat) ** 2)
+        h = p / np.cos(lat) - N
+        lat = np.arctan2(z, p * (1 - e2 * N / (N + h)))
+    return lat, lon, h
+
+def elev_azim(rx_xyz, sat_xyz):
+    &quot;&quot;&quot;Elevation and azimuth (degrees) of satellites seen from a receiver.&quot;&quot;&quot;
+    lat, lon, _ = ecef_to_geodetic(*rx_xyz)
+    d = sat_xyz - np.asarray(rx_xyz)
+    sl, cl, so, co = np.sin(lat), np.cos(lat), np.sin(lon), np.cos(lon)
+    e = -so * d[:, 0] + co * d[:, 1]
+    n = -sl * co * d[:, 0] - sl * so * d[:, 1] + cl * d[:, 2]
+    u = cl * co * d[:, 0] + cl * so * d[:, 1] + sl * d[:, 2]
+    elev = np.degrees(np.arctan2(u, np.hypot(e, n)))
+    azim = np.degrees(np.arctan2(e, n)) % 360
+    return elev, azim
+
+def slm_mapping(elev_deg, H=H_SHELL, R=R_EARTH):
+    &quot;&quot;&quot;Single-layer mapping function M = 1 / cos z&#x27; (VTEC = STEC / M).&quot;&quot;&quot;
+    z = np.radians(90.0 - elev_deg)
+    zp = np.arcsin(R / (R + H) * np.sin(z))
+    return 1.0 / np.cos(zp), zp
+
+def ipp(rx_lat, rx_lon, elev_deg, azim_deg, H=H_SHELL, R=R_EARTH):
+    &quot;&quot;&quot;Ionospheric pierce point latitude/longitude (degrees).&quot;&quot;&quot;
+    e, A = np.radians(elev_deg), np.radians(azim_deg)
+    _, zp = slm_mapping(elev_deg, H, R)
+    psi = np.pi / 2 - e - zp                                  # Earth-central angle
+    lat = np.arcsin(np.sin(rx_lat) * np.cos(psi) + np.cos(rx_lat) * np.sin(psi) * np.cos(A))
+    lon = rx_lon + np.arcsin(np.sin(psi) * np.sin(A) / np.cos(lat))
+    return np.degrees(lat), np.degrees(lon)</code></pre>
+<p>If you only have broadcast navigation files, compute positions with the ICD algorithms (GPS IS-GPS-200 §20.3.3.4.3, and similar for the others) or a library. The accuracy is more than sufficient for TEC.</p>
+
+<h3>7.5 Use DCB products and compute VTEC</h3>
+<pre><code class="language-python">def read_code_dcb(path):
+    &quot;&quot;&quot;CODE monthly P1-P2 file (e.g. P1P22411.DCB) → {&#x27;G01&#x27;: ns, ..., &#x27;ALGO&#x27;: ns}.&quot;&quot;&quot;
+    out = {}
+    with open(path) as f:
+        for line in f:
+            p = line.split()
+            if len(p) &gt;= 3 and len(p[0]) == 3 and p[0][0] in &quot;GR&quot; and p[0][1:].isdigit():
+                out[p[0]] = float(p[-2])                       # &quot;G01   -4.958   0.009&quot;
+            elif len(p) &gt;= 4 and p[0] in (&quot;G&quot;, &quot;R&quot;) and len(p[1]) == 4:
+                out[p[1].upper()] = float(p[-2])               # &quot;G    ALGO 40104M002   -1.234   0.012&quot;
+    return out
+
+def read_bsx_dsb(path, obs1, obs2, station=None):
+    &quot;&quot;&quot;Differential signal biases OBS1−OBS2 (ns) from a Bias-SINEX 1.00 file.
+    Fields: BIAS SVN PRN [STATION] OBS1 OBS2 BIAS_START BIAS_END UNIT VALUE STD.
+    Parsed around the two YYYY:DDD:SSSSS time stamps, so column spacing does not matter.&quot;&quot;&quot;
+    import re
+    is_sat = re.compile(r&quot;[GRECJIS]\d{2,3}$&quot;)                   # SVN (G063) or PRN (G01)
+    sat, rx = {}, None
+    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
+    with opener(path, &quot;rt&quot;) as f:
+        for line in f:
+            if not line.startswith(&quot; DSB&quot;):
+                continue
+            p = line.split()
+            t = next(i for i, x in enumerate(p) if re.fullmatch(r&quot;\d{4}:\d{3}:\d{5}&quot;, x))
+            if (p[t - 2], p[t - 1]) != (obs1, obs2):
+                continue
+            value = float(p[t + 3])                               # after start, end, unit
+            ids = p[1:t - 2]                                      # SVN, PRN and/or station
+            prn = next((x for x in ids if re.fullmatch(r&quot;[GRECJIS]\d{2}&quot;, x)), None)
+            site = next((x for x in ids if not is_sat.match(x) and len(x) &gt; 1), None)
+            if site is None and prn:
+                sat[prn] = value                                  # satellite bias
+            elif station and site and prn is None and site.upper().startswith(station.upper()):
+                rx = value                                        # receiver bias
+    return sat, rx</code></pre>
+<pre><code class="language-python">def calibrated_vtec(stec_lev, k, dcb_sat_ns, dcb_rx_ns, elev_deg):
+    &quot;&quot;&quot;Apply satellite + receiver DCB (ns, OBS1−OBS2 convention) and map to vertical.&quot;&quot;&quot;
+    bias_tecu = k * C * 1e-9 * (dcb_sat_ns + dcb_rx_ns)    # 1 ns ≈ 2.85 TECU for GPS L1/L2
+    stec = stec_lev + bias_tecu
+    M, _ = slm_mapping(elev_deg)
+    return stec, stec / M</code></pre>
+<p>For a non-IGS receiver, estimate the receiver DCB, for example against a GIM (§4.7). Use high elevations and a whole day of data:</p>
+<pre><code class="language-python">def receiver_dcb_from_gim(stec_sat_corrected, elev_deg, vtec_gim_at_ipp, k, min_elev=30.0):
+    &quot;&quot;&quot;Estimate the receiver DCB (ns) by comparing satellite-DCB-corrected STEC
+    with a GIM: STEC_obs + k·c·DCB_rx ≈ M · VTEC_GIM.&quot;&quot;&quot;
+    M, _ = slm_mapping(elev_deg)
+    m = (elev_deg &gt;= min_elev) &amp; np.isfinite(stec_sat_corrected) &amp; np.isfinite(vtec_gim_at_ipp)
+    resid = M[m] * vtec_gim_at_ipp[m] - stec_sat_corrected[m]          # TECU
+    return np.median(resid) / (k * C * 1e-9)</code></pre>
+
+<h3>7.6 Put it together</h3>
+<pre><code class="language-python">def process_station(obs_file, sp3_file, sat_dcb, rx_dcb_ns=0.0, system=&quot;G&quot;, elev_mask=20.0):
+    &quot;&quot;&quot;RINEX obs + SP3 + DCBs → table of calibrated STEC/VTEC with IPP positions.
+    sat_dcb: {sv: ns} and rx_dcb_ns must be for the SAME signal pair that is used (OBS1−OBS2).&quot;&quot;&quot;
+    import pandas as pd
+    hdr = read_rinex_header(obs_file)
+    rx = np.array(hdr[&quot;xyz&quot;])
+    lat, lon, _ = ecef_to_geodetic(*rx)
+    sp3_t, sp3_xyz = read_sp3(sp3_file)
+    obs, pair = load_pair(obs_file, system)
+    print(&quot;using signal pair&quot;, pair)
+    rows = []
+    for sv in obs.sv.values:
+        if sv not in sp3_xyz or sv not in sat_dcb:
+            continue                                            # no orbit or no satellite DCB
+        t, sc, sl, (f1, f2, P1, P2, L1, L2) = raw_stec(obs, pair, sv)
+        if len(t) &lt; 20:
+            continue
+        el, az = elev_azim(rx, interp_sp3(sp3_t, sp3_xyz[sv], t))
+        arc = find_arcs(t, f1, f2, P1, P2, L1, L2)
+        lev = level_arcs(sc, sl, arc, el)
+        k = tecu_per_metre(f1, f2)
+        stec, vtec = calibrated_vtec(lev, k, sat_dcb[sv], rx_dcb_ns, el)
+        ilat, ilon = ipp(lat, lon, el, az)
+        rows.append(pd.DataFrame({&quot;time&quot;: t, &quot;sv&quot;: sv, &quot;elev&quot;: el, &quot;azim&quot;: az, &quot;arc&quot;: arc,
+                                  &quot;stec&quot;: stec, &quot;vtec&quot;: vtec, &quot;ipp_lat&quot;: ilat, &quot;ipp_lon&quot;: ilon}))
+    df = pd.concat(rows, ignore_index=True)
+    return df[(df.elev &gt;= elev_mask) &amp; df.vtec.notna()]</code></pre>
+<p>Choose satellite and receiver DCBs that match the signal pair (watch the P1−C1 sign):</p>
+<pre><code class="language-python"># Satellite DCBs for the GPS C1C/C2W pair, two ways (both in ns, OBS1−OBS2 convention):
+# (a) CODE monthly files. CODE &quot;P1−C1&quot; is C1W − C1C, so DSB(C1C−C2W) = (P1−P2) − (P1−C1)
+p1p2 = read_code_dcb(&quot;P1P22411.DCB&quot;)
+p1c1 = read_code_dcb(&quot;P1C12411.DCB&quot;)
+sat_dcb = {sv: p1p2[sv] - p1c1.get(sv, 0.0) for sv in p1p2 if sv.startswith(&quot;G&quot;)}
+rx_dcb = p1p2.get(&quot;IISC&quot;, 0.0) - p1c1.get(&quot;IISC&quot;, 0.0)  # only for IGS stations; else estimate it
+# (b) Bias-SINEX differential signal biases for exactly this pair
+# sat_dcb, rx_dcb = read_bsx_dsb(&quot;CAS0OPSRAP_20243350000_01D_01D_DCB.BIA.gz&quot;, &quot;C1C&quot;, &quot;C2W&quot;, station=&quot;IISC&quot;)
+
+df = process_station(&quot;IISC00IND_R_20243350000_01D_30S_MO.rnx&quot;,
+                     &quot;IGS0OPSFIN_20243350000_01D_15M_ORB.SP3&quot;, sat_dcb, rx_dcb or 0.0)
+df.to_csv(&quot;IISC_2024335_vtec.csv&quot;, index=False)</code></pre>
+
+<h3>7.7 Generate TEC plots and maps, and validate</h3>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+def plot_vtec(df, title=&quot;VTEC&quot;):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.5))
+    for sv, g in df.groupby(&quot;sv&quot;):                               # time series, one colour per satellite
+        ax1.plot(g.time, g.vtec, &quot;.&quot;, ms=2, label=sv)
+    ax1.set(xlabel=&quot;Time (GPS)&quot;, ylabel=&quot;VTEC (TECU)&quot;, title=title)
+    ax1.legend(ncol=4, fontsize=7, markerscale=4)
+    sc = ax2.scatter(df.ipp_lon, df.ipp_lat, c=df.vtec, s=4, cmap=&quot;viridis&quot;)  # IPP map
+    ax2.set(xlabel=&quot;IPP longitude (°)&quot;, ylabel=&quot;IPP latitude (°)&quot;, title=&quot;VTEC at pierce points&quot;)
+    fig.colorbar(sc, ax=ax2, label=&quot;VTEC (TECU)&quot;)
+    fig.tight_layout()
+    return fig</code></pre>
+<p>Validate against a global ionosphere map at the same IPPs with <a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank"><code>ionex_reader</code></a>. Expect agreement to within a few TECU at mid-latitudes, and larger differences near the equatorial anomaly, where GIMs are smoother than reality.</p>
+<pre><code class="language-python">from ionex_reader import read_ionex
+
+def gim_at_ipp(ionex_file, df):
+    &quot;&quot;&quot;Interpolate a global ionosphere map (IONEX) to every IPP and time in df.&quot;&quot;&quot;
+    ds = read_ionex(ionex_file).sortby(&quot;latitude&quot;)
+    import xarray as xr
+    pts = dict(time=xr.DataArray(df.time.values, dims=&quot;obs&quot;),
+               latitude=xr.DataArray(df.ipp_lat.values, dims=&quot;obs&quot;),
+               longitude=xr.DataArray(df.ipp_lon.values, dims=&quot;obs&quot;))
+    return ds.tec.interp(**pts).values                       # TECU
+
+# df[&quot;vtec_gim&quot;] = gim_at_ipp(&quot;COD0OPSFIN_20243350000_01D_01H_GIM.INX.gz&quot;, df)
+# print(&quot;bias vs GIM:&quot;, (df.vtec - df.vtec_gim).mean(), &quot;TECU,  RMS:&quot;, (df.vtec - df.vtec_gim).std())</code></pre>
+<p><strong>What good results look like:</strong> different satellites agree with each other at the same time (to within a few TECU after mapping); VTEC is smooth, with a daytime maximum around 13–15 LT and a minimum before sunrise; night-time values are positive; and the bias against the GIM is small and constant through the day. A daily curve shifted up or down as a whole points to a receiver-DCB error. Satellite-specific offsets point to satellite DCBs or a wrong PRN mapping.</p>
+
+<h3>7.8 Ready-made tools and libraries</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank"><strong>rinexTEC</strong></a> (Python, mine)</td><td>End-to-end RINEX 2/3/4 → STEC/VTEC, biases, ROTI, S4/σφ. Downloads orbits, DCBs and GIMs automatically and warns when a product is missing.</td></tr>
+<tr><td><a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank"><strong>ionex_reader</strong></a> (Python, mine)</td><td>Read IONEX GIMs as xarray; global maps and time series for validation.</td></tr>
+<tr><td><a href="https://github.com/geospace-code/georinex" rel="noopener" target="_blank"><strong>georinex</strong></a> (Python)</td><td>Read RINEX 2/3 observation and navigation files (and Hatanaka) into xarray.</td></tr>
+<tr><td><a href="https://github.com/tomojitakasu/RTKLIB" rel="noopener" target="_blank"><strong>RTKLIB</strong></a> (C)</td><td>Receiver-binary → RINEX conversion (convbin), plotting (rtkplot), positioning.</td></tr>
+<tr><td><strong>gfzrnx</strong> (GFZ)</td><td>Convert between RINEX versions, splice/split files, quality checks.</td></tr>
+<tr><td><a href="https://terras.gsi.go.jp/ja/crx2rnx.html" rel="noopener" target="_blank"><strong>CRX2RNX / RNX2CRX</strong></a> (GSI)</td><td>Hatanaka compression and decompression.</td></tr>
+<tr><td><strong>Anubis</strong> (G-Nut)</td><td>Multi-GNSS quality control: multipath, cycle slips, signal-to-noise.</td></tr>
+<tr><td><strong>gLAB</strong> (gAGE/UPC with ESA)</td><td>Educational and research GNSS processing, including ionospheric combinations.</td></tr>
+<tr><td><strong>GPS-TEC</strong> (G. Seemala)</td><td>Widely used GUI program that computes calibrated TEC from RINEX.</td></tr>
+</tbody></table></div>
+<p>Example with rinexTEC (from its README):</p>
+<pre><code class="language-bash">python run_tec.py data/BHPL00IND_R_20253120000_01D_30S_MO.crx.gz --out output
+python run_tec.py data/djig3120.20d.Z --nav data/brdc3120.20n.Z data/brdc3120.20g.Z   # RINEX 2.11
+python run_tec.py --list-sources                                                    # product sources</code></pre>
+
+<h3>7.9 Common processing errors and troubleshooting</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>"No dual-frequency pair"</td><td>Single-frequency receiver, or codes you did not expect (<code>C2L</code>/<code>C2X</code> instead of <code>C2W</code>; RINEX 2 <code>C2</code> vs <code>P2</code>)</td><td>Read <code>SYS / # / OBS TYPES</code> and extend the pair list. Single-frequency data cannot give geometry-free TEC.</td></tr>
+<tr><td>Negative VTEC, especially at night</td><td>Missing or wrong receiver DCB, sign-convention mistake, DCB for a different signal pair</td><td>Check OBS1−OBS2 convention; estimate the receiver DCB; add the P1−C1 / C1C−C1W bias</td></tr>
+<tr><td>Steps in phase TEC</td><td>Undetected cycle slip</td><td>MW + GF detection, start a new arc, check LLI flags</td></tr>
+<tr><td>One satellite offset from the others</td><td>Missing/wrong satellite DCB, PRN reassigned to a new SVN</td><td>Use the bias product for the right date; check IGS satellite metadata</td></tr>
+<tr><td>Very noisy start/end of passes</td><td>Low-elevation multipath and mapping error</td><td>Elevation mask 15–30°, sin²e weighting, longer arcs</td></tr>
+<tr><td>BeiDou B1 missing or with the wrong frequency</td><td>RINEX 3.02 files code B1I as <code>C1I</code>/<code>L1I</code>; 3.01 and 3.03+ use <code>C2I</code>/<code>L2I</code> (and in 3.04+ band 1 means B1C at 1575.42 MHz)</td><td>Check the file version; map 3.02 <code>C1x</code> to B1I (1561.098 MHz)</td></tr>
+<tr><td>GLONASS TEC too large/small</td><td>Wrong or missing frequency channel <em>k</em></td><td>Read channels from NAV or <code>GLONASS SLOT / FRQ #</code></td></tr>
+<tr><td>Elevations nonsense</td><td>Header position missing (0, 0, 0), SP3 km not converted to m, wrong time interpolation</td><td>Check XYZ (SINEX/site log), units, and that SP3 and RINEX are both in GPS time</td></tr>
+<tr><td>TEC off by a huge factor</td><td>Phase used in cycles instead of metres</td><td>Multiply phase by λ = c/f</td></tr>
+<tr><td>Parser fails</td><td>Hatanaka not expanded, RINEX 4 nav given to a RINEX 3 reader, truncated <code>.Z</code></td><td>CRX2RNX, update the library or use SP3, re-download</td></tr>
+<tr><td>Times shifted vs other data</td><td>GPS time vs UTC (18 s) or local time</td><td>Process in GPS time; convert only for plots</td></tr>
+<tr><td>Large differences from the GIM near the equator</td><td>EIA gradients, smoothed GIM, single-layer limits</td><td>Not necessarily an error: compare neighbouring stations and other shell heights</td></tr>
+</tbody></table></div>
+
+<h2 id="references">8. References and data sources</h2>
+<h3>Format specifications (official)</h3>
+<ul class="refs">
+<li>IGS formats and standards: <a href="https://igs.org/formats-and-standards/" rel="noopener" target="_blank">igs.org/formats-and-standards</a></li>
+<li>RINEX 4.00 (IGS/RTCM RINEX WG, 2021): <a href="https://files.igs.org/pub/data/format/rinex_4.00.pdf" rel="noopener" target="_blank">rinex_4.00.pdf</a></li>
+<li>RINEX 3.05 (2020): <a href="https://files.igs.org/pub/data/format/rinex305.pdf" rel="noopener" target="_blank">rinex305.pdf</a></li>
+<li>RINEX 2.11 (Gurtner &amp; Estey): <a href="https://files.igs.org/pub/data/format/rinex211.txt" rel="noopener" target="_blank">rinex211.txt</a></li>
+<li>IONEX 1.0 (Schaer, Gurtner &amp; Feltens, 1998): <a href="https://files.igs.org/pub/data/format/ionex1.pdf" rel="noopener" target="_blank">ionex1.pdf</a></li>
+<li>SP3-d: <a href="https://files.igs.org/pub/data/format/sp3d.pdf" rel="noopener" target="_blank">sp3d.pdf</a></li>
+<li>RINEX clock 3.04: <a href="https://files.igs.org/pub/data/format/rinex_clock304.txt" rel="noopener" target="_blank">rinex_clock304.txt</a></li>
+<li>ANTEX 1.4: <a href="https://files.igs.org/pub/data/format/antex14.txt" rel="noopener" target="_blank">antex14.txt</a></li>
+<li>Bias-SINEX 1.00: <a href="https://files.igs.org/pub/data/format/sinex_bias_100.pdf" rel="noopener" target="_blank">sinex_bias_100.pdf</a></li>
+<li>IGS long product filenames: <a href="https://igs.org/news/updated-guidelines-on-long-product-filenames/" rel="noopener" target="_blank">igs.org news</a></li>
+<li>Hatanaka compression (CRX2RNX): <a href="https://terras.gsi.go.jp/ja/crx2rnx.html" rel="noopener" target="_blank">GSI</a></li>
+</ul>
+<h3>Data and product archives</h3>
+<ul class="refs">
+<li>IGS products and data access: <a href="https://igs.org/products-access/" rel="noopener" target="_blank">products</a> · <a href="https://igs.org/data-access/" rel="noopener" target="_blank">data</a></li>
+<li>NASA CDDIS (free Earthdata login): <a href="https://cddis.nasa.gov/Data_and_Derived_Products/GNSS/GNSS_data_and_product_archive.html" rel="noopener" target="_blank">GNSS archive</a> · <a href="https://cddis.nasa.gov/Data_and_Derived_Products/GNSS/daily_gnss_o.html" rel="noopener" target="_blank">daily observations</a> · <a href="https://cddis.nasa.gov/Data_and_Derived_Products/GNSS/atmospheric_products.html" rel="noopener" target="_blank">ionosphere products</a></li>
+<li>CODE (University of Bern) products incl. DCBs and GIMs: <a href="http://ftp.aiub.unibe.ch/CODE/" rel="noopener" target="_blank">ftp.aiub.unibe.ch/CODE</a></li>
+<li>Other IGS data centres: IGN (France), BKG (Germany), ESA, WHU (China); CAS multi-GNSS DCBs via CDDIS <code>products/bias</code>.</li>
+<li>More GNSS data sources: <a href="blog6.html">Where to download GNSS receiver data</a></li>
+</ul>
+<h3>Key papers and books</h3>
+<ol class="refs">
+<li>Blewitt, G. (1990). An automatic editing algorithm for GPS data. <em>Geophysical Research Letters</em>, 17(3), 199–202. <a href="https://doi.org/10.1029/GL017i003p00199" rel="noopener" target="_blank">doi:10.1029/GL017i003p00199</a></li>
+<li>Ciraolo, L., Azpilicueta, F., Brunini, C., Meza, A., &amp; Radicella, S. M. (2007). Calibration errors on experimental slant total electron content (TEC) determined with GPS. <em>Journal of Geodesy</em>, 81, 111–120. <a href="https://doi.org/10.1007/s00190-006-0093-1" rel="noopener" target="_blank">doi:10.1007/s00190-006-0093-1</a></li>
+<li>Hernández-Pajares, M. et al. (2009). The IGS VTEC maps: a reliable source of ionospheric information since 1998. <em>Journal of Geodesy</em>, 83, 263–275. <a href="https://doi.org/10.1007/s00190-008-0266-1" rel="noopener" target="_blank">doi:10.1007/s00190-008-0266-1</a></li>
+<li>Klobuchar, J. A. (1987). Ionospheric time-delay algorithm for single-frequency GPS users. <em>IEEE Transactions on Aerospace and Electronic Systems</em>, AES-23(3), 325–331. <a href="https://doi.org/10.1109/TAES.1987.310829" rel="noopener" target="_blank">doi:10.1109/TAES.1987.310829</a></li>
+<li>Ma, G., &amp; Maruyama, T. (2003). Derivation of TEC and estimation of instrumental biases from GEONET in Japan. <em>Annales Geophysicae</em>, 21, 2083–2093. <a href="https://doi.org/10.5194/angeo-21-2083-2003" rel="noopener" target="_blank">doi:10.5194/angeo-21-2083-2003</a></li>
+<li>Mannucci, A. J. et al. (1998). A global mapping technique for GPS-derived ionospheric total electron content measurements. <em>Radio Science</em>, 33(3), 565–582. <a href="https://doi.org/10.1029/97RS02707" rel="noopener" target="_blank">doi:10.1029/97RS02707</a></li>
+<li>Montenbruck, O., Hauschild, A., &amp; Steigenberger, P. (2014). Differential code bias estimation using multi-GNSS observations and global ionosphere maps. <em>Navigation</em>, 61(3), 191–201. <a href="https://doi.org/10.1002/navi.64" rel="noopener" target="_blank">doi:10.1002/navi.64</a></li>
+<li>Sardón, E., Rius, A., &amp; Zarraoa, N. (1994). Estimation of the transmitter and receiver differential biases and the ionospheric total electron content from Global Positioning System observations. <em>Radio Science</em>, 29(3), 577–586. <a href="https://doi.org/10.1029/94RS00449" rel="noopener" target="_blank">doi:10.1029/94RS00449</a></li>
+<li>Schaer, S. (1999). <em>Mapping and predicting the Earth's ionosphere using the Global Positioning System</em>. PhD thesis, University of Bern; Geodätisch-geophysikalische Arbeiten in der Schweiz, 59.</li>
+<li>Teunissen, P. J. G., &amp; Montenbruck, O. (Eds.) (2017). <em>Springer Handbook of Global Navigation Satellite Systems</em>. Springer. <a href="https://doi.org/10.1007/978-3-319-42928-1" rel="noopener" target="_blank">doi:10.1007/978-3-319-42928-1</a></li>
+<li>Wang, N., Yuan, Y., Li, Z., Montenbruck, O., &amp; Tan, B. (2016). Determination of differential code biases with multi-GNSS observations. <em>Journal of Geodesy</em>, 90, 209–228. <a href="https://doi.org/10.1007/s00190-015-0867-4" rel="noopener" target="_blank">doi:10.1007/s00190-015-0867-4</a></li>
+</ol>
+
+<h2 id="conclusion">9. Conclusion</h2>
+<p>RINEX is what makes GNSS data shareable. Since 1989 it has grown from a GPS-only campaign format (1.x) into the 80-column workhorse of the 1990s and 2000s (2.x), then into a multi-GNSS format whose three-character codes say exactly which signal was tracked (3.x), and finally (4.x) into navigation files that hold every modern message together with time offsets and broadcast ionosphere models.</p>
+<p>Turning those files into TEC is a chain where each link matters:</p>
+<ul>
+<li>the <strong>geometry-free combination</strong> isolates the ionosphere;</li>
+<li><strong>cycle-slip detection and levelling</strong> make it precise and unambiguous;</li>
+<li><strong>DCB calibration</strong> removes biases worth tens of TECU;</li>
+<li><strong>orbits</strong> (broadcast or SP3) provide the elevation and pierce points;</li>
+<li><strong>single-layer mapping</strong> converts slant to vertical TEC;</li>
+<li><strong>GIMs</strong> provide an independent check.</li>
+</ul>
+<p>Only the observation file, satellite positions and the biases are strictly required; clocks and Earth-rotation files are not. With the equations in Section 4 and the code in Section 7 you have a complete, testable path from a raw RINEX file to a calibrated VTEC map. When you need it at scale, <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a> automates the whole pipeline.</p>
+<p>Related reading: <a href="blog2.html">GNSS signals and frequencies</a> · <a href="blog1.html">Ionospheric models</a> · <a href="blog3.html">The ionosphere</a> · <a href="blog5.html">Time systems (DOY, GPS week)</a> · <a href="blog6.html">GNSS data sources</a>.</p>
+
+      </div>
+      <footer class="article-footer">
+        <ul class="chip-list" aria-label="Tags" style="margin-bottom:1.5rem"><li class="chip chip-plain">RINEX</li><li class="chip chip-plain">GNSS TEC</li><li class="chip chip-plain">Differential code bias</li><li class="chip chip-plain">SP3</li><li class="chip chip-plain">IONEX</li><li class="chip chip-plain">Cycle slips</li><li class="chip chip-plain">Python</li></ul>
+        <div class="share"><span>Share:</span><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https://bbrawar.github.io/blogs/blog8.html" rel="noopener" target="_blank"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a><a class="btn btn-ghost btn-sm" href="https://x.com/intent/tweet?url=https://bbrawar.github.io/blogs/blog8.html&amp;text=RINEX Formats and GNSS TEC Calculation" rel="noopener" target="_blank"><i class="fab fa-twitter" aria-hidden="true"></i> X</a><a class="btn btn-ghost btn-sm" href="https://www.facebook.com/sharer/sharer.php?u=https://bbrawar.github.io/blogs/blog8.html" rel="noopener" target="_blank"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a><button class="btn btn-ghost btn-sm" type="button" data-copy="https://bbrawar.github.io/blogs/blog8.html" data-copy-msg="Link copied"><i class="fas fa-link" aria-hidden="true"></i> Copy link</button></div>
+        <div class="author-box">
+          <picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="Bhuvnesh Brawar" width="480" height="600" loading="lazy" decoding="async"></picture>
+          <div><strong>Bhuvnesh Brawar</strong><p>PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather. Author of <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a> and <a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank">ionex_reader</a>. <a href="../index.html#about">More about me</a>.</p></div>
+        </div>
+        <nav class="post-nav" aria-label="More posts"><a class="prev" href="blog7.html"><small>← Older</small>Ionospheric Observation Techniques and Instruments</a></nav>
+      </footer>
+    </div>
+  </article>
+</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
+          <p style="margin-top:1rem">PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather.</p>
+          <p><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a></p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul><li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../publications.html">Publications</a></li><li><a href="../resume.html">Resume</a></li><li><a href="../blog.html">Blog</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../doi2bib.html">DOI → BibTeX tool</a></li></ul>
+        </div>
+        <div>
+          <h2>Profiles</h2>
+          <ul><li><a href="https://scholar.google.com/citations?user=J9Z6Z8YAAAAJ&hl=en" rel="noopener" target="_blank">Google Scholar</a></li><li><a href="https://orcid.org/0009-0000-1529-3270" rel="noopener" target="_blank">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Bhuvnesh_Brawar" rel="noopener" target="_blank">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/bhuvnesh-brawar" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/bbrawar" rel="noopener" target="_blank">GitHub</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Bhuvnesh Brawar. All rights reserved.</span>
+        <span><a href="../Resume_Bhuvnesh.pdf" rel="noopener" target="_blank">Download CV (PDF)</a> · <a href="https://bbrawar.github.io/feed.xml">RSS</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2cfcf6b91c9d4b9b93b3d2998dbeb195"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
