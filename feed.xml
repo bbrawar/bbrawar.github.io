@@ -13,7 +13,7 @@
     <guid isPermaLink="true">https://bbrawar.github.io/blogs/blog8.html</guid>
     <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
     <category>GNSS</category>
-    <description>A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.</description>
+    <description>A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with code from rinexTEC.</description>
   </item>
   <item>
     <title>Ionospheric Observation Techniques and Instruments: From Ionosondes to Satellites</title>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RINEX to TEC: RINEX Formats, GNSS Products &amp; TEC Calculation Guide | Bhuvnesh Brawar</title>
-  <meta name="description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.">
+  <meta name="description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with code from rinexTEC.">
   <meta name="author" content="Bhuvnesh Brawar">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://bbrawar.github.io/blogs/blog8.html">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Bhuvnesh Brawar">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="RINEX to TEC: RINEX Formats, GNSS Products &amp; TEC Calculation Guide">
-  <meta property="og:description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.">
+  <meta property="og:description" content="A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with code from rinexTEC.">
   <meta property="og:url" content="https://bbrawar.github.io/blogs/blog8.html">
   <meta property="og:image" content="https://bbrawar.github.io/assets/img/blog-rinex.jpg">
   <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@
    "mainEntityOfPage": "https://bbrawar.github.io/blogs/blog8.html",
    "url": "https://bbrawar.github.io/blogs/blog8.html",
    "headline": "RINEX to TEC: A Complete Guide to RINEX Formats, GNSS Products and Total Electron Content Calculation",
-   "description": "A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with tested Python code.",
+   "description": "A complete guide to RINEX 1–4 formats, supporting GNSS products (DCB, SP3, CLK, IONEX, ANTEX) and calculating calibrated TEC from dual-frequency observations, with code from rinexTEC.",
    "image": "https://bbrawar.github.io/assets/img/blog-rinex.jpg",
    "datePublished": "2026-12-16",
    "dateModified": "2026-12-16",
@@ -78,7 +78,7 @@
    "keywords": "RINEX, GNSS TEC, Differential code bias, SP3, IONEX, Cycle slips, Python, RINEX 4, VTEC, STEC, Bias-SINEX, single-layer model",
    "proficiencyLevel": "Beginner to Expert",
    "inLanguage": "en",
-   "wordCount": 7044,
+   "wordCount": 7699,
    "isPartOf": {
     "@id": "https://bbrawar.github.io/blog.html#blog"
    },
@@ -157,18 +157,18 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../blog.html">Blog</a></li><li aria-current="page">RINEX Formats and GNSS TEC Calculation</li></ol></nav>
         <span class="chip">GNSS</span>
         <h1 style="margin-top:.8rem">RINEX to TEC: A Complete Guide to RINEX Formats, GNSS Products and Total Electron Content Calculation</h1>
-        <p class="standfirst">Everything between a raw RINEX file and a calibrated vertical TEC map: how the RINEX format evolved from version 1 to 4, which supporting products you really need, the equations behind code-carrier levelling and DCB calibration, and Python code that implements the whole pipeline.</p>
+        <p class="standfirst">Everything between a raw RINEX file and a calibrated vertical TEC map: how the RINEX format evolved from version 1 to 4, which supporting products you really need, the equations behind code-carrier levelling and DCB calibration, and the rinexTEC code that implements the whole pipeline.</p>
         <div class="article-meta">
           <span class="author"><picture><source srcset="../assets/img/profile.webp" type="image/webp"><img src="../assets/img/profile.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></picture><span>Bhuvnesh Brawar</span></span>
           <span><i class="far fa-calendar" aria-hidden="true"></i> <time datetime="2026-12-16">16 December 2026</time></span>
-          <span><i class="far fa-clock" aria-hidden="true"></i> 32 min read</span>
+          <span><i class="far fa-clock" aria-hidden="true"></i> 35 min read</span>
         </div>
       </div></div>
     </header>
     <div class="container">
       <figure class="article-cover"><picture><source srcset="../assets/img/blog-rinex.webp" type="image/webp"><img src="../assets/img/blog-rinex.jpg" alt="RINEX header excerpt beside a glowing vertical TEC curve, titled RINEX to TEC" width="1200" height="630" fetchpriority="high"></picture></figure>
       <div class="prose">
-<div class="callout"><i class="fas fa-route" aria-hidden="true"></i><p><strong>Who this is for:</strong> students starting with GNSS data, researchers who need calibrated TEC, and developers writing their own processing code. Everything here is tied to the official IGS/RINEX documentation (see <a href="#references">References</a>). The Python code in <a href="#practice">Section 7</a> was run end to end on a test data set with known TEC and known biases, and recovers both.</p></div>
+<div class="callout"><i class="fas fa-route" aria-hidden="true"></i><p><strong>Who this is for:</strong> students starting with GNSS data, researchers who need calibrated TEC, and developers writing their own processing code. Everything here is tied to the official IGS/RINEX documentation (see <a href="#references">References</a>). The code in <a href="#practice">Section 7</a> is taken from <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a>, my tested open-source implementation of the whole pipeline.</p></div>
 
 <nav class="toc" aria-label="Table of contents"><strong>Contents</strong><ol>
 <li><a href="#intro">Introduction to RINEX datasets</a></li>
@@ -368,7 +368,7 @@ G04 2019 03 14 04 00 00 1.330170780420e-04 7.275957614183e-12 0.000000000000e+00
 <h3>4.2 Ionospheric delay and TEC</h3>
 <p>To first order (higher-order terms are below 0.1% of the total), the ionospheric delay is inversely proportional to the frequency squared:</p>
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="I_i = \frac{40.3}{f_i^2}\,\mathrm{STEC},\qquad \mathrm{STEC} = \int_{r}^{s} N_e\,ds" display="block"><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>40.3</mn></mrow><mrow><msubsup><mi>f</mi><mi>i</mi><mn>2</mn></msubsup></mrow></mfrac><mspace width="0.167em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><mi>r</mi></mrow><mrow><mi>s</mi></mrow></msubsup><msub><mi>N</mi><mi>e</mi></msub><mspace width="0.167em" /><mi>d</mi><mi>s</mi></mrow></math></div>
-<p>where <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N_e" display="inline"><mrow><msub><mi>N</mi><mi>e</mi></msub></mrow></math> is the electron density (electrons/m³), the integral runs along the signal path, and 40.3 m³ s⁻² is <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="e^2/(8\pi^2\varepsilon_0 m_e)" display="inline"><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>8</mn><msup><mi>&#x003C0;</mi><mn>2</mn></msup><msub><mi>&#x003B5;</mi><mn>0</mn></msub><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. TEC is expressed in <strong>TEC units</strong>: 1 TECU = 10<sup>16</sup> electrons/m². One TECU delays GPS L1 by 0.162 m, L2 by 0.267 m, L5 by 0.291 m and NavIC S-band by only 0.065 m.</p>
+<p>where <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N_e" display="inline"><mrow><msub><mi>N</mi><mi>e</mi></msub></mrow></math> is the electron density (electrons/m³), the integral runs along the signal path, and 40.3 m³ s⁻² (more precisely 40.308) is <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="e^2/(8\pi^2\varepsilon_0 m_e)" display="inline"><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>8</mn><msup><mi>&#x003C0;</mi><mn>2</mn></msup><msub><mi>&#x003B5;</mi><mn>0</mn></msub><msub><mi>m</mi><mi>e</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. TEC is expressed in <strong>TEC units</strong>: 1 TECU = 10<sup>16</sup> electrons/m². One TECU delays GPS L1 by 0.162 m, L2 by 0.267 m, L5 by 0.291 m and NavIC S-band by only 0.065 m.</p>
 
 <h3>4.3 Geometry-free combinations</h3>
 <p>Subtracting the two frequencies removes everything that is frequency-independent (range, clocks, troposphere):</p>
@@ -399,8 +399,8 @@ G04 2019 03 14 04 00 00 1.330170780420e-04 7.275957614183e-12 0.000000000000e+00
 <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="\widehat{\mathrm{STEC}}_k = \frac{1}{N}\,\mathrm{STEC}_{P,k} + \frac{N-1}{N}\left(\widehat{\mathrm{STEC}}_{k-1} + \mathrm{STEC}_{L,k} - \mathrm{STEC}_{L,k-1}\right)" display="block"><mrow><msub><mover><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mspace width="0.167em" /><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>P</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><mfrac><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msub><mover><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">C</mi></mrow><mrow><mi>L</mi><mo>&#x0002C;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 <p>where <em>N</em> grows to a maximum window (e.g. 100 epochs) and the filter is reset at every cycle slip.</p>
 <figure>
-<picture><source srcset="../assets/img/blog-rinex-levelling.webp" type="image/webp"><img src="../assets/img/blog-rinex-levelling.png" alt="Simulated satellite pass showing noisy biased code STEC, smooth phase STEC with a jump at a cycle slip, levelled STEC, and DCB-corrected STEC matching the true STEC" width="1575" height="780" loading="lazy" decoding="async"></picture>
-<figcaption>How the steps combine, on a <strong>simulated</strong> satellite pass with known truth. Code STEC is noisy and biased; phase STEC is smooth but offset and jumps at a cycle slip. Levelling each arc puts the phase on the code level, and removing the DCBs recovers the true STEC. Made with the code in Section 7.</figcaption>
+<picture><source srcset="../assets/img/blog-rinex-g24.webp" type="image/webp"><img src="../assets/img/blog-rinex-g24.png" alt="Three passes of GPS satellite G24 over BHPL showing scattered raw code STEC, smooth levelled phase STEC on top of it, the lower VTEC curve, and the satellite elevation below" width="1090" height="550" loading="lazy" decoding="async"></picture>
+<figcaption>Real data: three passes of GPS satellite G24 at station BHPL on 13 October 2026, processed with rinexTEC. Grey: raw code STEC (here shifted by the 71.1 TECU of its satellite + receiver DCB); blue: levelled phase STEC, smooth and sitting on the code; orange: VTEC after mapping. Note how STEC rises steeply at low elevation, while VTEC does not. From the rinexTEC output-analysis notebook.</figcaption>
 </figure>
 
 <h3>4.5 Cycle-slip detection and correction</h3>
@@ -449,7 +449,7 @@ G04 2019 03 14 04 00 00 1.330170780420e-04 7.275957614183e-12 0.000000000000e+00
 <p>Elevation errors from broadcast orbits (~1 m) or an approximate receiver position (even ~100 m) are negligible for TEC mapping. Satellite positions must be at <strong>signal transmission time</strong> for precise positioning, but for TEC mapping the reception-time position is accurate enough (the ~70 ms travel time moves the satellite by ~0.3 km, about 0.001°).</p>
 
 <h3>4.9 Single-layer mapping (STEC → VTEC)</h3>
-<p>The single-layer model (SLM) concentrates all electrons in a thin shell at height <em>H</em> (IGS IONEX maps use 450 km; 350–400 km is also common). The ray pierces the shell at the <strong>ionospheric pierce point</strong> (IPP) with zenith angle <em>z′</em>:</p>
+<p>The single-layer model (SLM) concentrates all electrons in a thin shell at height <em>H</em>. IGS IONEX maps use 450 km; 350–400 km is also common, and 350 km is rinexTEC's default. The ray pierces the shell at the <strong>ionospheric pierce point</strong> (IPP) with zenith angle <em>z′</em>:</p>
 <figure class="diagram">
 <svg viewBox="0 0 540 440" role="img" aria-labelledby="slm-title slm-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="slm-title">Single-layer ionosphere model geometry</title>
@@ -523,7 +523,7 @@ G04 2019 03 14 04 00 00 1.330170780420e-04 7.275957614183e-12 0.000000000000e+00
 <p><strong>Formats and names.</strong></p>
 <ul>
 <li><strong>CODE legacy monthly files</strong>: <code>P1P2YYMM.DCB</code> (P1−P2) and <code>P1C1YYMM.DCB</code> (P1−C1), simple text with one line per satellite and per station (<code>G01  −4.958  0.009</code>).</li>
-<li><strong>Bias-SINEX</strong> (IGS standard since 2016): <code>DSB</code> records (differential, OBS1−OBS2) or <code>OSB</code> records (observable-specific) inside a <code>+BIAS/SOLUTION</code> block. Each record has the fields <code>BIAS SVN PRN STATION OBS1 OBS2 BIAS_START BIAS_END UNIT VALUE STD_DEV</code>, and the station is blank for satellite biases, e.g. <code> DSB G063 G01            C1W C1C 2016:271:00000 2016:272:00000 ns   1.4295  0.0183</code>. Examples: <code>CAS0OPSRAP_20243350000_01D_01D_DCB.BIA.gz</code> (CAS daily multi-GNSS DSBs), <code>COD0OPSFIN_20243350000_01D_01D_OSB.BIA.gz</code> (CODE OSBs), and MGEX products with the <code>.BSX</code> extension.</li>
+<li><strong>Bias-SINEX</strong> (IGS standard since 2016): <code>DSB</code> records (differential, OBS1−OBS2) or <code>OSB</code> records (observable-specific) inside a <code>+BIAS/SOLUTION</code> block. Each record has the fields <code>BIAS SVN PRN STATION OBS1 OBS2 BIAS_START BIAS_END UNIT VALUE STD_DEV</code>, and the station is blank for satellite biases, e.g. this line from a GFZ multi-GNSS product: <code> DSB  G080 G01           C1W  C2W  2026:286:00000 2026:286:89999 ns   3.313345339706250E+00 1.577869E-01</code>. Examples: <code>CAS0OPSRAP_20243350000_01D_01D_DCB.BIA.gz</code> (CAS daily multi-GNSS DSBs), <code>COD0OPSFIN_20243350000_01D_01D_OSB.BIA.gz</code> (CODE OSBs), and MGEX products with the <code>.BSX</code> extension.</li>
 <li><strong>IONEX auxiliary block</strong>: GIM files contain a <code>DIFFERENTIAL CODE BIASES</code> section with the satellite (and station) DCBs estimated together with the map.</li>
 </ul>
 <p><strong>Where to download.</strong> CDDIS <code>/archive/gnss/products/bias/YYYY/</code>, CODE (<code>ftp.aiub.unibe.ch/CODE/</code>), and the IONEX files themselves.</p>
@@ -585,367 +585,577 @@ PE11  …</code></pre>
 <li><div class="stage"><strong>TEC visualisation &amp; validation</strong><span>time series, IPP maps, comparison with the GIM and neighbouring stations</span></div><div class="inputs"><span class="badge badge-recommended">IONEX</span><span class="badge badge-optional">Kp / Dst</span></div></li>
 </ol>
 <p><strong>Not in the chain:</strong> CLK and ERP. Clocks cancel in the geometry-free combination, and SP3 orbits are already Earth-fixed.</p>
-<h2 id="practice">7. Practical implementation</h2>
-<p>The code below is a compact, readable implementation of the whole pipeline in Python, built on <strong>georinex</strong> (RINEX reading), <strong>numpy</strong>, <strong>pandas</strong> and <strong>matplotlib</strong>. It was tested end to end on RINEX 3.04 and 2.11 test files with a known ionosphere, known biases and an inserted cycle slip. The recovered VTEC matched the truth to within 0.1 TECU on average (0.2 TECU RMS), the cycle slip was detected, and the receiver DCB was recovered from a reference map to within 0.1 ns. For production work see the tools in §7.8.</p>
-<pre><code class="language-bash">pip install georinex numpy pandas scipy matplotlib ionex_reader</code></pre>
+<h2 id="practice">7. Practical implementation with rinexTEC</h2>
+<p>All code in this section is taken unchanged from <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank"><strong>rinexTEC</strong></a>, my open-source Python package that implements this whole pipeline for RINEX 2.x, 3.x and 4.x. Each excerpt links to the exact lines in the repository. rinexTEC ships with a test suite of 89 tests that runs offline on real data fixtures (RINEX 2.11, 3.04 and 4.00 files) and checks its estimators against synthetic truth (cycle slips, levelling, least-squares bias recovery, IONEX interpolation).</p>
+<pre><code class="language-bash">pip install -e .            # or: pip install -r requirements.txt
+pytest -q</code></pre>
 
 <h3>7.1 Identify and inspect RINEX files</h3>
-<p>First decode the filename (§2.3), then decompress and look at the header. Hatanaka-compressed files must be expanded with <code>CRX2RNX</code> (GSI) unless your reader handles <code>.crx</code> directly:</p>
-<pre><code class="language-bash">gunzip IISC00IND_R_20243350000_01D_30S_MO.crx.gz
-CRX2RNX IISC00IND_R_20243350000_01D_30S_MO.crx      # → IISC00IND_R_20243350000_01D_30S_MO.rnx
-head -n 40 IISC00IND_R_20243350000_01D_30S_MO.rnx
-grep "OBS TYPES" IISC00IND_R_20243350000_01D_30S_MO.rnx  # which signals were tracked?</code></pre>
-<p>The same check in Python, which works for RINEX 2, 3 and 4 observation files (plain or <code>.gz</code>):</p>
-<pre><code class="language-python">def read_rinex_header(path):
-    &quot;&quot;&quot;Return the key header records of a RINEX 2/3/4 observation file as a dict.&quot;&quot;&quot;
-    import gzip
-    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
-    hdr = {&quot;obs_types&quot;: {}}
-    sys_code = None
-    with opener(path, &quot;rt&quot;, errors=&quot;replace&quot;) as f:
-        for line in f:
-            label = line[60:80].strip()
-            if label == &quot;RINEX VERSION / TYPE&quot;:
-                hdr[&quot;version&quot;] = float(line[:9])
-                hdr[&quot;file_type&quot;] = line[20]          # O = observation, N = navigation, M = meteo
-                hdr[&quot;system&quot;] = line[40]             # G, R, E, C, J, I, S or M (mixed)
-            elif label == &quot;MARKER NAME&quot;:
-                hdr[&quot;marker&quot;] = line[:60].strip()
-            elif label == &quot;REC # / TYPE / VERS&quot;:
-                hdr[&quot;receiver&quot;] = line[20:40].strip()
-            elif label == &quot;ANT # / TYPE&quot;:
-                hdr[&quot;antenna&quot;] = line[20:40].strip()
-            elif label == &quot;APPROX POSITION XYZ&quot;:
-                hdr[&quot;xyz&quot;] = [float(v) for v in line[:42].split()]
-            elif label == &quot;INTERVAL&quot;:
-                hdr[&quot;interval&quot;] = float(line[:10])
-            elif label == &quot;TIME OF FIRST OBS&quot;:
-                hdr[&quot;first_obs&quot;] = line[:43].split() + [line[48:51].strip()]
-            elif label == &quot;SYS / # / OBS TYPES&quot;:           # RINEX 3.x / 4.x
-                if line[0] != &quot; &quot;:
-                    sys_code = line[0]
-                    hdr[&quot;obs_types&quot;][sys_code] = []
-                hdr[&quot;obs_types&quot;][sys_code] += line[7:60].split()
-            elif label == &quot;# / TYPES OF OBSERV&quot;:           # RINEX 2.x
-                hdr[&quot;obs_types&quot;].setdefault(&quot;all&quot;, []).extend(line[6:60].split())
-            elif label == &quot;END OF HEADER&quot;:
-                break
-    return hdr</code></pre>
-<p>Checklist: is the version what your reader supports? Does every system you need have two frequencies (e.g. GPS <code>C1C</code> + <code>C2W</code>, not only <code>C1C</code>)? Is <code>APPROX POSITION XYZ</code> non-zero? What is the interval (30 s is fine for TEC; 1 s is needed for scintillation)?</p>
+<p>rinexTEC reads plain, gzip, UNIX-compressed and Hatanaka files directly. Compressed files are expanded in memory with the <code>hatanaka</code> package, so there is no separate <code>CRX2RNX</code> step:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/rinex_obs.py#L35-L57" rel="noopener" target="_blank">rinexTEC / tec_calc/rinex_obs.py</a>, lines 35–57</figcaption><pre><code class="language-python">def _open_text(path):
+    path = Path(path)
+    if not path.exists():
+        raise RinexError(f&quot;file not found: {path}&quot;)
+    name = path.name.lower()
+    try:
+        is_hatanaka = &quot;.crx&quot; in name or name.endswith((&quot;d&quot;, &quot;d.gz&quot;, &quot;d.z&quot;)) and name[-4:-1].isdigit() \
+            or (len(name) &gt;= 3 and name.split(&quot;.&quot;)[-1][-1:] == &quot;d&quot; and name.split(&quot;.&quot;)[-1][:2].isdigit())
+        if is_hatanaka or name.endswith(&quot;.z&quot;):
+            import hatanaka  # handles .crx/.YYd and .Z/.gz/.bz2 compression
+            raw = hatanaka.decompress(path)
+        elif name.endswith(&quot;.gz&quot;):
+            with gzip.open(path, &quot;rb&quot;) as fh:
+                raw = fh.read()
+        else:
+            raw = path.read_bytes()
+    except RinexError:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise RinexError(f&quot;cannot read/decompress {path.name}: {e.__class__.__name__}: {e}&quot;) from e
+    if not raw.strip():
+        raise RinexError(f&quot;{path.name} is empty&quot;)
+    return raw.decode(&quot;ascii&quot;, &quot;replace&quot;).splitlines()</code></pre></figure>
+<p>The header parser reads exactly the records discussed in §2: version and file type, marker, approximate position, observation types (<code>SYS / # / OBS TYPES</code> for RINEX 3/4, <code>TYPES OF OBSERV</code> for RINEX 2), interval, first epoch and GLONASS channels:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/rinex_obs.py#L104-L138" rel="noopener" target="_blank">rinexTEC / tec_calc/rinex_obs.py</a>, lines 104–138</figcaption><pre><code class="language-python">def _parse_header(self, lines):
+    if not lines or &quot;RINEX VERSION / TYPE&quot; not in lines[0] and &quot;CRINEX&quot; not in lines[0]:
+        raise RinexError(f&quot;{self.path.name}: not a RINEX file (first line has no &#x27;RINEX VERSION / TYPE&#x27;)&quot;)
+    cur_sys = None
+    glo_buf = []
+    v2_types = []
+    v2_ntypes = 0
+    for i, ln in enumerate(lines):
+        label = ln[60:].strip()
+        if label == &quot;RINEX VERSION / TYPE&quot;:
+            try:
+                self.version = float(ln[:9])
+            except ValueError:
+                raise RinexError(f&quot;{self.path.name}: unreadable RINEX version &#x27;{ln[:9].strip()}&#x27;&quot;)
+            if not (2.0 &lt;= self.version &lt; 5.0):
+                raise RinexError(f&quot;{self.path.name}: unsupported RINEX version {self.version}&quot;)
+            if ln[20] not in &quot;Oo&quot;:
+                raise RinexError(f&quot;{self.path.name}: not an observation file (type &#x27;{ln[20]}&#x27;)&quot;)
+            self.file_sys = ln[40] if len(ln) &gt; 40 and ln[40].strip() else &quot;G&quot;
+        elif label == &quot;MARKER NAME&quot;:
+            self.marker = ln[:60].strip()
+        elif label == &quot;APPROX POSITION XYZ&quot;:
+            try:
+                self.approx_xyz = np.array([float(ln[0:14]), float(ln[14:28]), float(ln[28:42])])
+            except ValueError:
+                self.approx_xyz = None
+        elif label == &quot;SYS / # / OBS TYPES&quot;:
+            if ln[0] != &quot; &quot;:
+                cur_sys = ln[0]
+                self.obs_types[cur_sys] = []
+            self.obs_types[cur_sys] += ln[7:58].split()
+        elif label == &quot;# / TYPES OF OBSERV&quot;:
+            if ln[:6].strip():
+                v2_ntypes = int(ln[:6])
+            v2_types += ln[6:60].split()</code></pre></figure>
+<p>RINEX 2 observation types are mapped to RINEX 3 codes per system, so the rest of the code works with one naming scheme (§2.5):</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/rinex_obs.py#L16-L32" rel="noopener" target="_blank">rinexTEC / tec_calc/rinex_obs.py</a>, lines 16–32</figcaption><pre><code class="language-python"># RINEX 2 -&gt; RINEX 3 observable mapping (band 1 C/A, band 2 P(Y) for GPS like IGS practice)
+V2_TO_V3 = {
+    &quot;G&quot;: {&quot;C1&quot;: &quot;C1C&quot;, &quot;P1&quot;: &quot;C1W&quot;, &quot;L1&quot;: &quot;L1C&quot;, &quot;S1&quot;: &quot;S1C&quot;, &quot;D1&quot;: &quot;D1C&quot;,
+          &quot;P2&quot;: &quot;C2W&quot;, &quot;C2&quot;: &quot;C2L&quot;, &quot;L2&quot;: &quot;L2W&quot;, &quot;S2&quot;: &quot;S2W&quot;, &quot;D2&quot;: &quot;D2W&quot;,
+          &quot;C5&quot;: &quot;C5Q&quot;, &quot;L5&quot;: &quot;L5Q&quot;, &quot;S5&quot;: &quot;S5Q&quot;, &quot;D5&quot;: &quot;D5Q&quot;},
+    &quot;R&quot;: {&quot;C1&quot;: &quot;C1C&quot;, &quot;P1&quot;: &quot;C1P&quot;, &quot;L1&quot;: &quot;L1C&quot;, &quot;S1&quot;: &quot;S1C&quot;, &quot;D1&quot;: &quot;D1C&quot;,
+          &quot;C2&quot;: &quot;C2C&quot;, &quot;P2&quot;: &quot;C2P&quot;, &quot;L2&quot;: &quot;L2C&quot;, &quot;S2&quot;: &quot;S2C&quot;, &quot;D2&quot;: &quot;D2C&quot;},
+    &quot;E&quot;: {&quot;C1&quot;: &quot;C1X&quot;, &quot;L1&quot;: &quot;L1X&quot;, &quot;S1&quot;: &quot;S1X&quot;, &quot;D1&quot;: &quot;D1X&quot;, &quot;C5&quot;: &quot;C5X&quot;, &quot;L5&quot;: &quot;L5X&quot;, &quot;S5&quot;: &quot;S5X&quot;,
+          &quot;D5&quot;: &quot;D5X&quot;, &quot;C7&quot;: &quot;C7X&quot;, &quot;L7&quot;: &quot;L7X&quot;, &quot;S7&quot;: &quot;S7X&quot;, &quot;C8&quot;: &quot;C8X&quot;, &quot;L8&quot;: &quot;L8X&quot;, &quot;S8&quot;: &quot;S8X&quot;,
+          &quot;C6&quot;: &quot;C6X&quot;, &quot;L6&quot;: &quot;L6X&quot;, &quot;S6&quot;: &quot;S6X&quot;},
+    &quot;J&quot;: {&quot;C1&quot;: &quot;C1C&quot;, &quot;L1&quot;: &quot;L1C&quot;, &quot;S1&quot;: &quot;S1C&quot;, &quot;C2&quot;: &quot;C2X&quot;, &quot;L2&quot;: &quot;L2X&quot;, &quot;S2&quot;: &quot;S2X&quot;,
+          &quot;C5&quot;: &quot;C5X&quot;, &quot;L5&quot;: &quot;L5X&quot;, &quot;S5&quot;: &quot;S5X&quot;},
+    &quot;C&quot;: {&quot;C2&quot;: &quot;C2I&quot;, &quot;L2&quot;: &quot;L2I&quot;, &quot;S2&quot;: &quot;S2I&quot;, &quot;C1&quot;: &quot;C2I&quot;, &quot;L1&quot;: &quot;L2I&quot;, &quot;S1&quot;: &quot;S2I&quot;,
+          &quot;C7&quot;: &quot;C7I&quot;, &quot;L7&quot;: &quot;L7I&quot;, &quot;S7&quot;: &quot;S7I&quot;, &quot;C6&quot;: &quot;C6I&quot;, &quot;L6&quot;: &quot;L6I&quot;, &quot;S6&quot;: &quot;S6I&quot;},
+    &quot;S&quot;: {&quot;C1&quot;: &quot;C1C&quot;, &quot;L1&quot;: &quot;L1C&quot;, &quot;S1&quot;: &quot;S1C&quot;, &quot;C5&quot;: &quot;C5I&quot;, &quot;L5&quot;: &quot;L5I&quot;, &quot;S5&quot;: &quot;S5I&quot;},
+    &quot;I&quot;: {&quot;C5&quot;: &quot;C5A&quot;, &quot;L5&quot;: &quot;L5A&quot;, &quot;S5&quot;: &quot;S5A&quot;, &quot;C9&quot;: &quot;C9A&quot;, &quot;L9&quot;: &quot;L9A&quot;, &quot;S9&quot;: &quot;S9A&quot;},
+}</code></pre></figure>
+<p>Checklist before processing: does every system you need have two frequencies (e.g. GPS <code>C1C</code> + <code>C2W</code>, not only <code>C1C</code>)? Is <code>APPROX POSITION XYZ</code> non-zero? rinexTEC stops with a clear error if it is missing. What is the interval? 30 s is ideal for TEC; for 1 Hz data rinexTEC warns and points to its scintillation pipeline.</p>
 
 <h3>7.2 Extract dual-frequency observations</h3>
-<p>Constants, frequencies and the preferred signal pairs per constellation, then a loader that picks the first pair available in the file:</p>
-<pre><code class="language-python">import numpy as np
+<p>Constants and carrier frequencies by RINEX band number, plus the GLONASS FDMA frequencies:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/constants.py#L4-L21" rel="noopener" target="_blank">rinexTEC / tec_calc/constants.py</a>, lines 4–21</figcaption><pre><code class="language-python">C = 299_792_458.0                 # speed of light [m/s]
+OMEGA_E = 7.2921151467e-5         # Earth rotation rate (WGS-84 / IS-GPS) [rad/s]
+MU_GPS = 3.986005e14              # GPS / QZSS / NavIC gravitational constant [m^3/s^2]
+MU_GAL = 3.986004418e14           # Galileo
+RE_MEAN = 6371.0e3                # mean Earth radius for the thin-shell model [m]
+WGS84_A = 6378137.0
+WGS84_F = 1 / 298.257223563
+TECU = 1e16                       # electrons / m^2
+K_ION = 40.308193                 # 40.3 constant [m^3/s^2]
+GPS_EPOCH_LEAP = 18               # GPS - UTC [s] valid since 2017
 
-C = 299_792_458.0          # speed of light (m/s)
-K_ION = 40.3               # ionospheric constant (m^3 s^-2)
-TECU = 1e16                # 1 TECU = 1e16 electrons / m^2
-
-# Carrier frequency (Hz) by constellation and RINEX 3/4 band number
-FREQ = {
-    &quot;G&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1227.60e6, &quot;5&quot;: 1176.45e6},                     # GPS
-    &quot;E&quot;: {&quot;1&quot;: 1575.42e6, &quot;5&quot;: 1176.45e6, &quot;7&quot;: 1207.14e6, &quot;8&quot;: 1191.795e6,
-          &quot;6&quot;: 1278.75e6},                                                     # Galileo
-    &quot;C&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1561.098e6, &quot;5&quot;: 1176.45e6, &quot;7&quot;: 1207.14e6,
-          &quot;6&quot;: 1268.52e6},                                                     # BeiDou
-    &quot;J&quot;: {&quot;1&quot;: 1575.42e6, &quot;2&quot;: 1227.60e6, &quot;5&quot;: 1176.45e6, &quot;6&quot;: 1278.75e6},     # QZSS
-    &quot;I&quot;: {&quot;5&quot;: 1176.45e6, &quot;9&quot;: 2492.028e6},                                    # NavIC
-}
-
-def glonass_freq(band, k):
-    &quot;&quot;&quot;GLONASS FDMA frequency for channel number k (-7 … +6).&quot;&quot;&quot;
-    return {&quot;1&quot;: 1602.0e6 + k * 0.5625e6, &quot;2&quot;: 1246.0e6 + k * 0.4375e6}[band]
-
-# Preferred code pairs (first frequency, second frequency) for TEC, best first
-PAIRS = {
-    &quot;G&quot;: [(&quot;C1C&quot;, &quot;C2W&quot;), (&quot;C1W&quot;, &quot;C2W&quot;), (&quot;C1C&quot;, &quot;C2L&quot;), (&quot;C1C&quot;, &quot;C5Q&quot;),
-          (&quot;P1&quot;, &quot;P2&quot;), (&quot;C1&quot;, &quot;P2&quot;)],                                  # last two: RINEX 2 codes
-    &quot;R&quot;: [(&quot;C1C&quot;, &quot;C2P&quot;), (&quot;C1C&quot;, &quot;C2C&quot;), (&quot;C1P&quot;, &quot;C2P&quot;), (&quot;P1&quot;, &quot;P2&quot;), (&quot;C1&quot;, &quot;P2&quot;)],
-    &quot;E&quot;: [(&quot;C1C&quot;, &quot;C5Q&quot;), (&quot;C1X&quot;, &quot;C5X&quot;), (&quot;C1C&quot;, &quot;C7Q&quot;), (&quot;C1&quot;, &quot;C5&quot;)],
-    &quot;C&quot;: [(&quot;C2I&quot;, &quot;C6I&quot;), (&quot;C2I&quot;, &quot;C7I&quot;), (&quot;C1P&quot;, &quot;C5P&quot;)],
-    &quot;J&quot;: [(&quot;C1C&quot;, &quot;C2L&quot;), (&quot;C1C&quot;, &quot;C5Q&quot;), (&quot;C1X&quot;, &quot;C2X&quot;)],
-    &quot;I&quot;: [(&quot;C5A&quot;, &quot;C9A&quot;)],
-}
-
-def tecu_per_metre(f1, f2):
-    &quot;&quot;&quot;K = f1² f2² / (40.3 (f1² − f2²)), converted to TECU per metre of P2 − P1.&quot;&quot;&quot;
-    return f1**2 * f2**2 / (K_ION * (f1**2 - f2**2)) / TECU</code></pre>
-<pre><code class="language-python">import georinex as gr
-
-def load_pair(obs_file, system=&quot;G&quot;):
-    &quot;&quot;&quot;Load the best available dual-frequency code + phase pair for one constellation.&quot;&quot;&quot;
-    hdr = gr.rinexheader(obs_file)
-    available = set(hdr[&quot;fields&quot;][system]) if isinstance(hdr[&quot;fields&quot;], dict) else set(hdr[&quot;fields&quot;])
-    for c1, c2 in PAIRS[system]:
-        need = [c1, c2, &quot;L&quot; + c1[1:], &quot;L&quot; + c2[1:]]
-        if set(need) &lt;= available:
-            obs = gr.load(obs_file, use=system, meas=need)
-            return obs, (c1, c2)
-    raise ValueError(f&quot;No dual-frequency code/phase pair for system {system}: {sorted(available)}&quot;)</code></pre>
-
-<h3>7.3 Compute STEC, detect cycle slips and level</h3>
-<pre><code class="language-python">def raw_stec(obs, pair, sv, glo_k=None):
-    &quot;&quot;&quot;Code (P2−P1) and phase (L1−L2) STEC for one satellite, in TECU.&quot;&quot;&quot;
-    c1, c2 = pair
-    sys, b1, b2 = sv[0], c1[1], c2[1]
+F = {  # carrier frequencies [Hz] by system and RINEX band number
+    &quot;G&quot;: {1: 1575.42e6, 2: 1227.60e6, 5: 1176.45e6},
+    &quot;E&quot;: {1: 1575.42e6, 5: 1176.45e6, 7: 1207.14e6, 8: 1191.795e6, 6: 1278.75e6},
+    &quot;J&quot;: {1: 1575.42e6, 2: 1227.60e6, 5: 1176.45e6, 6: 1278.75e6},
+    &quot;I&quot;: {5: 1176.45e6, 9: 2492.028e6},
+    &quot;C&quot;: {2: 1561.098e6, 1: 1575.42e6, 5: 1176.45e6, 7: 1207.14e6, 6: 1268.52e6, 8: 1191.795e6},
+}</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/constants.py#L28-L30" rel="noopener" target="_blank">rinexTEC / tec_calc/constants.py</a>, lines 28–30</figcaption><pre><code class="language-python">def glonass_freq(band, k):
+    &quot;&quot;&quot;GLONASS FDMA frequency for channel number k.&quot;&quot;&quot;
+    return {1: 1602.0e6 + 0.5625e6 * k, 2: 1246.0e6 + 0.4375e6 * k}[band]</code></pre></figure>
+<p>The signal pairs per constellation, in order of preference (§4.7 explains why GPS <code>C1C/C2W</code> comes first), and the frequency factor <em>K</em> of §4.3:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/constants.py#L33-L45" rel="noopener" target="_blank">rinexTEC / tec_calc/constants.py</a>, lines 33–45</figcaption><pre><code class="language-python"># Dual-frequency observable pairs per constellation, in order of preference:
+# (code_a, phase_a, code_b, phase_b). Band numbers are the 2nd character.
+SIGNAL_PAIRS = {
+    # GPS: C1C-C2W matches the CODE P1-P2 / P1-C1 DCBs; L2C satellites are often
+    # logged only as C2X/C2L by modern receivers -&gt; separate receiver-bias group.
+    &quot;G&quot;: [(&quot;C1C&quot;, &quot;L1C&quot;, &quot;C2W&quot;, &quot;L2W&quot;), (&quot;C1C&quot;, &quot;L1C&quot;, &quot;C2X&quot;, &quot;L2X&quot;), (&quot;C1C&quot;, &quot;L1C&quot;, &quot;C2L&quot;, &quot;L2L&quot;)],
+    &quot;R&quot;: [(&quot;C1C&quot;, &quot;L1C&quot;, &quot;C2C&quot;, &quot;L2C&quot;), (&quot;C1P&quot;, &quot;L1P&quot;, &quot;C2P&quot;, &quot;L2P&quot;)],
+    &quot;E&quot;: [(&quot;C1X&quot;, &quot;L1X&quot;, &quot;C5X&quot;, &quot;L5X&quot;), (&quot;C1C&quot;, &quot;L1C&quot;, &quot;C5Q&quot;, &quot;L5Q&quot;)],
+    &quot;J&quot;: [(&quot;C1C&quot;, &quot;L1C&quot;, &quot;C5X&quot;, &quot;L5X&quot;), (&quot;C1C&quot;, &quot;L1C&quot;, &quot;C2X&quot;, &quot;L2X&quot;),
+          (&quot;C1L&quot;, &quot;L1L&quot;, &quot;C5Q&quot;, &quot;L5Q&quot;), (&quot;C1L&quot;, &quot;L1L&quot;, &quot;C2L&quot;, &quot;L2L&quot;), (&quot;C1X&quot;, &quot;L1X&quot;, &quot;C5X&quot;, &quot;L5X&quot;)],
+    &quot;I&quot;: [(&quot;C5A&quot;, &quot;L5A&quot;, &quot;C9A&quot;, &quot;L9A&quot;)],
+    &quot;C&quot;: [(&quot;C2I&quot;, &quot;L2I&quot;, &quot;C6I&quot;, &quot;L6I&quot;), (&quot;C2I&quot;, &quot;L2I&quot;, &quot;C7I&quot;, &quot;L7I&quot;), (&quot;C1P&quot;, &quot;L1P&quot;, &quot;C5P&quot;, &quot;L5P&quot;)],
+}</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/constants.py#L56-L65" rel="noopener" target="_blank">rinexTEC / tec_calc/constants.py</a>, lines 56–65</figcaption><pre><code class="language-python">def pair_frequencies(sys, pair, glo_k=None):
+    b1, b2 = int(pair[0][1]), int(pair[2][1])
     if sys == &quot;R&quot;:
-        f1, f2 = glonass_freq(b1, glo_k), glonass_freq(b2, glo_k)
-    else:
-        f1, f2 = FREQ[sys][b1], FREQ[sys][b2]
-    k = tecu_per_metre(f1, f2)
-    s = obs.sel(sv=sv)
-    P1, P2 = s[c1].values, s[c2].values                       # metres
-    L1 = s[&quot;L&quot; + c1[1:]].values * C / f1                       # cycles → metres
-    L2 = s[&quot;L&quot; + c2[1:]].values * C / f2
-    ok = np.isfinite(P1) &amp; np.isfinite(P2) &amp; np.isfinite(L1) &amp; np.isfinite(L2)
-    t = s.time.values[ok]
-    return t, k * (P2 - P1)[ok], k * (L1 - L2)[ok], (f1, f2, P1[ok], P2[ok], L1[ok], L2[ok])</code></pre>
-<pre><code class="language-python">def find_arcs(t, f1, f2, P1, P2, L1, L2, max_gap_s=90.0, gf_jump_m=0.15):
-    &quot;&quot;&quot;Split a satellite pass into continuous arcs using data gaps, the
-    Melbourne–Wübbena (MW) and the geometry-free (GF) phase combinations.&quot;&quot;&quot;
-    lam_wl = C / (f1 - f2)                                       # wide-lane wavelength
-    mw = ((f1 * L1 - f2 * L2) / (f1 - f2) - (f1 * P1 + f2 * P2) / (f1 + f2)) / lam_wl  # cycles
-    gf = L1 - L2                                                  # metres
-    tsec = (t - t[0]) / np.timedelta64(1, &quot;s&quot;)
-    arc = np.zeros(len(t), dtype=int)
-    a, n, mean, m2 = 0, 1, mw[0], 0.0
-    for i in range(1, len(t)):
-        sigma = np.sqrt(m2 / n) if n &gt; 1 else 0.5
-        slip = (tsec[i] - tsec[i - 1] &gt; max_gap_s
-                or abs(mw[i] - mean) &gt; max(4 * sigma, 1.0)      # MW jump (≥ 1 wide-lane cycle)
-                or abs(gf[i] - gf[i - 1]) &gt; gf_jump_m)          # GF jump
-        if slip:
-            a, n, mean, m2 = a + 1, 1, mw[i], 0.0
-        else:                                                   # Welford running mean / variance
-            n += 1
-            d = mw[i] - mean
-            mean += d / n
-            m2 += d * (mw[i] - mean)
-        arc[i] = a
-    return arc</code></pre>
-<pre><code class="language-python">def level_arcs(stec_code, stec_phase, arc, elev_deg, min_elev=15.0, min_points=20):
-    &quot;&quot;&quot;Code-carrier levelling: shift each phase arc onto the code by an
-    elevation-weighted mean offset. Returns NaN for arcs that are too short.&quot;&quot;&quot;
-    out = np.full_like(stec_phase, np.nan)
-    for a in np.unique(arc):
-        m = (arc == a) &amp; (elev_deg &gt;= min_elev)
-        if m.sum() &lt; min_points:
+        return glonass_freq(b1, glo_k), glonass_freq(b2, glo_k)
+    return F[sys][b1], F[sys][b2]
+
+
+def k_factor(f1, f2):
+    &quot;&quot;&quot;TECU per metre of geometry-free combination (P2-P1 or L1-L2).&quot;&quot;&quot;
+    return f1**2 * f2**2 / (K_ION * (f1**2 - f2**2)) / TECU</code></pre></figure>
+
+<h3>7.3 STEC, cycle slips and levelling for every satellite</h3>
+<p>The heart of the pipeline loops over satellites. For each one it chooses the first signal pair with enough dual-frequency data, converts phase to metres, rejects implausible values, computes the satellite position and elevation, splits the pass into arcs, forms code and phase STEC and levels them:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/pipeline.py#L94-L129" rel="noopener" target="_blank">rinexTEC / tec_calc/pipeline.py</a>, lines 94–129</figcaption><pre><code class="language-python">for prn in prns:
+      # per-satellite choice: first pair with enough dual-frequency data
+      pair = None
+      for p in pairs:
+          ok = np.isfinite(obs.data[s][p[2]][:, prn]) &amp; np.isfinite(obs.data[s][p[0]][:, prn])
+          if ok.sum() &gt;= 60:
+              pair = p
+              break
+      if pair is None:
+          continue
+      c1, l1, c2, l2 = pair
+      sat = f&quot;{s}{prn:02d}&quot;
+      k_glo = glo_k.get(prn) if s == &quot;R&quot; else None
+      if s == &quot;R&quot; and k_glo is None:
+          continue
+      f1, f2 = pair_frequencies(s, pair, k_glo)
+      P1, P2 = obs.data[s][c1][:, prn], obs.data[s][c2][:, prn]
+      L1m, L2m = obs.data[s][l1][:, prn] * C / f1, obs.data[s][l2][:, prn] * C / f2
+      lli = obs.lli[s][l1][:, prn] | obs.lli[s][l2][:, prn]
+      valid = np.isfinite(P1) &amp; np.isfinite(P2) &amp; np.isfinite(L1m) &amp; np.isfinite(L2m)
+      valid &amp;= (P1 &gt; 1.5e7) &amp; (P1 &lt; 5e7) &amp; (np.abs(P2 - P1) &lt; 200)
+      if valid.sum() &lt; 30:
+          continue
+      xs = orb.position(s, prn, t, P1, rx)
+      if not np.isfinite(xs[:, 0]).any():
+          no_orbit.append(sat)
+          continue
+      az, el, _ = azel(rx, lat0, lon0, xs)
+      valid &amp;= np.isfinite(el) &amp; (el &gt;= np.radians(el_mask))
+      if valid.sum() &lt; 30:
+          continue
+      arc, outl = detect_arcs(t, P1, P2, L1m, L2m, lli, f1, f2, valid)
+      K = k_factor(f1, f2)
+      stec_p = K * (P2 - P1)
+      stec_l = K * (L1m - L2m)
+      lev, lev_sig = level_arcs(stec_p, stec_l, el, arc, outl)</code></pre></figure>
+<p>Arc definition and cycle-slip detection use the Melbourne–Wübbena test with a recursive mean and standard deviation, and a geometry-free test against a quadratic prediction from the last 10 epochs. A jump is accepted as a slip only if the <em>next</em> epoch confirms it; otherwise the single epoch is flagged as an outlier. Data gaps and the LLI flag also start a new arc, and arcs shorter than 30 points are rejected:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/tec.py#L7-L76" rel="noopener" target="_blank">rinexTEC / tec_calc/tec.py</a>, lines 7–76</figcaption><pre><code class="language-python">def detect_arcs(t, P1, P2, L1m, L2m, lli, f1, f2, valid,
+                max_gap=300.0, min_arc_pts=30, mw_k=4.0, mw_floor=0.6,
+                gf_floor=0.05, gf_k=6.0, gf_win=10):
+    &quot;&quot;&quot;Return integer arc id per epoch (-1 = rejected) and per-epoch outlier mask.
+
+    Arc breaks: data gap &gt; max_gap, LLI bit 0, Melbourne-Wubbena jump, geometry-free jump.
+    MW  : wide-lane ambiguity N_wl with recursive mean / std (Blewitt 1990).
+    GF  : L4 = L1-L2 [m] compared to a quadratic prediction from the last gf_win points.
+    &quot;&quot;&quot;
+    lam_wl = C / (f1 - f2)
+    mw = ((f1 * L1m - f2 * L2m) / (f1 - f2) - (f1 * P1 + f2 * P2) / (f1 + f2)) / lam_wl
+    gf = L1m - L2m
+    n = len(t)
+    arc = np.full(n, -1, int)
+    outlier = np.zeros(n, bool)
+    cur, aid = [], 0
+    m_mean = m_var = 0.0
+    last_t = -1e9
+
+    def close(cur):
+        nonlocal aid
+        if len(cur) &gt;= min_arc_pts:
+            arc[cur] = aid
+            aid += 1
+        return []
+
+    idx = np.where(valid)[0]
+    for jj, k in enumerate(idx):
+        new = False
+        if not cur or t[k] - last_t &gt; max_gap or (lli[k] &amp; 1):
+            new = True
+        else:
+            # --- Melbourne-Wubbena test (confirmed by next epoch to separate slip/outlier)
+            npts = len(cur)
+            sig = max(np.sqrt(m_var), mw_floor)
+            if abs(mw[k] - m_mean) &gt; mw_k * sig:
+                nxt = idx[jj + 1] if jj + 1 &lt; len(idx) else None
+                if nxt is not None and abs(mw[nxt] - m_mean) &gt; mw_k * sig and t[nxt] - t[k] &lt;= max_gap:
+                    new = True
+                else:
+                    outlier[k] = True
+                    continue
+            # --- geometry-free test
+            if not new and npts &gt;= 4:
+                w = cur[-gf_win:]
+                tt = t[w] - t[k]
+                deg = 2 if len(w) &gt;= 6 else 1
+                c = np.polyfit(tt, gf[w], deg)
+                res = gf[w] - np.polyval(c, tt)
+                thr = max(gf_floor, gf_k * np.std(res)) * (1 + (t[k] - last_t) / 300.0)
+                if abs(gf[k] - c[-1]) &gt; thr:
+                    nxt = idx[jj + 1] if jj + 1 &lt; len(idx) else None
+                    pred_n = np.polyval(c, t[nxt] - t[k]) if nxt is not None else 0
+                    if nxt is not None and abs(gf[nxt] - pred_n) &gt; thr and t[nxt] - t[k] &lt;= max_gap:
+                        new = True
+                    else:
+                        outlier[k] = True
+                        continue
+        if new:
+            cur = close(cur)
+            m_mean, m_var = mw[k], 0.0
+        else:
+            npts = len(cur)
+            d = mw[k] - m_mean
+            m_mean += d / (npts + 1)
+            m_var = (m_var * npts + d * (mw[k] - m_mean)) / (npts + 1)
+        cur.append(k)
+        last_t = t[k]
+    close(cur)
+    return arc, outlier</code></pre></figure>
+<p>Levelling uses the sin²(e)-weighted mean of code minus phase over each arc (elevation ≥ 10°), made robust by iterative 3σ rejection, and returns a levelling uncertainty per arc:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/tec.py#L79-L101" rel="noopener" target="_blank">rinexTEC / tec_calc/tec.py</a>, lines 79–101</figcaption><pre><code class="language-python">def level_arcs(stec_p, stec_l, el, arc, outlier, n_sigma=3.0, min_el=np.radians(10)):
+    &quot;&quot;&quot;Carrier-to-code leveling: per arc add the elevation-weighted robust mean of
+    (STEC_code - STEC_phase). Returns leveled STEC and per-arc leveling sigma.&quot;&quot;&quot;
+    out = np.full_like(stec_l, np.nan)
+    sig = np.full_like(stec_l, np.nan)
+    for a in np.unique(arc[arc &gt;= 0]):
+        m = (arc == a) &amp; ~outlier
+        d = stec_p[m] - stec_l[m]
+        w = np.sin(el[m]) ** 2
+        use = np.isfinite(d) &amp; (el[m] &gt;= min_el)
+        if use.sum() &lt; 10:
             continue
-        w = np.sin(np.radians(elev_deg[m])) ** 2
-        offset = np.sum(w * (stec_code[m] - stec_phase[m])) / np.sum(w)
-        sel = arc == a
-        out[sel] = stec_phase[sel] + offset
-    return out</code></pre>
+        for _ in range(5):
+            mu = np.sum(w[use] * d[use]) / np.sum(w[use])
+            r = d - mu
+            s = np.sqrt(np.sum(w[use] * r[use] ** 2) / np.sum(w[use]))
+            new = use &amp; (np.abs(r) &lt; n_sigma * max(s, 0.5))
+            if new.sum() == use.sum() or new.sum() &lt; 10:
+                break
+            use = new
+        out[m] = stec_l[m] + mu
+        sig[m] = s / np.sqrt(max(use.sum() / 20.0, 1.0))   # ~20 epochs (10 min) correlation
+    return out, sig</code></pre></figure>
 
-<h3>7.4 Use SP3 orbits: satellite position, elevation, azimuth and IPP</h3>
-<pre><code class="language-python">import gzip
-from datetime import datetime
-
-def read_sp3(path):
-    &quot;&quot;&quot;Minimal SP3-c/d reader → (epochs as datetime64[s], {sat: array (n, 3) in metres}).&quot;&quot;&quot;
-    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
-    epochs, pos = [], {}
-    with opener(path, &quot;rt&quot;) as f:
-        for line in f:
-            if line.startswith(&quot;*  &quot;):
-                y, mo, d, h, mi = map(int, line[3:31].split()[:5])
-                s = float(line[3:31].split()[5])
-                epochs.append(np.datetime64(datetime(y, mo, d, h, mi, int(s))))
-            elif line.startswith(&quot;P&quot;):
-                sat = line[1:4].replace(&quot; &quot;, &quot;0&quot;)
-                xyz = [float(line[4:18]), float(line[18:32]), float(line[32:46])]
-                if abs(xyz[0]) &lt; 1e-9 and abs(xyz[1]) &lt; 1e-9:            # 0.000000 = missing
-                    xyz = [np.nan] * 3
-                pos.setdefault(sat, []).append(np.array(xyz) * 1000.0)        # km → m
-    return np.array(epochs), {k: np.vstack(v) for k, v in pos.items()}
-
-def interp_sp3(epochs, xyz, t, order=10):
-    &quot;&quot;&quot;Lagrange interpolation of SP3 positions at times t (datetime64).&quot;&quot;&quot;
-    te = (epochs - epochs[0]) / np.timedelta64(1, &quot;s&quot;)
-    tq = (np.atleast_1d(t) - epochs[0]) / np.timedelta64(1, &quot;s&quot;)
-    out = np.full((len(tq), 3), np.nan)
-    half = (order + 1) // 2
-    for i, x in enumerate(tq):
-        j = np.searchsorted(te, x)
-        lo = min(max(j - half, 0), len(te) - (order + 1))
-        idx = np.arange(lo, lo + order + 1)
-        tn = te[idx]
-        L = np.ones(len(idx))
-        for a in range(len(idx)):
-            for b in range(len(idx)):
-                if a != b:
-                    L[a] *= (x - tn[b]) / (tn[a] - tn[b])
-        out[i] = L @ xyz[idx]
-    return out</code></pre>
-<pre><code class="language-python">WGS84_A, WGS84_F = 6378137.0, 1 / 298.257223563
-R_EARTH, H_SHELL = 6371e3, 450e3          # mean Earth radius, IGS shell height (m)
-
-def ecef_to_geodetic(x, y, z):
-    &quot;&quot;&quot;ECEF (m) → geodetic latitude, longitude (rad) and height (m).&quot;&quot;&quot;
-    e2 = WGS84_F * (2 - WGS84_F)
-    lon = np.arctan2(y, x)
-    p = np.hypot(x, y)
-    lat = np.arctan2(z, p * (1 - e2))
-    for _ in range(5):
-        N = WGS84_A / np.sqrt(1 - e2 * np.sin(lat) ** 2)
-        h = p / np.cos(lat) - N
-        lat = np.arctan2(z, p * (1 - e2 * N / (N + h)))
-    return lat, lon, h
-
-def elev_azim(rx_xyz, sat_xyz):
-    &quot;&quot;&quot;Elevation and azimuth (degrees) of satellites seen from a receiver.&quot;&quot;&quot;
-    lat, lon, _ = ecef_to_geodetic(*rx_xyz)
-    d = sat_xyz - np.asarray(rx_xyz)
-    sl, cl, so, co = np.sin(lat), np.cos(lat), np.sin(lon), np.cos(lon)
-    e = -so * d[:, 0] + co * d[:, 1]
-    n = -sl * co * d[:, 0] - sl * so * d[:, 1] + cl * d[:, 2]
-    u = cl * co * d[:, 0] + cl * so * d[:, 1] + sl * d[:, 2]
-    elev = np.degrees(np.arctan2(u, np.hypot(e, n)))
-    azim = np.degrees(np.arctan2(e, n)) % 360
-    return elev, azim
-
-def slm_mapping(elev_deg, H=H_SHELL, R=R_EARTH):
-    &quot;&quot;&quot;Single-layer mapping function M = 1 / cos z&#x27; (VTEC = STEC / M).&quot;&quot;&quot;
-    z = np.radians(90.0 - elev_deg)
-    zp = np.arcsin(R / (R + H) * np.sin(z))
-    return 1.0 / np.cos(zp), zp
-
-def ipp(rx_lat, rx_lon, elev_deg, azim_deg, H=H_SHELL, R=R_EARTH):
-    &quot;&quot;&quot;Ionospheric pierce point latitude/longitude (degrees).&quot;&quot;&quot;
-    e, A = np.radians(elev_deg), np.radians(azim_deg)
-    _, zp = slm_mapping(elev_deg, H, R)
-    psi = np.pi / 2 - e - zp                                  # Earth-central angle
-    lat = np.arcsin(np.sin(rx_lat) * np.cos(psi) + np.cos(rx_lat) * np.sin(psi) * np.cos(A))
-    lon = rx_lon + np.arcsin(np.sin(psi) * np.sin(A) / np.cos(lat))
-    return np.degrees(lat), np.degrees(lon)</code></pre>
-<p>If you only have broadcast navigation files, compute positions with the ICD algorithms (GPS IS-GPS-200 §20.3.3.4.3, and similar for the others) or a library. The accuracy is more than sufficient for TEC.</p>
-
-<h3>7.5 Use DCB products and compute VTEC</h3>
-<pre><code class="language-python">def read_code_dcb(path):
-    &quot;&quot;&quot;CODE monthly P1-P2 file (e.g. P1P22411.DCB) → {&#x27;G01&#x27;: ns, ..., &#x27;ALGO&#x27;: ns}.&quot;&quot;&quot;
+<h3>7.4 Satellite positions (SP3), elevation, azimuth and IPP</h3>
+<p>rinexTEC prefers SP3 precise orbits from any analysis centre, falling back to broadcast ephemerides. The SP3 reader converts each file's time system to GPS time and kilometres to metres:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/sp3.py#L23-L57" rel="noopener" target="_blank">rinexTEC / tec_calc/sp3.py</a>, lines 23–57</figcaption><pre><code class="language-python">def read_sp3(paths, t0):
+    &quot;&quot;&quot;Read and concatenate SP3 files. Returns {sat: (t[s since t0, GPS time], xyz[m])}.&quot;&quot;&quot;
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
     out = {}
-    with open(path) as f:
-        for line in f:
-            p = line.split()
-            if len(p) &gt;= 3 and len(p[0]) == 3 and p[0][0] in &quot;GR&quot; and p[0][1:].isdigit():
-                out[p[0]] = float(p[-2])                       # &quot;G01   -4.958   0.009&quot;
-            elif len(p) &gt;= 4 and p[0] in (&quot;G&quot;, &quot;R&quot;) and len(p[1]) == 4:
-                out[p[1].upper()] = float(p[-2])               # &quot;G    ALGO 40104M002   -1.234   0.012&quot;
-    return out
-
-def read_bsx_dsb(path, obs1, obs2, station=None):
-    &quot;&quot;&quot;Differential signal biases OBS1−OBS2 (ns) from a Bias-SINEX 1.00 file.
-    Fields: BIAS SVN PRN [STATION] OBS1 OBS2 BIAS_START BIAS_END UNIT VALUE STD.
-    Parsed around the two YYYY:DDD:SSSSS time stamps, so column spacing does not matter.&quot;&quot;&quot;
-    import re
-    is_sat = re.compile(r&quot;[GRECJIS]\d{2,3}$&quot;)                   # SVN (G063) or PRN (G01)
-    sat, rx = {}, None
-    opener = gzip.open if str(path).endswith(&quot;.gz&quot;) else open
-    with opener(path, &quot;rt&quot;) as f:
-        for line in f:
-            if not line.startswith(&quot; DSB&quot;):
-                continue
-            p = line.split()
-            t = next(i for i, x in enumerate(p) if re.fullmatch(r&quot;\d{4}:\d{3}:\d{5}&quot;, x))
-            if (p[t - 2], p[t - 1]) != (obs1, obs2):
-                continue
-            value = float(p[t + 3])                               # after start, end, unit
-            ids = p[1:t - 2]                                      # SVN, PRN and/or station
-            prn = next((x for x in ids if re.fullmatch(r&quot;[GRECJIS]\d{2}&quot;, x)), None)
-            site = next((x for x in ids if not is_sat.match(x) and len(x) &gt; 1), None)
-            if site is None and prn:
-                sat[prn] = value                                  # satellite bias
-            elif station and site and prn is None and site.upper().startswith(station.upper()):
-                rx = value                                        # receiver bias
-    return sat, rx</code></pre>
-<pre><code class="language-python">def calibrated_vtec(stec_lev, k, dcb_sat_ns, dcb_rx_ns, elev_deg):
-    &quot;&quot;&quot;Apply satellite + receiver DCB (ns, OBS1−OBS2 convention) and map to vertical.&quot;&quot;&quot;
-    bias_tecu = k * C * 1e-9 * (dcb_sat_ns + dcb_rx_ns)    # 1 ns ≈ 2.85 TECU for GPS L1/L2
-    stec = stec_lev + bias_tecu
-    M, _ = slm_mapping(elev_deg)
-    return stec, stec / M</code></pre>
-<p>For a non-IGS receiver, estimate the receiver DCB, for example against a GIM (§4.7). Use high elevations and a whole day of data:</p>
-<pre><code class="language-python">def receiver_dcb_from_gim(stec_sat_corrected, elev_deg, vtec_gim_at_ipp, k, min_elev=30.0):
-    &quot;&quot;&quot;Estimate the receiver DCB (ns) by comparing satellite-DCB-corrected STEC
-    with a GIM: STEC_obs + k·c·DCB_rx ≈ M · VTEC_GIM.&quot;&quot;&quot;
-    M, _ = slm_mapping(elev_deg)
-    m = (elev_deg &gt;= min_elev) &amp; np.isfinite(stec_sat_corrected) &amp; np.isfinite(vtec_gim_at_ipp)
-    resid = M[m] * vtec_gim_at_ipp[m] - stec_sat_corrected[m]          # TECU
-    return np.median(resid) / (k * C * 1e-9)</code></pre>
-
-<h3>7.6 Put it together</h3>
-<pre><code class="language-python">def process_station(obs_file, sp3_file, sat_dcb, rx_dcb_ns=0.0, system=&quot;G&quot;, elev_mask=20.0):
-    &quot;&quot;&quot;RINEX obs + SP3 + DCBs → table of calibrated STEC/VTEC with IPP positions.
-    sat_dcb: {sv: ns} and rx_dcb_ns must be for the SAME signal pair that is used (OBS1−OBS2).&quot;&quot;&quot;
-    import pandas as pd
-    hdr = read_rinex_header(obs_file)
-    rx = np.array(hdr[&quot;xyz&quot;])
-    lat, lon, _ = ecef_to_geodetic(*rx)
-    sp3_t, sp3_xyz = read_sp3(sp3_file)
-    obs, pair = load_pair(obs_file, system)
-    print(&quot;using signal pair&quot;, pair)
-    rows = []
-    for sv in obs.sv.values:
-        if sv not in sp3_xyz or sv not in sat_dcb:
-            continue                                            # no orbit or no satellite DCB
-        t, sc, sl, (f1, f2, P1, P2, L1, L2) = raw_stec(obs, pair, sv)
-        if len(t) &lt; 20:
+    for p in paths:
+        lines = read_lines(p)
+        if not lines or lines[0][:2] not in (&quot;#a&quot;, &quot;#b&quot;, &quot;#c&quot;, &quot;#d&quot;):
+            raise ValueError(f&quot;{Path(p).name}: not an SP3 file&quot;)
+        ts = &quot;GPS&quot;
+        for ln in lines[:30]:
+            if ln.startswith(&quot;%c&quot;) and ln[9:12].strip():
+                ts = ln[9:12].strip().upper()
+                break
+        tcur = None
+        for ln in lines:
+            if ln.startswith(&quot;* &quot;):
+                v = ln[3:].split()
+                ep = dt.datetime(int(v[0]), int(v[1]), int(v[2]), int(v[3]), int(v[4]))
+                off = gps_minus_utc(ep) if ts == &quot;UTC&quot; else _TS_TO_GPS.get(ts, 0.0)
+                tcur = (ep - t0).total_seconds() + float(v[5]) + off
+            elif ln.startswith(&quot;P&quot;) and tcur is not None and len(ln) &gt;= 46:
+                sat = ln[1:4].replace(&quot; &quot;, &quot;0&quot;)
+                try:
+                    x, y, z = float(ln[4:18]), float(ln[18:32]), float(ln[32:46])
+                except ValueError:
+                    continue
+                if abs(x) &lt; 1e-6 or abs(x) &gt; 999999 or abs(y) &gt; 999999:
+                    continue                                      # missing / bad position
+                out.setdefault(sat, {})[tcur] = (x * 1e3, y * 1e3, z * 1e3)
+    res = {}
+    for sat, d in out.items():
+        tt = np.array(sorted(d))
+        res[sat] = (tt, np.array([d[t] for t in tt]))
+    return res</code></pre></figure>
+<p>Positions are interpolated with a sliding 10th-order Lagrange polynomial that refuses to interpolate across data gaps:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/sp3.py#L72-L94" rel="noopener" target="_blank">rinexTEC / tec_calc/sp3.py</a>, lines 72–94</figcaption><pre><code class="language-python">def lagrange_interp(tt, xyz, t, order=10):
+    &quot;&quot;&quot;Interpolate tabulated positions xyz(tt) at times t with a sliding Lagrange polynomial.&quot;&quot;&quot;
+    t = np.atleast_1d(t)
+    out = np.full((t.size, 3), np.nan)
+    n = min(order + 1, tt.size)
+    if n &lt; 4:
+        return out
+    step = np.median(np.diff(tt))
+    for i, ti in enumerate(t):
+        j = np.searchsorted(tt, ti)
+        a = max(0, min(j - n // 2, tt.size - n))
+        ts = tt[a:a + n]
+        if ts.size &lt; n or ti &lt; ts[0] - 1 or ti &gt; ts[-1] + 1:
             continue
-        el, az = elev_azim(rx, interp_sp3(sp3_t, sp3_xyz[sv], t))
-        arc = find_arcs(t, f1, f2, P1, P2, L1, L2)
-        lev = level_arcs(sc, sl, arc, el)
-        k = tecu_per_metre(f1, f2)
-        stec, vtec = calibrated_vtec(lev, k, sat_dcb[sv], rx_dcb_ns, el)
-        ilat, ilon = ipp(lat, lon, el, az)
-        rows.append(pd.DataFrame({&quot;time&quot;: t, &quot;sv&quot;: sv, &quot;elev&quot;: el, &quot;azim&quot;: az, &quot;arc&quot;: arc,
-                                  &quot;stec&quot;: stec, &quot;vtec&quot;: vtec, &quot;ipp_lat&quot;: ilat, &quot;ipp_lon&quot;: ilon}))
-    df = pd.concat(rows, ignore_index=True)
-    return df[(df.elev &gt;= elev_mask) &amp; df.vtec.notna()]</code></pre>
-<p>Choose satellite and receiver DCBs that match the signal pair (watch the P1−C1 sign):</p>
-<pre><code class="language-python"># Satellite DCBs for the GPS C1C/C2W pair, two ways (both in ns, OBS1−OBS2 convention):
-# (a) CODE monthly files. CODE &quot;P1−C1&quot; is C1W − C1C, so DSB(C1C−C2W) = (P1−P2) − (P1−C1)
-p1p2 = read_code_dcb(&quot;P1P22411.DCB&quot;)
-p1c1 = read_code_dcb(&quot;P1C12411.DCB&quot;)
-sat_dcb = {sv: p1p2[sv] - p1c1.get(sv, 0.0) for sv in p1p2 if sv.startswith(&quot;G&quot;)}
-rx_dcb = p1p2.get(&quot;IISC&quot;, 0.0) - p1c1.get(&quot;IISC&quot;, 0.0)  # only for IGS stations; else estimate it
-# (b) Bias-SINEX differential signal biases for exactly this pair
-# sat_dcb, rx_dcb = read_bsx_dsb(&quot;CAS0OPSRAP_20243350000_01D_01D_DCB.BIA.gz&quot;, &quot;C1C&quot;, &quot;C2W&quot;, station=&quot;IISC&quot;)
+        if np.max(np.diff(ts)) &gt; 1.5 * step:                  # reject windows spanning data gaps
+            continue
+        L = np.ones(n)
+        for k in range(n):
+            for m in range(n):
+                if m != k:
+                    L[k] *= (ti - ts[m]) / (ts[k] - ts[m])
+        out[i] = L @ xyz[a:a + n]
+    return out</code></pre></figure>
+<p>Azimuth and elevation (§4.8), the pierce point and the single-layer and modified single-layer mapping functions (§4.9):</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/geometry.py#L20-L47" rel="noopener" target="_blank">rinexTEC / tec_calc/geometry.py</a>, lines 20–47</figcaption><pre><code class="language-python">def azel(rx, lat, lon, sat):
+    &quot;&quot;&quot;Azimuth / elevation [rad] of satellites (N,3) seen from receiver rx.&quot;&quot;&quot;
+    d = sat - rx
+    sl, cl, sp, cp = np.sin(lon), np.cos(lon), np.sin(lat), np.cos(lat)
+    e = -sl * d[:, 0] + cl * d[:, 1]
+    n = -sp * cl * d[:, 0] - sp * sl * d[:, 1] + cp * d[:, 2]
+    u = cp * cl * d[:, 0] + cp * sl * d[:, 1] + sp * d[:, 2]
+    return np.arctan2(e, n) % (2 * np.pi), np.arctan2(u, np.hypot(e, n)), np.linalg.norm(d, axis=1)
 
-df = process_station(&quot;IISC00IND_R_20243350000_01D_30S_MO.rnx&quot;,
-                     &quot;IGS0OPSFIN_20243350000_01D_15M_ORB.SP3&quot;, sat_dcb, rx_dcb or 0.0)
-df.to_csv(&quot;IISC_2024335_vtec.csv&quot;, index=False)</code></pre>
 
-<h3>7.7 Generate TEC plots and maps, and validate</h3>
-<pre><code class="language-python">import matplotlib.pyplot as plt
+def ipp(lat, lon, az, el, H=350e3, Re=RE_MEAN):
+    &quot;&quot;&quot;Ionospheric pierce point (lat, lon [rad]) on a thin shell at height H.&quot;&quot;&quot;
+    psi = np.pi / 2 - el - np.arcsin(Re / (Re + H) * np.cos(el))
+    lat_i = np.arcsin(np.sin(lat) * np.cos(psi) + np.cos(lat) * np.sin(psi) * np.cos(az))
+    lon_i = lon + np.arctan2(np.sin(psi) * np.sin(az) * np.cos(lat),
+                             np.cos(psi) - np.sin(lat) * np.sin(lat_i))
+    return lat_i, (lon_i + np.pi) % (2 * np.pi) - np.pi
 
-def plot_vtec(df, title=&quot;VTEC&quot;):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.5))
-    for sv, g in df.groupby(&quot;sv&quot;):                               # time series, one colour per satellite
-        ax1.plot(g.time, g.vtec, &quot;.&quot;, ms=2, label=sv)
-    ax1.set(xlabel=&quot;Time (GPS)&quot;, ylabel=&quot;VTEC (TECU)&quot;, title=title)
-    ax1.legend(ncol=4, fontsize=7, markerscale=4)
-    sc = ax2.scatter(df.ipp_lon, df.ipp_lat, c=df.vtec, s=4, cmap=&quot;viridis&quot;)  # IPP map
-    ax2.set(xlabel=&quot;IPP longitude (°)&quot;, ylabel=&quot;IPP latitude (°)&quot;, title=&quot;VTEC at pierce points&quot;)
-    fig.colorbar(sc, ax=ax2, label=&quot;VTEC (TECU)&quot;)
-    fig.tight_layout()
-    return fig</code></pre>
-<p>Validate against a global ionosphere map at the same IPPs with <a href="https://github.com/bbrawar/ionex_reader" rel="noopener" target="_blank"><code>ionex_reader</code></a>. Expect agreement to within a few TECU at mid-latitudes, and larger differences near the equatorial anomaly, where GIMs are smoother than reality.</p>
-<pre><code class="language-python">from ionex_reader import read_ionex
 
-def gim_at_ipp(ionex_file, df):
-    &quot;&quot;&quot;Interpolate a global ionosphere map (IONEX) to every IPP and time in df.&quot;&quot;&quot;
-    ds = read_ionex(ionex_file).sortby(&quot;latitude&quot;)
-    import xarray as xr
-    pts = dict(time=xr.DataArray(df.time.values, dims=&quot;obs&quot;),
-               latitude=xr.DataArray(df.ipp_lat.values, dims=&quot;obs&quot;),
-               longitude=xr.DataArray(df.ipp_lon.values, dims=&quot;obs&quot;))
-    return ds.tec.interp(**pts).values                       # TECU
+def mapping_slm(el, H=350e3, Re=RE_MEAN):
+    &quot;&quot;&quot;Single-layer-model obliquity factor STEC/VTEC.&quot;&quot;&quot;
+    return 1.0 / np.sqrt(1 - (Re / (Re + H) * np.cos(el)) ** 2)
 
-# df[&quot;vtec_gim&quot;] = gim_at_ipp(&quot;COD0OPSFIN_20243350000_01D_01H_GIM.INX.gz&quot;, df)
-# print(&quot;bias vs GIM:&quot;, (df.vtec - df.vtec_gim).mean(), &quot;TECU,  RMS:&quot;, (df.vtec - df.vtec_gim).std())</code></pre>
-<p><strong>What good results look like:</strong> different satellites agree with each other at the same time (to within a few TECU after mapping); VTEC is smooth, with a daytime maximum around 13–15 LT and a minimum before sunrise; night-time values are positive; and the bias against the GIM is small and constant through the day. A daily curve shifted up or down as a whole points to a receiver-DCB error. Satellite-specific offsets point to satellite DCBs or a wrong PRN mapping.</p>
 
-<h3>7.8 Ready-made tools and libraries</h3>
+def mapping_mslm(el, H=506.7e3, alpha=0.9782, Re=RE_MEAN):
+    &quot;&quot;&quot;Modified SLM (CODE): sin z&#x27; = Re/(Re+H) sin(alpha z).&quot;&quot;&quot;
+    z = np.pi / 2 - el
+    return 1.0 / np.sqrt(1 - (Re / (Re + H) * np.sin(alpha * z)) ** 2)</code></pre></figure>
+
+<h3>7.5 Differential code biases and VTEC</h3>
+<p>Satellite biases can come from Bias-SINEX (CODE, GFZ, CAS, DLR, IGS), CODE monthly DCB files or the IONEX DCB block, all in one convention:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/biases.py#L1-L16" rel="noopener" target="_blank">rinexTEC / tec_calc/biases.py</a>, lines 1–16</figcaption><pre><code class="language-python">&quot;&quot;&quot;Satellite code biases from several product families, and per-satellite DSB lookup.
+
+Supported inputs
+* Bias-SINEX 1.00 (.BIA/.BSX): DSB (differential) and OSB (observable-specific) satellite
+  biases, e.g. CODE, GFZ/GBM, CAS, DLR, IGS.  DSB(a, b) = OSB(a) - OSB(b).
+* CODE monthly P1-P2 and P1-C1 DCB files (GPS, GLONASS).
+* The DIFFERENTIAL CODE BIASES block of IONEX files (P1-P2 for GPS and GLONASS).
+
+All values are in ns with the convention DSB(a, b) = bias(a) - bias(b); applied to the
+geometry-free code STEC(P2 - P1) as  STEC += K * c * DSB(c1, c2).
+
+A DSB for the code pair a pipeline needs (e.g. C1C-C2W) is found by chaining the available
+biases (e.g. C1C-C1W + C1W-C2W). Codes of the same band that differ only in the tracking
+mode (e.g. Galileo C1X ~ C1C, C5X ~ C5Q) are used as substitutes only when no exact chain
+exists; such results are marked approximate.
+&quot;&quot;&quot;</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/biases.py#L131-L169" rel="noopener" target="_blank">rinexTEC / tec_calc/biases.py</a>, lines 131–169</figcaption><pre><code class="language-python">def read_bias_sinex(path, epoch=None, name=None):
+    &quot;&quot;&quot;Satellite DSB/OSB entries (code observables only) valid at `epoch` (datetime, optional).&quot;&quot;&quot;
+    dsb, osb, cnt = {}, {}, {}
+    in_sol = False
+    for ln in read_lines(path):
+        if ln.startswith(&quot;+BIAS/SOLUTION&quot;):
+            in_sol = True
+            continue
+        if ln.startswith(&quot;-BIAS/SOLUTION&quot;):
+            in_sol = False
+            continue
+        if not in_sol or ln.startswith(&quot;*&quot;) or len(ln) &lt; 70:
+            continue
+        typ = ln[1:4]
+        if typ not in (&quot;DSB&quot;, &quot;OSB&quot;):
+            continue
+        prn, sta = ln[11:14].strip(), ln[15:24].strip()
+        o1, o2 = ln[25:29].strip(), ln[30:34].strip()
+        if sta or len(prn) != 3 or not o1.startswith(&quot;C&quot;) or (typ == &quot;DSB&quot; and not o2.startswith(&quot;C&quot;)):
+            continue                                       # receiver biases and phase biases skipped
+        rest = ln[35:].split()
+        if len(rest) &lt; 4 or rest[2].lower() != &quot;ns&quot;:
+            continue
+        if epoch is not None:
+            t1, t2 = _sinex_time(rest[0]), _sinex_time(rest[1])
+            if (t1 and epoch &lt; t1) or (t2 and epoch &gt; t2):
+                continue
+        v = float(rest[3])
+        if typ == &quot;DSB&quot;:
+            key = (o1, o2)
+            d = dsb.setdefault(prn, {})
+        else:
+            key = o1
+            d = osb.setdefault(prn, {})
+        k = (typ, prn, key)                               # average repeated (e.g. sub-daily) entries
+        n = cnt.get(k, 0)
+        d[key] = (d.get(key, 0.0) * n + v) / (n + 1)
+        cnt[k] = n + 1
+    return BiasSet(name or Path(path).name, dsb, osb, path)</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/biases.py#L186-L195" rel="noopener" target="_blank">rinexTEC / tec_calc/biases.py</a>, lines 186–195</figcaption><pre><code class="language-python">def code_monthly_set(p1p2=None, p1c1=None, name=&quot;CODE_MONTHLY&quot;):
+    &quot;&quot;&quot;CODE P1-P2 (C1W-C2W / C1P-C2P) and P1-C1 (C1W-C1C / C1P-C1C) as a BiasSet.&quot;&quot;&quot;
+    dsb = {}
+    if p1p2:
+        for s, v in read_code_dcb(p1p2).items():
+            dsb.setdefault(s, {})[(&quot;C1W&quot;, &quot;C2W&quot;) if s[0] == &quot;G&quot; else (&quot;C1P&quot;, &quot;C2P&quot;)] = v
+    if p1c1:
+        for s, v in read_code_dcb(p1c1).items():
+            dsb.setdefault(s, {})[(&quot;C1W&quot;, &quot;C1C&quot;) if s[0] == &quot;G&quot; else (&quot;C1P&quot;, &quot;C1C&quot;)] = v
+    return BiasSet(name, dsb, {}, p1p2 or p1c1)</code></pre></figure>
+<p>For every satellite, the bias for exactly its signal pair is looked up, chaining products if needed (e.g. C1C−C1W + C1W−C2W). The receiver-bias group is per system and signal pair: per frequency channel for GLONASS, and separate for BDS-2 and BDS-3. The satellite bias is then applied as <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="K\,c\,\mathrm{DSB}" display="inline"><mrow><mi>K</mi><mspace width="0.167em" /><mi>c</mi><mspace width="0.167em" /><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">B</mi></mrow></mrow></math>:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/pipeline.py#L155-L171" rel="noopener" target="_blank">rinexTEC / tec_calc/pipeline.py</a>, lines 155–171</figcaption><pre><code class="language-python">sat_pairs = {k: (v[&quot;pair&quot;].split(&quot;/&quot;)[0], v[&quot;pair&quot;].split(&quot;/&quot;)[2]) for k, v in sat_info.items()}
+chosen = select_biases(bias_sets, sat_pairs)
+shift = {}
+for k, v in sat_info.items():
+    c1, c2 = sat_pairs[k]
+    b = chosen.get(k)
+    if b is None:
+        continue
+    v.update(dcb_sat_ns=b[&quot;value&quot;], dcb_source=b[&quot;source&quot;], dcb_chain=b[&quot;path&quot;], dcb_approx=b[&quot;approximate&quot;])
+    if k[0] == &quot;R&quot;:                  # GLONASS receiver bias depends on the frequency channel
+        v[&quot;group&quot;] = f&quot;R:{c1}-{c2}:k{v[&#x27;glo_k&#x27;]:+d}&quot;
+    elif k[0] == &quot;C&quot;:                # BDS-2 and BDS-3 receiver biases differ by ~1 ns
+        v[&quot;group&quot;] = f&quot;C:{c1}-{c2}:BDS-{2 if int(k[1:]) &lt;= 18 else 3}&quot;
+    else:
+        v[&quot;group&quot;] = f&quot;{k[0]}:{c1}-{c2}&quot;
+    shift[k] = v[&quot;K&quot;] * C * b[&quot;value&quot;] * 1e-9
+df[&quot;stec_lev&quot;] = df.stec_lev + df.sat.map(shift).fillna(0.0)</code></pre></figure>
+<p>The receiver DCBs are estimated by weighted least squares with a local ionosphere model over the station (method 1 of §4.7), with smoothness constraints and, if needed, non-negativity bounds:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/calibration.py#L1-L11" rel="noopener" target="_blank">rinexTEC / tec_calc/calibration.py</a>, lines 1–11</figcaption><pre><code class="language-python">&quot;&quot;&quot;Receiver / satellite bias estimation by weighted least squares with a local
+ionosphere model over the station (thin shell):
+
+  STEC_lev(i,t) = M(El) * [ V(t) + Gn(t)*dphi + Ge(t)*dlam + Gnn(t)*dphi^2 ] + B_g(i)
+
+  V(t)           piecewise-linear in time (nodes every dt_v)
+  Gn, Ge, Gnn    piecewise-linear (nodes every dt_g), dphi/dlam = IPP offset [deg]
+  B_g            bias group: one common term for satellites whose DCBs are known
+                 (GPS: -K*c*DCB_rcv) and one lumped (sat+rcv) term per other satellite.
+Second-difference smoothing constraints regularise the time series.
+&quot;&quot;&quot;</code></pre></figure>
+<p>Finally, the estimated bias of each group is removed and STEC is mapped to VTEC with its uncertainty:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/pipeline.py#L233-L236" rel="noopener" target="_blank">rinexTEC / tec_calc/pipeline.py</a>, lines 233–236</figcaption><pre><code class="language-python">B = model[&quot;B&quot;][df.group.values]
+df[&quot;stec&quot;] = df.stec_lev - B
+df[&quot;vtec&quot;] = df.stec / df.M
+df[&quot;vtec_sig&quot;] = np.sqrt(df.lev_sig**2 + model[&quot;B_sig&quot;][df.group.values] ** 2) / df.M</code></pre></figure>
+
+<h3>7.6 Run the whole pipeline</h3>
+<p>From the command line (examples from the rinexTEC README). Products are downloaded for the observation date and cached; <code>--products</code> uses local files of any type, and <code>--offline</code> never touches the network:</p>
+<pre><code class="language-bash">python run_tec.py data/BHPL00IND_R_20253120000_01D_30S_MO.crx.gz --out output
+python run_tec.py data/djig3120.20d.Z --nav data/brdc3120.20n.Z data/brdc3120.20g.Z   # RINEX 2.11
+python run_tec.py SITE.rnx --offline --pos 1234567.0 2345678.0 3456789.0             # cached products only
+python run_tec.py SITE.crx.gz --orbit-source GBM0MGXRAP --bias-source CAS0MGXRAP,COD0OPSFIN  # other services
+python run_tec.py SITE.crx.gz --products my_products/                                 # any local products
+python run_tec.py --list-sources</code></pre>
+<p>Inside <code>run_tec.py</code>, the command line simply calls the pipeline and then makes the figures:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/run_tec.py#L68-L80" rel="noopener" target="_blank">rinexTEC / run_tec.py</a>, lines 68–80</figcaption><pre><code class="language-python">try:
+    res = run(a.obs, a.out, a.data, systems=tuple(a.systems), el_mask=a.el_mask, el_fit=a.el_fit,
+              shell_h=a.shell_km * 1e3, fetch_gim=not a.no_gim, nav_files=a.nav, offline=a.offline,
+              rx_xyz=a.pos, products=a.products, orbit_sources=a.orbit_source,
+              bias_sources=a.bias_source, nav_sources=a.nav_source, gim_sources=a.gim_source,
+              cpf_map=a.cpf_map)
+except (RinexError, ProductError) as e:
+    print(f&quot;ERROR: {e}&quot;, file=sys.stderr)
+    return 2
+if not a.no_plots:
+    from tec_calc.plots import make_all
+    for f in make_all(res, a.out):
+        print(&quot;   figure:&quot;, f)</code></pre></figure>
+<p>The outputs are a per-observation table (<code>*_stec_vtec.csv</code>: elevation, azimuth, IPP, mapping factor, code STEC, calibrated STEC, VTEC, σ, ROT, ROTI), a station VTEC series, the estimated biases and a JSON summary with every product used and all warnings.</p>
+
+<h3>7.7 TEC plots, maps and validation</h3>
+<p>The station VTEC figure overlays the calibrated model, the mean of satellites above 30°, the broadcast Klobuchar model and the GIM:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/plots.py#L32-L47" rel="noopener" target="_blank">rinexTEC / tec_calc/plots.py</a>, lines 32–47</figcaption><pre><code class="language-python"># 1 station VTEC ------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(9, 4.2))
+h = _hours(st.t)
+sig = np.interp(st.t, res[&quot;model&quot;][&quot;nodes_v&quot;], res[&quot;model&quot;][&quot;V_sig&quot;])
+ax.fill_between(h, st.vtec_model - 2 * sig, st.vtec_model + 2 * sig, color=SERIES[0], alpha=0.18, lw=0)
+ax.plot(h, st.vtec_obs_mean, &quot;.&quot;, ms=1.6, color=&quot;#9c9c9c&quot;, label=&quot;Weighted mean of satellites, el ≥ 30°&quot;)
+ax.plot(h, st.vtec_model, color=SERIES[0], lw=2, label=&quot;Station VTEC (calibrated local model, ±2σ)&quot;)
+ax.plot(h, st.vtec_klobuchar, color=SERIES[1], lw=2, ls=&quot;--&quot;, label=&quot;Klobuchar broadcast model&quot;)
+if &quot;vtec_gim&quot; in st:
+    ax.plot(h, st.vtec_gim, color=SERIES[2], lw=2, label=&quot;CODE GIM&quot;)
+ax.set_xlim(0, 24); ax.set_xticks(range(0, 25, 3))
+ax.set_xlabel(&quot;UTC hour  (local time = UTC + %.1f h)&quot; % lt_off); ax.set_ylabel(&quot;VTEC [TECU]&quot;)
+ax.set_ylim(bottom=0)
+ax.set_title(f&quot;Vertical TEC over {tag.replace(&#x27;_&#x27;, &#x27; &#x27;)}&quot;)
+ax.legend(loc=&quot;upper left&quot;, fontsize=8)
+files.append(_save(fig, out_dir / f&quot;{tag}_station_vtec.png&quot;))</code></pre></figure>
+<figure>
+<picture><source srcset="../assets/img/blog-rinex-station-vtec.webp" type="image/webp"><img src="../assets/img/blog-rinex-station-vtec.png" alt="Vertical TEC over station BHPL on 13 October 2026, peaking at 53.8 TECU around 08 UTC, compared with the Klobuchar broadcast model and the CODE global ionosphere map" width="1090" height="610" loading="lazy" decoding="async"></picture>
+<figcaption>rinexTEC output for station BHPL, 13 October 2026 (full day, all constellations). The calibrated station VTEC follows the mean of the satellites; the Klobuchar model underestimates the daytime peak, and the GIM is smoother and several TECU higher. From the rinexTEC output-analysis notebook.</figcaption>
+</figure>
+<p>Every pierce point can be mapped, coloured by VTEC:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/plots.py#L64-L77" rel="noopener" target="_blank">rinexTEC / tec_calc/plots.py</a>, lines 64–77</figcaption><pre><code class="language-python"># 3 IPP map ---------------------------------------------------------------------
+from matplotlib.colors import LinearSegmentedColormap
+cmap = LinearSegmentedColormap.from_list(&quot;seq&quot;, SEQ)
+fig, ax = plt.subplots(figsize=(6.4, 5.6))
+d = df.iloc[::3]
+sc = ax.scatter(d.lon_ipp, d.lat_ipp, c=d.vtec, s=1.5, cmap=cmap, lw=0)
+ax.plot(res[&quot;lon0&quot;], res[&quot;lat0&quot;], marker=&quot;^&quot;, ms=9, color=INK, mec=&quot;white&quot;, mew=1.2)
+ax.annotate(tag.split(&quot;_&quot;)[0], (res[&quot;lon0&quot;], res[&quot;lat0&quot;]), xytext=(6, 6),
+            textcoords=&quot;offset points&quot;, color=INK, fontweight=&quot;bold&quot;)
+cb = fig.colorbar(sc, ax=ax, shrink=0.85); cb.set_label(&quot;VTEC [TECU]&quot;, color=INK2); cb.outline.set_visible(False)
+ax.set_xlabel(&quot;IPP longitude [°E]&quot;); ax.set_ylabel(&quot;IPP latitude [°N]&quot;)
+ax.set_title(&quot;Ionospheric pierce points (350 km), coloured by VTEC&quot;)
+ax.set_aspect(1 / np.cos(np.radians(res[&quot;lat0&quot;])))
+files.append(_save(fig, out_dir / f&quot;{tag}_ipp_map.png&quot;))</code></pre></figure>
+<figure>
+<picture><source srcset="../assets/img/blog-rinex-ipp.webp" type="image/webp"><img src="../assets/img/blog-rinex-ipp.png" alt="Map of ionospheric pierce point tracks at 350 km around station BHPL in India, coloured by VTEC, for all constellations" width="810" height="706" loading="lazy" decoding="async"></picture>
+<figcaption>IPP tracks at 350 km for all constellations at BHPL (78,720 points), coloured by VTEC.</figcaption>
+</figure>
+<p>For validation, the GIM is interpolated (bilinear in space, linear in time) to the station and to the IPPs, and the broadcast Klobuchar model is evaluated as a second reference:</p>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/pipeline.py#L271-L280" rel="noopener" target="_blank">rinexTEC / tec_calc/pipeline.py</a>, lines 271–280</figcaption><pre><code class="language-python">gim = None
+if prod.get(&quot;gim&quot;):
+    try:
+        gim = read_ionex(prod[&quot;gim&quot;], obs.t0)
+        st[&quot;vtec_gim&quot;] = ionex_interp(gim, t_ep, np.full(len(t_ep), np.degrees(lat0)),
+                                      np.full(len(t_ep), np.degrees(lon0)))
+        sub = df.iloc[::20]
+        df.loc[sub.index, &quot;vtec_gim_ipp&quot;] = ionex_interp(gim, sub.t.values, sub.lat_ipp.values, sub.lon_ipp.values)
+    except Exception as e:  # noqa: BLE001
+        wlog.warn(f&quot;GIM file unreadable ({e}); GIM comparison skipped&quot;)</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/aux_models.py#L51-L68" rel="noopener" target="_blank">rinexTEC / tec_calc/aux_models.py</a>, lines 51–68</figcaption><pre><code class="language-python">def ionex_interp(ionex, t, lat, lon):
+    &quot;&quot;&quot;Bilinear in space, linear in time interpolation of IONEX maps (degrees).&quot;&quot;&quot;
+    times, lats, lons, maps = ionex
+    out = np.full(np.shape(t), np.nan)
+    for i, (ti, la, lo) in enumerate(zip(np.atleast_1d(t), np.atleast_1d(lat), np.atleast_1d(lon))):
+        k = np.clip(np.searchsorted(times, ti) - 1, 0, len(times) - 2)
+        a = (ti - times[k]) / (times[k + 1] - times[k])
+        vals = []
+        for m in (maps[k], maps[k + 1]):
+            fy = (la - lats[0]) / (lats[1] - lats[0])
+            fx = (lo - lons[0]) / (lons[1] - lons[0])
+            y0, x0 = int(np.floor(fy)), int(np.floor(fx))
+            dy, dx = fy - y0, fx - x0
+            v = ((1 - dy) * (1 - dx) * m[y0, x0] + (1 - dy) * dx * m[y0, x0 + 1]
+                 + dy * (1 - dx) * m[y0 + 1, x0] + dy * dx * m[y0 + 1, x0 + 1])
+            vals.append(v)
+        out.flat[i] = (1 - a) * vals[0] + a * vals[1]
+    return out</code></pre></figure>
+<figure class="code-excerpt"><figcaption><i class="fab fa-github" aria-hidden="true"></i> <a href="https://github.com/bbrawar/rinexTEC/blob/10b475f8352cb106da7073ac55547053f6fed1d1/tec_calc/aux_models.py#L71-L82" rel="noopener" target="_blank">rinexTEC / tec_calc/aux_models.py</a>, lines 71–82</figcaption><pre><code class="language-python">def klobuchar_vtec(alpha, beta, lat_ipp_deg, lon_ipp_deg, t_gps_sod):
+    &quot;&quot;&quot;Klobuchar vertical delay at the IPP, expressed in TECU (GPS L1).&quot;&quot;&quot;
+    # geomagnetic latitude of IPP [semicircles] (IS-GPS-200)
+    phi_i, lam_i = lat_ipp_deg / 180, lon_ipp_deg / 180
+    phi_m = phi_i + 0.064 * np.cos((lam_i - 1.617) * np.pi)
+    tloc = (4.32e4 * lam_i + t_gps_sod) % 86400
+    amp = np.maximum(sum(a * phi_m**n for n, a in enumerate(alpha)), 0)
+    per = np.maximum(sum(b * phi_m**n for n, b in enumerate(beta)), 72000)
+    x = 2 * np.pi * (tloc - 50400) / per
+    delay = np.where(np.abs(x) &lt; 1.57, 5e-9 + amp * (1 - x**2 / 2 + x**4 / 24), 5e-9)
+    f1 = F[&quot;G&quot;][1]
+    return delay * C * f1**2 / K_ION / TECU</code></pre></figure>
+<p><strong>What good results look like:</strong> different satellites agree with each other at the same time (rinexTEC's least-squares fit σ₀ was 1.2 TECU on its multi-GNSS IISC test excerpt); VTEC is smooth, with a daytime maximum around 13–15 LT and a minimum before sunrise; night-time values are positive; and the bias against the GIM is small and roughly constant through the day. A daily curve shifted up or down as a whole points to a receiver-DCB problem. Satellite-specific offsets point to satellite DCBs or a wrong PRN mapping. Short files (&lt; 6 h) constrain absolute TEC weakly, and rinexTEC warns about this.</p>
+
+<h3>7.8 Other tools and libraries</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
 <tbody>
@@ -959,10 +1169,7 @@ def gim_at_ipp(ionex_file, df):
 <tr><td><strong>gLAB</strong> (gAGE/UPC with ESA)</td><td>Educational and research GNSS processing, including ionospheric combinations.</td></tr>
 <tr><td><strong>GPS-TEC</strong> (G. Seemala)</td><td>Widely used GUI program that computes calibrated TEC from RINEX.</td></tr>
 </tbody></table></div>
-<p>Example with rinexTEC (from its README):</p>
-<pre><code class="language-bash">python run_tec.py data/BHPL00IND_R_20253120000_01D_30S_MO.crx.gz --out output
-python run_tec.py data/djig3120.20d.Z --nav data/brdc3120.20n.Z data/brdc3120.20g.Z   # RINEX 2.11
-python run_tec.py --list-sources                                                    # product sources</code></pre>
+
 
 <h3>7.9 Common processing errors and troubleshooting</h3>
 <div class="table-wrap"><table>
@@ -1031,7 +1238,7 @@ python run_tec.py --list-sources                                                
 <li><strong>single-layer mapping</strong> converts slant to vertical TEC;</li>
 <li><strong>GIMs</strong> provide an independent check.</li>
 </ul>
-<p>Only the observation file, satellite positions and the biases are strictly required; clocks and Earth-rotation files are not. With the equations in Section 4 and the code in Section 7 you have a complete, testable path from a raw RINEX file to a calibrated VTEC map. When you need it at scale, <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a> automates the whole pipeline.</p>
+<p>Only the observation file, satellite positions and the biases are strictly required; clocks and Earth-rotation files are not. With the equations in Section 4 and the <a href="https://github.com/bbrawar/rinexTEC" rel="noopener" target="_blank">rinexTEC</a> code in Section 7, you have a complete, tested path from a raw RINEX file to a calibrated VTEC map.</p>
 <p>Related reading: <a href="blog2.html">GNSS signals and frequencies</a> · <a href="blog1.html">Ionospheric models</a> · <a href="blog3.html">The ionosphere</a> · <a href="blog5.html">Time systems (DOY, GPS week)</a> · <a href="blog6.html">GNSS data sources</a>.</p>
 
       </div>

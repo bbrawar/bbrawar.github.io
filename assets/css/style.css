@@ -485,6 +485,11 @@ pre.bibtex { white-space: pre-wrap; word-break: break-word; min-height: 4rem; ma
 .prose pre code.language-python, .prose pre code.language-bash { white-space: pre; }
 .prose pre { position: relative; line-height: 1.5; border: 1px solid var(--border); }
 .prose pre.filename { background: var(--accent-soft); border-color: transparent; }
+.prose figure.code-excerpt { margin: 1.4em 0 1.6em; }
+.prose figure.code-excerpt figcaption { text-align: left; margin: 0 0 .35rem; font-family: var(--font-mono); font-size: .8rem; }
+.prose figure.code-excerpt figcaption a { text-decoration: none; }
+.prose figure.code-excerpt figcaption a:hover { text-decoration: underline; }
+.prose figure.code-excerpt pre { margin: 0; }
 .code-copy { position: absolute; top: .5rem; right: .5rem; font: inherit; font-size: .75rem; padding: .2rem .55rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; opacity: 0; transition: opacity .15s ease; }
 .prose pre:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
 .prose figure.diagram svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; color: var(--text); }
