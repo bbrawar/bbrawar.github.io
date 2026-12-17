@@ -82,6 +82,14 @@ p { margin: 0 0 1em; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* ---------- Plasma-bubble simulation background (home page) ---------- */
+#plasma-bg {
+  position: fixed; inset: 0 auto auto 0; width: 100vw; height: 100vh; height: 100lvh;
+  z-index: -1; pointer-events: none; display: block; opacity: 0; transition: opacity 1.2s ease;
+}
+.plasma-bg-on #plasma-bg { opacity: 1; }
+.plasma-bg-on .hero::before { opacity: .5; }
+
 /* ---------- Header / navigation ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
