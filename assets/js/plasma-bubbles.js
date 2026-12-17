@@ -12,6 +12,11 @@
   'use strict';
   var cv = document.getElementById('plasma-bg');
   if (!cv) return;
+  // Position the canvas here too, so a cached older stylesheet cannot leave it in the page flow
+  var st = cv.style;
+  st.position = 'fixed'; st.left = '0'; st.top = '0'; st.width = '100vw'; st.height = '100vh';
+  if (window.CSS && CSS.supports('height', '100lvh')) st.height = '100lvh';
+  st.zIndex = '-1'; st.pointerEvents = 'none'; st.display = 'block';
 
   var DT = 1 / 60;
   var ESF = [0.40, 0.11, 0.02];             // F-peak height, scale height (fraction of screen), density floor
@@ -165,6 +170,7 @@
 
   if (!build()) return;
   document.documentElement.classList.add('plasma-bg-on');
+  st.transition = 'opacity 1.2s ease'; st.opacity = '1';
 
   addEventListener('pointerup', function (e) {
     var el = e.target;
@@ -181,6 +187,6 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
   });
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); cancelAnimationFrame(raf); document.documentElement.classList.remove('plasma-bg-on'); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); cancelAnimationFrame(raf); document.documentElement.classList.remove('plasma-bg-on'); st.opacity = '0'; });
   raf = requestAnimationFrame(loop);
 })();
