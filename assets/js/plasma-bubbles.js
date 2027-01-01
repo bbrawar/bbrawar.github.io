@@ -6,6 +6,9 @@
  * Production and loss slowly rebuild the layer and new seeds arrive every few seconds,
  * so the simulation runs continuously. Colours follow the site's light or dark theme.
  * Click empty background to seed a bubble. Respects prefers-reduced-motion.
+ * Page changes are seamless: on leaving a page the density field (16-bit, log-encoded) and a
+ * small still frame are kept in sessionStorage; the next page shows the frame at once (see the
+ * inline <head> script) and resumes the same simulation without warm-up or fade.
  * Usage: <canvas id="plasma-bg" aria-hidden="true"></canvas> + this script (defer).
  */
 (function () {
@@ -47,6 +50,9 @@
       ' float n=texture(uSrc,vUv-uDt*v2*uT).x; n+=uDt*uRate*(n0(vUv.y)-n); o=vec4(n,0.0,0.0,1.0); }',
     splat: 'uniform sampler2D uTarget; uniform vec2 uPoint; uniform float uRadius, uAspect, uMul;\nvoid main(){ vec2 d=vUv-uPoint; d.x-=floor(d.x+0.5); d.x*=uAspect;\n' +
       ' float g=exp(-dot(d,d)/(uRadius*uRadius)); vec4 b=texture(uTarget,vUv); b.x*=mix(1.0,uMul,g); o=b; }',
+    encode: 'uniform sampler2D uS;\nvoid main(){ float n=max(texture(uS,vUv).x,1e-4); float v=clamp((log(n)*0.4342945+4.0)*0.2,0.0,1.0)*255.0;\n' +
+      ' o=vec4(floor(v)/255.0,fract(v),0.0,1.0); }',
+    decode: 'uniform sampler2D uE;\nvoid main(){ vec4 e=texture(uE,vUv); float v=e.r+e.g/255.0; o=vec4(pow(10.0,v*5.0-4.0),0.0,0.0,1.0); }',
     display: 'uniform sampler2D uS; uniform vec2 uST; uniform float uDark, uFade, uAspect, uTime; uniform vec3 uBg;\n' +
       'vec3 plasma(float t){ return clamp(vec3(0.05873234,0.02333671,0.54334018)+t*(vec3(2.17651463,0.23838342,0.75396046)+t*(vec3(-2.68946048,-7.45585114,3.11079994)+t*(vec3(6.13034835,42.34618815,-28.51885465)+t*(vec3(-11.10743619,-82.66631109,60.13984767)+t*(vec3(10.02306558,71.4136177,-54.07218656)+t*vec3(-3.65871384,-22.93153465,18.19190779)))))),0.0,1.0); }\n' +
       'float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }\n' +
@@ -107,7 +113,54 @@
   function dbl(w, h, full) { var a = target(w, h, full), b = target(w, h, full); return { read: a, write: b, swap: function () { var c = this.read; this.read = this.write; this.write = c; }, w: w, h: h, ok: a.ok && b.ok, all: [a, b] }; }
   function free(x) { if (x) (x.all || [x]).forEach(function (t) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); }); }
 
+  // ---- carry the simulation across page loads (sessionStorage) ----
+  var KEY_STATE = 'plasma-state', KEY_FRAME = 'plasma-frame', restored = false;
+  function tex8(w, h, internal, format, data) {
+    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, format, gl.UNSIGNED_BYTE, data || null);
+    return tex;
+  }
+  function b64enc(u8) { var s = '', CH = 0x8000; for (var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH)); return btoa(s); }
+  function b64dec(str) { var s = atob(str), u8 = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i); return u8; }
+  function readState() { try { return JSON.parse(sessionStorage.getItem(KEY_STATE)); } catch (e) { return null; } }
+  function saveState() {
+    if (!S || warm > 0) return;                  // nothing developed yet
+    var f0 = fade;
+    try {
+      var sc = Math.min(1, 384 / Math.max(S.w, S.h)), ew = Math.max(8, Math.round(S.w * sc)), eh = Math.max(8, Math.round(S.h * sc));
+      var tex = tex8(ew, eh, gl.RGBA8, gl.RGBA), fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      run(progs.encode, { uS: S.read }, { fbo: fbo, w: ew, h: eh });
+      var px = new Uint8Array(ew * eh * 4), rg = new Uint8Array(ew * eh * 2);
+      gl.readPixels(0, 0, ew, eh, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      for (var i = 0, j = 0; i < px.length; i += 4, j += 2) { rg[j] = px[i]; rg[j + 1] = px[i + 1]; }
+      gl.deleteTexture(tex); gl.deleteFramebuffer(fbo);
+      sessionStorage.setItem(KEY_STATE, JSON.stringify({ w: ew, h: eh, a: aspect, qi: qi, t: t, ns: nextSeed - t, d: b64enc(rg) }));
+      // still frame for an instant backdrop on the next page (drawn before any script runs)
+      fade = 1; render(); fade = f0;             // snapshot at full strength, even mid fade-in
+      var c2 = document.createElement('canvas'), fw = 480;
+      c2.width = fw; c2.height = Math.max(1, Math.round(fw * cv.height / cv.width));
+      c2.getContext('2d').drawImage(cv, 0, 0, c2.width, c2.height);
+      sessionStorage.setItem(KEY_FRAME, JSON.stringify({ th: th.dark ? 'dark' : 'light', u: c2.toDataURL('image/webp', 0.8) }));
+    } catch (e) { /* storage full or readback unsupported: next page simply starts fresh */ }
+  }
+  function restoreState() {
+    var st0 = readState();
+    if (!st0 || !st0.d || Math.abs(st0.a - aspect) / aspect > 0.15) return false;
+    try {
+      var tex = tex8(st0.w, st0.h, gl.RG8, gl.RG, b64dec(st0.d));
+      run(progs.decode, { uE: { tex: tex } }, S.write); S.swap();
+      gl.deleteTexture(tex);
+      t = st0.t || 0; nextSeed = t + Math.max(1, st0.ns || 5);
+      return true;
+    } catch (e) { return false; }
+  }
+
   var qi = (matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600) ? 2 : 0;
+  (function () { var p = readState(); if (p && p.qi > qi && p.qi < 3) qi = p.qi; })();   // keep a quality the device already chose
   var simW, simH, S, V, PHI, aspect = 1, t = 0, nextSeed = 0, fade = 0, acc = 0, last = 0, raf = 0, ema = 16, frames = 0, slow = 0;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var tx = function () { return [1 / simW, 1 / simH]; };
@@ -130,6 +183,7 @@
     if (!S.ok || !V.ok || !PHI.ok) return false;
     var md = new Float32Array(48);
     for (var i = 0; i < 16; i++) md.set([Math.floor(rnd(2, 18)), 0.012 * rnd(0.2, 1), rnd(0, 6.2832)], i * 3);
+    if (!restored && restoreState()) { restored = true; return true; }
     run(progs.init, { uModes: md, uEsf: ESF }, S.write); S.swap();
     for (var j = 0; j < 3; j++) seed();
     t = 0; nextSeed = 5;
@@ -157,6 +211,12 @@
     run(progs.display, { uS: S.read, uST: [1 / S.w, 1 / S.h], uDark: th.dark, uFade: fade, uAspect: aspect, uTime: performance.now() / 1000, uBg: th.bg }, null);
   }
   var warm = reduce ? 600 : 150;              // develop bubbles before showing (reduced motion: a still frame)
+  var shown = false;
+  function reveal(instant) {
+    if (shown) return; shown = true;
+    st.transition = instant ? 'none' : 'opacity .6s ease'; st.opacity = '1';
+    document.documentElement.classList.add('plasma-bg-on');
+  }
   function loop(now) {
     raf = requestAnimationFrame(loop);
     var dtr = Math.min(0.1, (now - (last || now)) / 1000); last = now;
@@ -166,11 +226,13 @@
     var f0 = fade; fade = Math.min(1, fade + dtr * 0.8);
     if (!paused) { acc = Math.min(acc + dtr, DT * 2); while (acc >= DT) { step(); acc -= DT; } }
     if (!paused || dirty || fade !== f0) { render(); dirty = false; }
+    if (!shown) reveal(restored);
   }
 
   if (!build()) return;
-  document.documentElement.classList.add('plasma-bg-on');
-  st.transition = 'opacity 1.2s ease'; st.opacity = '1';
+  if (restored) { warm = 0; fade = 1; if (reduce) paused = true; }
+  addEventListener('pagehide', saveState);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveState(); });
 
   addEventListener('pointerup', function (e) {
     var el = e.target;

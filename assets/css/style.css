@@ -129,6 +129,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   z-index: -1; pointer-events: none; display: block; opacity: 0; transition: opacity 1.2s ease;
 }
 .plasma-bg-on #plasma-bg { opacity: 1; }
+/* Instant backdrop: the last frame of the previous page (set by the inline <head> script) sits
+   under the canvas until the resumed simulation draws, so page changes show no blank gap. */
+.plasma-restore body::before {
+  content: ""; position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh;
+  z-index: -2; pointer-events: none; background: var(--plasma-frame) center / 100% 100% no-repeat;
+}
 .plasma-bg-on .hero::before { opacity: .5; }
 
 /* ---------- Header / navigation ---------- */
