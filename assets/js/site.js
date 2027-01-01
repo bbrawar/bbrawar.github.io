@@ -139,6 +139,14 @@
     code.parentNode.appendChild(btn);
   });
 
+  /* ---------- Header: hairline + shadow once the page is scrolled ---------- */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onHeader = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onHeader, { passive: true });
+    onHeader();
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

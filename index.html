@@ -39,7 +39,8 @@
       d.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <link rel="stylesheet" href="css/all.min.css">
   <link rel="preload" as="image" href="assets/img/profile.webp" type="image/webp">
   <script type="application/ld+json">
@@ -224,7 +225,7 @@
           <li><span class="label">Position</span><span>PhD Research Scholar</span></li>
           <li><span class="label">Institute</span><span>IIT Indore, India</span></li>
           <li><span class="label">Office</span><span>POD 1E-501, IIT Indore</span></li>
-          <li><span class="label">Email</span><span><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a><br><a href="mailto:phd2101121005@iiti.ac.in">phd2101121005@iiti.ac.in</a></span></li>
+          <li><span class="label">Email</span><span><a href="mailto:bbrawar@gmail.com">bbrawar@<wbr>gmail.com</a><br><a href="mailto:phd2101121005@iiti.ac.in">phd2101121005@<wbr>iiti.ac.in</a></span></li>
           <li><span class="label">Languages</span><span>Hindi, English, Rajasthani, Punjabi</span></li>
           <li><span class="label">Hobbies</span><span>Badminton, Trekking, Music, Sudoku</span></li>
         </ul>
@@ -238,12 +239,12 @@
         <div><h2>Research highlights</h2><p>The questions I work on, with short summaries of each study.</p></div>
         <a class="link-arrow" href="research.html">Explore my research <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="grid grid-3">
-<a class="card feature reveal theme-card" href="research.html#irregularities"><div class="feature-icon"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></div><h3>Imaging ionospheric irregularities</h3><p>Plasma bubbles and wave-like structures make GNSS and radio signals scintillate.</p><span class="theme-count">Read more →</span></a>
-<a class="card feature reveal theme-card" href="research.html#storms"><div class="feature-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>Geomagnetic storms and navigation</h3><p>How do storms and prolonged auroral activity change the ionosphere, and how well do GPS and NavIC cope? We follow total electron content from regional to global scales during some of the strongest recent events.</p><span class="theme-count">Read more →</span></a>
-<a class="card feature reveal theme-card" href="research.html#eclipses"><div class="feature-icon"><i class="fas fa-moon" aria-hidden="true"></i></div><h3>Solar eclipses as natural experiments</h3><p>An eclipse switches off solar ionizing radiation along a narrow path for a short time.</p><span class="theme-count">Read more →</span></a>
-<a class="card feature reveal theme-card" href="research.html#ml"><div class="feature-icon"><i class="fas fa-brain" aria-hidden="true"></i></div><h3>Machine learning for TEC forecasting</h3><p>Data-driven models can capture ionospheric variability that empirical models such as Klobuchar or IRI miss, especially at low latitudes.</p><span class="theme-count">Read more →</span></a>
-<a class="card feature reveal theme-card" href="research.html#coupling"><div class="feature-icon"><i class="fas fa-globe-asia" aria-hidden="true"></i></div><h3>Lithosphere–ionosphere coupling</h3><p>Multi-parameter investigations of whether, and how, large earthquakes leave signatures in the atmosphere and ionosphere.</p><span class="theme-count">Read more →</span></a>
+      <div class="grid grid-5">
+<a class="card feature reveal theme-card" href="research.html#irregularities"><div class="feature-icon"><i class="fas fa-broadcast-tower" aria-hidden="true"></i></div><h3>Imaging ionospheric irregularities</h3><p>Detecting and imaging plasma bubbles and wave-like structures that make GNSS and radio signals scintillate.</p><span class="theme-count">Read more →</span></a>
+<a class="card feature reveal theme-card" href="research.html#storms"><div class="feature-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div><h3>Geomagnetic storms and navigation</h3><p>How geomagnetic storms change total electron content, and how well GPS and NavIC cope.</p><span class="theme-count">Read more →</span></a>
+<a class="card feature reveal theme-card" href="research.html#eclipses"><div class="feature-icon"><i class="fas fa-moon" aria-hidden="true"></i></div><h3>Solar eclipses as natural experiments</h3><p>Using eclipses as controlled experiments on how the upper atmosphere responds and recovers.</p><span class="theme-count">Read more →</span></a>
+<a class="card feature reveal theme-card" href="research.html#ml"><div class="feature-icon"><i class="fas fa-brain" aria-hidden="true"></i></div><h3>Machine learning for TEC forecasting</h3><p>Data-driven TEC forecasting where empirical models such as Klobuchar or IRI fall short.</p><span class="theme-count">Read more →</span></a>
+<a class="card feature reveal theme-card" href="research.html#coupling"><div class="feature-icon"><i class="fas fa-globe-asia" aria-hidden="true"></i></div><h3>Lithosphere–ionosphere coupling</h3><p>Testing whether large earthquakes leave measurable signatures in the ionosphere.</p><span class="theme-count">Read more →</span></a>
       </div>
     </div>
   </section>
@@ -358,7 +359,7 @@
         <div>
           <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">BB</span><span class="brand-text">Bhuvnesh Brawar</span></a>
           <p style="margin-top:1rem">PhD researcher at IIT Indore working on the ionosphere, GNSS/NavIC scintillation and space weather.</p>
-          <p><a href="mailto:bbrawar@gmail.com">bbrawar@gmail.com</a></p>
+          <p><a href="mailto:bbrawar@gmail.com">bbrawar@<wbr>gmail.com</a></p>
         </div>
         <div>
           <h2>Site</h2>
@@ -375,7 +376,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
   <script src="assets/js/plasma-bubbles.js?v=2" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2cfcf6b91c9d4b9b93b3d2998dbeb195"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
